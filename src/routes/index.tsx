@@ -1,24 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Father } from "@/components/sections/Father";
+import { LegacySection } from "@/components/sections/LegacySection";
+import { PortfolioPreview } from "@/components/sections/PortfolioPreview";
+import { Services } from "@/components/sections/Services";
+import { RoomShowcase } from "@/components/sections/RoomShowcase";
+import { Philosophy } from "@/components/sections/Philosophy";
+import { Process } from "@/components/sections/Process";
+import { Achievements } from "@/components/sections/Achievements";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { GallerySection } from "@/components/sections/GallerySection";
+import { Contact } from "@/components/sections/Contact";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Aadesh Interiors — Luxury Interior Design Studio, Chennai";
+const description =
+  "Award-winning interior design studio in Chennai. Three decades of family craftsmanship behind residential, villa, apartment and commercial interiors delivered turnkey.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <About />
+      <Father />
+      <LegacySection />
+      <PortfolioPreview />
+      <Services />
+      <RoomShowcase />
+      <Philosophy />
+      <Process />
+      <Achievements />
+      <Testimonials />
+      <GallerySection />
+      <Contact />
+    </>
   );
 }
