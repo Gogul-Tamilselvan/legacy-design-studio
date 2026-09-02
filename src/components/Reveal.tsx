@@ -1,4 +1,4 @@
-import { useRef, type ElementType, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 
