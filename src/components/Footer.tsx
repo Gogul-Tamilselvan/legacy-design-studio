@@ -15,18 +15,18 @@ export function Footer() {
           </div>
           <div className="space-y-3 text-sm">
             <p className="eyebrow">Studio</p>
+            <Link to="/about" className="block link-underline w-fit">
+              About
+            </Link>
+            <Link to="/services" className="block link-underline w-fit">
+              Services
+            </Link>
             <Link to="/projects" className="block link-underline w-fit">
               Projects
             </Link>
-            <a href="/#services" className="block link-underline w-fit">
-              Services
-            </a>
-            <a href="/#process" className="block link-underline w-fit">
-              Process
-            </a>
-            <a href="/#contact" className="block link-underline w-fit">
+            <Link to="/contact" className="block link-underline w-fit">
               Contact
-            </a>
+            </Link>
           </div>
           <div className="space-y-3 text-sm">
             <p className="eyebrow">Reach us</p>

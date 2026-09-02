@@ -4,11 +4,10 @@ import { Menu, X } from "lucide-react";
 import { studio } from "@/lib/site-data";
 
 const links = [
-  { label: "Work", to: "/projects" },
-  { label: "Studio", to: "/", hash: "about" },
-  { label: "Services", to: "/", hash: "services" },
-  { label: "Process", to: "/", hash: "process" },
-  { label: "Contact", to: "/", hash: "contact" },
+  { label: "About", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export function Nav() {
@@ -44,29 +43,17 @@ export function Nav() {
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex">
-          {links.map((l) =>
-            l.hash ? (
-              <a
-                key={l.label}
-                href={`/#${l.hash}`}
-                className={`link-underline text-xs uppercase tracking-[0.22em] transition-colors duration-500 ${
-                  scrolled ? "text-foreground" : "text-background mix-blend-difference"
-                }`}
-              >
-                {l.label}
-              </a>
-            ) : (
-              <Link
-                key={l.label}
-                to={l.to}
-                className={`link-underline text-xs uppercase tracking-[0.22em] transition-colors duration-500 ${
-                  scrolled ? "text-foreground" : "text-background mix-blend-difference"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ),
-          )}
+          {links.map((l) => (
+            <Link
+              key={l.label}
+              to={l.to}
+              className={`link-underline text-xs uppercase tracking-[0.22em] transition-colors duration-500 ${
+                scrolled ? "text-foreground" : "text-background mix-blend-difference"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
           <a
             href={`tel:${studio.phone.replace(/\s/g, "")}`}
             className="border border-bronze px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-bronze transition-colors duration-500 hover:bg-bronze hover:text-background"
@@ -93,22 +80,11 @@ export function Nav() {
             </button>
           </div>
           <nav className="mt-16 flex flex-col gap-7">
-            {links.map((l) =>
-              l.hash ? (
-                <a
-                  key={l.label}
-                  href={`/#${l.hash}`}
-                  onClick={() => setOpen(false)}
-                  className="font-display text-4xl font-light"
-                >
-                  {l.label}
-                </a>
-              ) : (
-                <Link key={l.label} to={l.to} onClick={() => setOpen(false)} className="font-display text-4xl font-light">
-                  {l.label}
-                </Link>
-              ),
-            )}
+            {links.map((l) => (
+              <Link key={l.label} to={l.to} onClick={() => setOpen(false)} className="font-display text-4xl font-light">
+                {l.label}
+              </Link>
+            ))}
           </nav>
           <div className="mt-auto space-y-1 text-sm text-background/70">
             <p>{studio.phone}</p>
