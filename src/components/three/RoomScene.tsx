@@ -131,7 +131,7 @@ function Room({ finish }: { finish: Finish }) {
 
 export default function RoomScene({ finish }: { finish: Finish }) {
   return (
-    <Canvas shadows dpr={[1, 1.6]} camera={{ position: [4.6, 2.4, 5.4], fov: 42 }} className="h-full w-full">
+    <Canvas shadows dpr={[1, 1.6]} camera={{ position: [6.4, 3.4, 7.6], fov: 38 }} className="h-full w-full">
       <color attach="background" args={["#f4efe7"]} />
       <hemisphereLight args={["#fff6e8", "#c9bda9", 1.1]} />
       <directionalLight
