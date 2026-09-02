@@ -1,14 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Father } from "@/components/sections/Father";
-import { LegacySection } from "@/components/sections/LegacySection";
 import { PortfolioPreview } from "@/components/sections/PortfolioPreview";
-import { Services } from "@/components/sections/Services";
 import { RoomShowcase } from "@/components/sections/RoomShowcase";
-import { Philosophy } from "@/components/sections/Philosophy";
-import { Process } from "@/components/sections/Process";
-import { Achievements } from "@/components/sections/Achievements";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { Contact } from "@/components/sections/Contact";
@@ -35,15 +28,8 @@ function Index() {
   return (
     <>
       <Hero />
-      <About />
-      <Father />
-      <LegacySection />
       <PortfolioPreview />
-      <Services />
       <RoomShowcase />
-      <Philosophy />
-      <Process />
-      <Achievements />
       <Testimonials />
       <GallerySection />
       <Contact />
