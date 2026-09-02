@@ -13,7 +13,7 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
 
   --color-background: var(--background);
@@ -64,7 +64,7 @@
   --beige: oklch(0.885 0.024 78);
   --clay: oklch(0.72 0.045 62);
   --charcoal: oklch(0.32 0.008 60);
-  --bronze: oklch(0.62 0.075 68);
+  --bronze: oklch(0.4 0.045 55);
 
   --background: var(--paper);
   --foreground: var(--ink);
