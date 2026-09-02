@@ -11,7 +11,7 @@ export function Achievements() {
       initMotion();
       const nodes = gsap.utils.toArray<HTMLElement>("[data-count]");
       nodes.forEach((node) => {
-        const target = Number(node.dataset.count);
+        const target = Number(node.dataset["count"]);
         if (prefersReducedMotion()) {
           node.textContent = String(target);
           return;

@@ -9,7 +9,7 @@ const RoomScene = lazy(() => import("@/components/three/RoomScene"));
 
 export function RoomShowcase() {
   const [index, setIndex] = useState(0);
-  const finish = finishes[index];
+  const finish = finishes[index] ?? finishes[0]!;
 
   return (
     <section className="bg-background px-6 py-28 md:px-12 md:py-40">

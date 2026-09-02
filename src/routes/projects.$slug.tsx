@@ -33,7 +33,7 @@ export const Route = createFileRoute("/projects/$slug")({
 function ProjectPage() {
   const { project } = Route.useLoaderData();
   const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
+  const next = projects[(index + 1) % projects.length]!;
 
   return (
     <article className="bg-background pb-32 pt-32 md:pt-40">

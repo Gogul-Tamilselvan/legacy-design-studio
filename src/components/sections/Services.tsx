@@ -77,7 +77,7 @@ export function Services() {
                   />
                 ))}
                 <div className="absolute inset-x-0 bottom-0 veil p-6">
-                  <p className="font-display text-2xl text-background">{services[active].title}</p>
+                  <p className="font-display text-2xl text-background">{services[active]!.title}</p>
                 </div>
               </div>
             </div>

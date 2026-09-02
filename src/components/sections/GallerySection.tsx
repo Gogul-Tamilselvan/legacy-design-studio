@@ -62,9 +62,9 @@ export function GallerySection() {
             <X className="h-7 w-7" strokeWidth={1} />
           </button>
           <figure className="max-h-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-            <img src={gallery[open].src} alt={gallery[open].alt} className="max-h-[80vh] w-auto object-contain" />
+            <img src={gallery[open]!.src} alt={gallery[open]!.alt} className="max-h-[80vh] w-auto object-contain" />
             <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.2em] text-background/60">
-              {gallery[open].alt}
+              {gallery[open]!.alt}
             </figcaption>
           </figure>
         </div>

@@ -54,8 +54,8 @@ function DepthPlane() {
 
   useFrame((state, delta) => {
     if (!mat.current) return;
-    mat.current.uniforms.uTime.value += delta;
-    const m = mat.current.uniforms.uMouse.value as THREE.Vector2;
+    mat.current.uniforms["uTime"]!.value += delta;
+    const m = mat.current.uniforms["uMouse"]!.value as THREE.Vector2;
     m.x += (state.pointer.x - m.x) * 0.045;
     m.y += (state.pointer.y - m.y) * 0.045;
   });

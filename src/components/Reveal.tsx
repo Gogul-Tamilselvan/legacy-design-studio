@@ -23,7 +23,7 @@ export function Reveal({
   stagger = 0.09,
   items = false,
 }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<any>(null);
 
   useGSAP(
     () => {
