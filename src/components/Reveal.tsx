@@ -5,7 +5,7 @@ import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  as?: ElementType;
+  as?: any;
   delay?: number;
   y?: number;
   stagger?: number;
