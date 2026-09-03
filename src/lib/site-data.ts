@@ -1,18 +1,19 @@
-import portraitAadesh from "@/assets/portrait-aadesh.jpg";
-import portraitFather from "@/assets/portrait-father.jpg";
-import legacyDuo from "@/assets/legacy-duo.jpg";
-import heroInterior from "@/assets/hero-interior.jpg";
-import p1 from "@/assets/project-1.jpg";
-import p2 from "@/assets/project-2.jpg";
-import p3 from "@/assets/project-3.jpg";
-import p4 from "@/assets/project-4.jpg";
-import p5 from "@/assets/project-5.jpg";
-import p6 from "@/assets/project-6.jpg";
-import p7 from "@/assets/project-7.jpg";
-import p8 from "@/assets/project-8.jpg";
-import detailMaterials from "@/assets/detail-materials.jpg";
-import detailJoinery from "@/assets/detail-joinery.jpg";
-import detailStudio from "@/assets/detail-studio.jpg";
+// Assets are served statically from /public/assets by Next.js.
+const portraitAadesh = "/assets/portrait-aadesh.jpg";
+const portraitFather = "/assets/portrait-father.jpg";
+const legacyDuo = "/assets/legacy-duo.jpg";
+const heroInterior = "/assets/hero-interior.jpg";
+const p1 = "/assets/project-1.jpg";
+const p2 = "/assets/project-2.jpg";
+const p3 = "/assets/project-3.jpg";
+const p4 = "/assets/project-4.jpg";
+const p5 = "/assets/project-5.jpg";
+const p6 = "/assets/project-6.jpg";
+const p7 = "/assets/project-7.jpg";
+const p8 = "/assets/project-8.jpg";
+const detailMaterials = "/assets/detail-materials.jpg";
+const detailJoinery = "/assets/detail-joinery.jpg";
+const detailStudio = "/assets/detail-studio.jpg";
 
 export const images = {
   portraitAadesh,
@@ -256,18 +257,18 @@ export const projects: Project[] = [
 export const categories = ["All", "Residential", "Villas", "Apartments", "Commercial", "Hospitality"];
 
 export const services = [
-  { n: "01", title: "Residential Interior Design", body: "Complete homes designed around how a family actually lives, from planning to final styling.", image: p1 },
-  { n: "02", title: "Luxury Home Interiors", body: "High-specification residences with bespoke joinery, curated materials and layered lighting design.", image: p5 },
-  { n: "03", title: "Villa Interiors", body: "Large-format homes where architecture, landscape and interior are resolved as one composition.", image: p2 },
-  { n: "04", title: "Apartment Interiors", body: "Space-efficient, tactile apartments that feel generous regardless of footprint.", image: p7 },
-  { n: "05", title: "Commercial Interiors", body: "Retail, showroom and clinic environments designed to hold attention and convert it.", image: p8 },
-  { n: "06", title: "Office Design", body: "Workplaces planned around acoustics, focus and the culture of the organisation.", image: p3 },
-  { n: "07", title: "Space Planning", body: "Rigorous zoning, circulation and ergonomics before a single finish is selected.", image: detailStudio },
-  { n: "08", title: "3D Visualization", body: "Photoreal walkthroughs so clients experience the space fully before execution begins.", image: p6 },
-  { n: "09", title: "Furniture & Material Selection", body: "Curated procurement across Indian and international makers, sourced and quality-checked by us.", image: detailMaterials },
-  { n: "10", title: "Turnkey Interior Solutions", body: "One contract, one accountable team, from demolition to the day you move in.", image: p4 },
-  { n: "11", title: "Project Management", body: "On-site supervision, vendor coordination, cost control and weekly progress reporting.", image: detailJoinery },
-  { n: "12", title: "Custom Interior Concepts", body: "Bespoke pieces and one-off details designed and fabricated for a single space.", image: p6 },
+  { n: "01", title: "Residential Interior Design", body: "Complete homes designed around how a family actually lives, from planning to final styling.", image: p1, tags: ["Homes", "Planning", "Styling"] },
+  { n: "02", title: "Luxury Home Interiors", body: "High-specification residences with bespoke joinery, curated materials and layered lighting design.", image: p5, tags: ["Bespoke", "Materials", "Lighting"] },
+  { n: "03", title: "Villa Interiors", body: "Large-format homes where architecture, landscape and interior are resolved as one composition.", image: p2, tags: ["Villas", "Architecture", "Landscape"] },
+  { n: "04", title: "Apartment Interiors", body: "Space-efficient, tactile apartments that feel generous regardless of footprint.", image: p7, tags: ["Apartments", "Compact", "Tactile"] },
+  { n: "05", title: "Commercial Interiors", body: "Retail, showroom and clinic environments designed to hold attention and convert it.", image: p8, tags: ["Retail", "Showroom", "Clinics"] },
+  { n: "06", title: "Office Design", body: "Workplaces planned around acoustics, focus and the culture of the organisation.", image: p3, tags: ["Workplace", "Acoustics", "Culture"] },
+  { n: "07", title: "Space Planning", body: "Rigorous zoning, circulation and ergonomics before a single finish is selected.", image: detailStudio, tags: ["Zoning", "Circulation", "Ergonomics"] },
+  { n: "08", title: "3D Visualization", body: "Photoreal walkthroughs so clients experience the space fully before execution begins.", image: p6, tags: ["Renders", "Walkthroughs", "Preview"] },
+  { n: "09", title: "Furniture & Material Selection", body: "Curated procurement across Indian and international makers, sourced and quality-checked by us.", image: detailMaterials, tags: ["Procurement", "Curation", "QC"] },
+  { n: "10", title: "Turnkey Interior Solutions", body: "One contract, one accountable team, from demolition to the day you move in.", image: p4, tags: ["Turnkey", "End-to-end", "Delivery"] },
+  { n: "11", title: "Project Management", body: "On-site supervision, vendor coordination, cost control and weekly progress reporting.", image: detailJoinery, tags: ["Supervision", "Coordination", "Reporting"] },
+  { n: "12", title: "Custom Interior Concepts", body: "Bespoke pieces and one-off details designed and fabricated for a single space.", image: p6, tags: ["Custom", "One-off", "Fabrication"] },
 ];
 
 export const process = [
@@ -280,20 +281,39 @@ export const process = [
 ];
 
 export const achievements = [
-  { value: 31, suffix: "+", label: "Years of practice" },
-  { value: 248, suffix: "", label: "Projects delivered" },
+  { value: 31, suffix: "+", label: "Years of experience" },
+  { value: 248, suffix: "", label: "Major projects delivered" },
   { value: 190, suffix: "+", label: "Clients served" },
-  { value: 11, suffix: "", label: "Design awards" },
+  { value: 11, suffix: "", label: "Design awards won" },
 ];
 
-export const credentials = [
-  "B.Sc. Interior Design, Chennai School of Architecture",
-  "Advanced Diploma in Spatial Design, Milan (short residency)",
-  "Registered member, Institute of Indian Interior Designers (IIID)",
-  "Certified in AutoCAD, 3ds Max, V-Ray and SketchUp workflows",
-  "Featured —South India Design Review, Emerging Designer 2024",
-  "IIID Southern Chapter — Residential Project of the Year, 2025",
+// Grouped professional credentials used by the Achievements / Credentials section.
+export const credentialGroups = [
+  {
+    title: "Qualifications",
+    items: [
+      "B.Sc. Interior Design, Chennai School of Architecture",
+      "Advanced Diploma in Spatial Design, Milan (short residency)",
+    ],
+  },
+  {
+    title: "Certifications",
+    items: [
+      "Registered member, Institute of Indian Interior Designers (IIID)",
+      "Certified in AutoCAD, 3ds Max, V-Ray and SketchUp workflows",
+    ],
+  },
+  {
+    title: "Awards & Recognition",
+    items: [
+      "South India Design Review — Emerging Designer, 2024",
+      "IIID Southern Chapter — Residential Project of the Year, 2025",
+    ],
+  },
 ];
+
+// Kept for backwards compatibility with anything still importing the flat list.
+export const credentials = credentialGroups.flatMap((g) => g.items);
 
 export const testimonials = [
   {
@@ -301,24 +321,32 @@ export const testimonials = [
       "We had spoken to four studios. Aadesh was the only one who asked how we spend our evenings before he showed us a single image. The house is exactly what we described but never could have drawn.",
     name: "Meera & Rahul Iyer",
     project: "The Quiet Penthouse",
+    date: "05 Jan, 2026",
+    avatar: p1,
   },
   {
     quote:
       "Thirty years of experience on site is not something you can fake. Mr. Ramanathan caught structural issues our contractor missed, and the handover was flawless.",
     name: "Dr. S. Krishnan",
     project: "Casa Terra",
+    date: "18 Nov, 2025",
+    avatar: p2,
   },
   {
     quote:
       "Our headquarters was delivered in phases without a single day of downtime. Clients now comment on the office before they comment on the pitch.",
     name: "Vikram Menon",
     project: "Meridian Workspace",
+    date: "27 Aug, 2025",
+    avatar: p3,
   },
   {
     quote:
       "Every material sample was brought to our home, in our light, before we approved it. That level of care is rare.",
     name: "Anjali Prasad",
     project: "Linen House",
+    date: "14 May, 2025",
+    avatar: p4,
   },
 ];
 

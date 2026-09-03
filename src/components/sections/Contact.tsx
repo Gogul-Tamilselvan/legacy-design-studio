@@ -1,7 +1,10 @@
+"use client";
+
 import { useState } from "react";
 import { toast } from "sonner";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
+import { ActionButton } from "@/components/ActionButton";
 import { studio } from "@/lib/site-data";
 
 const projectTypes = [
@@ -15,11 +18,15 @@ const projectTypes = [
 
 const budgets = ["Under ₹25 L", "₹25 L – ₹60 L", "₹60 L – ₹1.5 Cr", "Above ₹1.5 Cr"];
 
-const field =
-  "w-full border-0 border-b border-border bg-transparent py-3 text-sm outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-bronze";
+type Tone = "dark" | "light";
 
-export function Contact() {
+export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fullHeight?: boolean }) {
   const [sending, setSending] = useState(false);
+  const light = tone === "light";
+
+  const field = `w-full border-0 border-b bg-transparent py-3 text-sm outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-bronze ${
+    light ? "border-border text-foreground" : "border-background/25 text-background"
+  }`;
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,36 +51,68 @@ export function Contact() {
     e.currentTarget.reset();
   };
 
+  const optionText = light ? "" : "[&>option]:text-foreground";
+
   return (
-    <section id="contact" className="bg-ink px-6 py-28 text-background md:px-12 md:py-40">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="max-w-4xl">
-          <p className="eyebrow">Start your project</p>
+    <section
+      id="contact"
+      className={`px-6 md:px-12 ${
+        fullHeight
+          ? "flex min-h-screen items-center py-24 md:py-28"
+          : "py-28 md:py-40"
+      } ${light ? "bg-background text-foreground" : "bg-ink text-background"}`}
+    >
+      <div className="mx-auto w-full max-w-[1300px]">
+        {/* Header */}
+        <div
+          className={`flex items-end justify-between gap-6 border-b pb-8 ${
+            light ? "border-border" : "border-background/15"
+          }`}
+        >
+          <div className="flex items-baseline gap-4">
+            <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">05</span>
+            <p className="eyebrow">Start your project</p>
+          </div>
+          <p
+            className={`hidden text-[0.7rem] uppercase tracking-[0.24em] sm:block ${
+              light ? "text-muted-foreground" : "text-background/50"
+            }`}
+          >
+            Replies within one working day
+          </p>
+        </div>
+
+        <div className={`max-w-4xl ${fullHeight ? "mt-8" : "mt-12"}`}>
           <SplitLines
             lines={["Let's create", "something extraordinary."]}
-            className="mt-6"
-            lineClassName="font-display text-4xl font-light leading-[1.05] text-background md:text-7xl"
+            lineClassName={`font-display font-semibold leading-[1.05] tracking-[-0.01em] ${
+              fullHeight ? "text-3xl md:text-5xl" : "text-4xl md:text-7xl"
+            } ${light ? "" : "text-background"}`}
           />
         </div>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-[1.2fr_0.8fr]">
+        <div
+          className={`grid lg:grid-cols-[1.2fr_0.8fr] ${
+            fullHeight ? "mt-10 gap-10" : "mt-20 gap-16"
+          }`}
+        >
           <Reveal>
-            <form onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2">
+            <form onSubmit={onSubmit} className={`grid sm:grid-cols-2 ${fullHeight ? "gap-5" : "gap-8"}`}>
               <label className="block">
                 <span className="eyebrow">Name</span>
-                <input name="name" required placeholder="Your full name" className={`${field} text-background`} />
+                <input name="name" required placeholder="Your full name" className={field} />
               </label>
               <label className="block">
                 <span className="eyebrow">Phone</span>
-                <input name="phone" required placeholder="+91" className={`${field} text-background`} />
+                <input name="phone" required placeholder="+91" className={field} />
               </label>
               <label className="block">
                 <span className="eyebrow">Email</span>
-                <input name="email" type="email" required placeholder="you@email.com" className={`${field} text-background`} />
+                <input name="email" type="email" required placeholder="you@email.com" className={field} />
               </label>
               <label className="block">
                 <span className="eyebrow">Project type</span>
-                <select name="type" required className={`${field} text-background [&>option]:text-foreground`}>
+                <select name="type" required className={`${field} ${optionText}`}>
                   {projectTypes.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
@@ -81,15 +120,15 @@ export function Contact() {
               </label>
               <label className="block">
                 <span className="eyebrow">Location</span>
-                <input name="location" placeholder="City / area" className={`${field} text-background`} />
+                <input name="location" placeholder="City / area" className={field} />
               </label>
               <label className="block">
                 <span className="eyebrow">Approximate size</span>
-                <input name="size" placeholder="e.g. 2,400 sq.ft" className={`${field} text-background`} />
+                <input name="size" placeholder="e.g. 2,400 sq.ft" className={field} />
               </label>
               <label className="block sm:col-span-2">
                 <span className="eyebrow">Budget range</span>
-                <select name="budget" className={`${field} text-background [&>option]:text-foreground`}>
+                <select name="budget" className={`${field} ${optionText}`}>
                   {budgets.map((b) => (
                     <option key={b}>{b}</option>
                   ))}
@@ -101,23 +140,26 @@ export function Contact() {
                   name="message"
                   rows={4}
                   placeholder="Tell us about the space and what you would like it to become."
-                  className={`${field} resize-none text-background`}
+                  className={`${field} resize-none`}
                 />
               </label>
-              <button
+              <ActionButton
                 type="submit"
+                tone={light ? "solid" : "invert"}
                 disabled={sending}
-                className="sm:col-span-2 mt-2 w-full bg-background px-8 py-5 text-[0.7rem] uppercase tracking-[0.24em] text-foreground transition-colors duration-500 hover:bg-bronze hover:text-background disabled:opacity-60 sm:w-auto sm:justify-self-start sm:px-14"
+                className="mt-2 sm:col-span-2 sm:justify-self-start"
               >
                 Book a consultation
-              </button>
+              </ActionButton>
             </form>
           </Reveal>
 
-          <Reveal className="space-y-10" items>
+          <Reveal className={fullHeight ? "space-y-6" : "space-y-10"} items>
             <div>
               <p className="eyebrow">Studio</p>
-              <p className="mt-3 text-sm leading-relaxed text-background/70">{studio.address}</p>
+              <p className={`mt-3 text-sm leading-relaxed ${light ? "text-muted-foreground" : "text-background/70"}`}>
+                {studio.address}
+              </p>
             </div>
             <div className="space-y-2">
               <p className="eyebrow">Direct</p>
@@ -139,7 +181,11 @@ export function Contact() {
                 Instagram
               </a>
             </div>
-            <div className="aspect-[4/3] w-full overflow-hidden border border-background/20 grayscale">
+            <div
+              className={`w-full overflow-hidden border grayscale ${
+                fullHeight ? "aspect-[16/9]" : "aspect-[4/3]"
+              } ${light ? "border-border" : "border-background/20"}`}
+            >
               <iframe
                 title="Aadesh Interiors studio location on Google Maps"
                 src={studio.maps}

@@ -1,8 +1,11 @@
+"use client";
+
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import heroInterior from "@/assets/hero-interior.jpg";
+
+const heroInterior = "/assets/hero-interior.jpg";
 
 const vertex = /* glsl */ `
   uniform float uTime;
@@ -81,7 +84,7 @@ export default function HeroScene() {
       gl={{ antialias: true, alpha: false }}
       className="h-full w-full"
     >
-      <color attach="background" args={["#1a1613"]} />
+      <color attach="background" args={["#3d3229"]} />
       <DepthPlane />
     </Canvas>
   );

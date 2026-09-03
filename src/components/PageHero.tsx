@@ -10,14 +10,14 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, lines, intro }: PageHeroProps) {
   return (
     <section className="relative bg-background px-6 pb-16 pt-36 md:px-12 md:pb-24 md:pt-48">
-      <div className="mx-auto max-w-[1600px]">
+      <div className="mx-auto max-w-[1300px]">
         <Reveal>
           <p className="eyebrow">{eyebrow}</p>
         </Reveal>
         <SplitLines
           lines={lines}
           className="mt-6"
-          lineClassName="font-display text-5xl font-light leading-[1.04] md:text-8xl"
+          lineClassName="font-display text-5xl font-semibold leading-[1.04] md:text-8xl"
         />
         {intro && (
           <Reveal delay={0.15}>

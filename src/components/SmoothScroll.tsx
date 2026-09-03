@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { gsap, ScrollTrigger, initMotion, prefersReducedMotion } from "@/lib/motion";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
@@ -17,14 +19,14 @@ export function Services() {
 
   return (
     <section id="services" className="bg-background px-6 py-28 md:px-12 md:py-40" onMouseMove={onMove}>
-      <div className="mx-auto max-w-[1600px]">
+      <div className="mx-auto max-w-[1300px]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">What we do</p>
             <SplitLines
               lines={["Services"]}
               className="mt-5"
-              lineClassName="font-display text-5xl font-light md:text-7xl"
+              lineClassName="font-display text-5xl font-semibold md:text-7xl"
             />
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -46,7 +48,7 @@ export function Services() {
               >
                 <span className="pl-2 font-display text-lg text-bronze md:pl-4">{s.n}</span>
                 <span className="pr-2 md:pr-6">
-                  <span className="block font-display text-2xl font-light md:text-3xl">{s.title}</span>
+                  <span className="block font-display text-2xl font-semibold md:text-3xl">{s.title}</span>
                   <span
                     className={`mt-2 block max-w-xl text-sm leading-relaxed text-muted-foreground transition-all duration-500 ${
                       active === i ? "max-h-24 opacity-100" : "max-h-0 overflow-hidden opacity-0 lg:max-h-0"

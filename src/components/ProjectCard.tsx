@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { RevealImage } from "@/components/Reveal";
 import type { Project } from "@/lib/site-data";
 
@@ -23,8 +25,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
   return (
     <Link
       ref={ref}
-      to="/projects/$slug"
-      params={{ slug: project.slug }}
+      href={`/projects/${project.slug}`}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       className="group block transition-transform duration-500 ease-out will-change-transform"
@@ -45,7 +46,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
       </div>
       <div className="mt-5 flex items-start justify-between gap-6 border-t border-border pt-4">
         <div>
-          <h3 className="font-display text-2xl font-light md:text-3xl">{project.name}</h3>
+          <h3 className="font-display text-2xl font-semibold md:text-3xl">{project.name}</h3>
           <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">{project.location}</p>
         </div>
         <p className="shrink-0 text-right text-xs uppercase tracking-[0.18em] text-bronze">

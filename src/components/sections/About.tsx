@@ -1,11 +1,13 @@
+"use client";
+
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap, initMotion, prefersReducedMotion, isCoarseOrSmall } from "@/lib/motion";
+import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { Reveal } from "@/components/Reveal";
 import { SplitLines } from "@/components/SplitLines";
-import { images, credentials } from "@/lib/site-data";
+import { images, studio } from "@/lib/site-data";
 
-const strengths = [
+const expertise = [
   "Space planning & spatial flow",
   "Material and finish curation",
   "Lighting design",
@@ -16,11 +18,12 @@ const strengths = [
 
 export function About() {
   const ref = useRef<HTMLElement>(null);
+  const years = new Date().getFullYear() - studio.founded;
 
   useGSAP(
     () => {
       initMotion();
-      if (prefersReducedMotion() || isCoarseOrSmall()) return;
+      if (prefersReducedMotion()) return;
       gsap.to("[data-about-img]", {
         yPercent: -12,
         ease: "none",
@@ -31,71 +34,98 @@ export function About() {
   );
 
   return (
-    <section id="about" ref={ref} className="relative bg-background px-6 py-28 md:px-12 md:py-40">
-      <div className="mx-auto grid max-w-[1600px] gap-16 lg:grid-cols-[0.85fr_1fr] lg:gap-24">
-        <div className="relative">
-          <div className="overflow-hidden">
-            <img
-              data-about-img
-              src={images.portraitAadesh}
-              alt="Portrait of Aadesh, principal interior designer"
-              width={1024}
-              height={1280}
-              loading="lazy"
-              className="h-[520px] w-full scale-110 object-cover md:h-[700px]"
-            />
+    <section
+      id="about"
+      ref={ref}
+      className="relative bg-background px-6 py-24 md:px-12 md:py-32"
+    >
+      <div className="mx-auto w-full max-w-[1300px]">
+        {/* Section header */}
+        <div className="flex items-end justify-between gap-6 border-b border-border pb-8">
+          <div className="flex items-baseline gap-4">
+            <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">01</span>
+            <p className="eyebrow">About the designer</p>
           </div>
-          <div className="absolute -bottom-8 left-6 hidden bg-background px-8 py-6 shadow-[var(--shadow-soft)] md:block">
-            <p className="font-display text-5xl font-light">12</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">Years designing</p>
-          </div>
+          <p className="hidden text-[0.7rem] uppercase tracking-[0.24em] text-muted-foreground sm:block">
+            {studio.designer} — {studio.title.split("|")[0]?.trim()}
+          </p>
         </div>
 
-        <div className="lg:pt-10">
-          <p className="eyebrow">About the designer</p>
-          <SplitLines
-            lines={["I do not decorate", "rooms. I design", "the way you live."]}
-            className="mt-6"
-            lineClassName="font-display text-4xl font-light leading-[1.06] md:text-6xl"
-          />
-
-          <Reveal className="mt-10 space-y-6 text-[0.95rem] leading-relaxed text-muted-foreground" items>
-            <p>
-              I grew up on construction sites. My father would take me along on Sunday inspections, and while he checked
-              plumb lines and joinery gaps, I was drawing the rooms in the margins of his site register. Interior design
-              was never a career decision — it was the only language I already spoke.
-            </p>
-            <p>
-              After formal training in interior design and a short residency studying spatial design in Milan, I came
-              back to Chennai to join the family practice. What I brought back was not a style but a discipline: design
-              the plan first, choose the finishes last, and never let an image win over how a space actually functions.
-            </p>
-            <p>
-              My philosophy is simple. A well-designed interior should be quiet on the first visit and rewarding on the
-              hundredth. It should hold light well, age gracefully, and belong unmistakably to the person who lives in
-              it — not to a catalogue, not to a trend, and not to me.
-            </p>
-          </Reveal>
-
-          <div className="mt-14 grid gap-10 sm:grid-cols-2">
-            <div>
-              <p className="eyebrow">Expertise</p>
-              <Reveal className="mt-5 space-y-3" items stagger={0.06}>
-                {strengths.map((s) => (
-                  <p key={s} className="flex items-baseline gap-3 text-sm">
-                    <span className="h-px w-4 shrink-0 translate-y-[-4px] bg-bronze" />
-                    {s}
+        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[0.78fr_1fr] lg:gap-20">
+          {/* Portrait */}
+          <div className="relative mb-16 lg:mb-0">
+            {/* Bronze frame accent */}
+            <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/40 md:block" />
+            <div className="relative overflow-hidden">
+              <img
+                data-about-img
+                src={images.portraitAadesh}
+                alt="Portrait of Aadesh, principal interior designer"
+                width={1024}
+                height={1280}
+                loading="lazy"
+                className="h-[52vh] min-h-[360px] w-full scale-110 object-cover lg:h-[72vh] lg:min-h-0"
+              />
+              {/* Name + role overlay, top right */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-end bg-gradient-to-b from-ink/55 to-transparent p-6 text-right">
+                <div>
+                  <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
+                    {studio.designer}
                   </p>
-                ))}
-              </Reveal>
+                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
+                    Principal Designer
+                  </p>
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="eyebrow">Qualifications</p>
-              <Reveal className="mt-5 space-y-3" items stagger={0.06}>
-                {credentials.map((c) => (
-                  <p key={c} className="text-sm leading-relaxed text-muted-foreground">
-                    {c}
-                  </p>
+            {/* Experience badge */}
+            <div className="absolute -bottom-6 left-5 flex items-center gap-4 border border-border bg-background px-6 py-5 shadow-[var(--shadow-soft)]">
+              <p className="font-display text-5xl font-semibold leading-none text-foreground">{years}</p>
+              <div className="h-10 w-px bg-bronze/60" />
+              <p className="max-w-[6rem] text-[0.62rem] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
+                Years shaping interiors
+              </p>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div>
+            <SplitLines
+              lines={["I do not decorate rooms.", "I design the way you live."]}
+              lineClassName="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.01em] md:text-5xl"
+            />
+
+            <Reveal className="mt-8 max-w-2xl" y={20}>
+              <p className="text-lg leading-relaxed text-foreground/90 md:text-xl">
+                I grew up on construction sites, sketching rooms in the margins of my father&apos;s site register.
+              </p>
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+                After formal training and a short spatial-design residency in Milan, I returned to the family practice
+                with a discipline rather than a style: plan the space first, choose finishes last, and never let an
+                image win over how a room actually works. A good interior should be quiet on the first visit and
+                rewarding on the hundredth — holding light well, ageing gracefully, and belonging unmistakably to the
+                person who lives in it.
+              </p>
+            </Reveal>
+
+            {/* Expertise */}
+            <div className="mt-12 border-t border-border pt-10">
+              <p className="eyebrow">Expertise</p>
+              <Reveal
+                className="mt-5 grid gap-x-10 sm:grid-cols-2 [&>*]:border-b [&>*]:border-border/70"
+                items
+                stagger={0.05}
+              >
+                {expertise.map((s) => (
+                  <div
+                    key={s}
+                    className="group flex items-center gap-3 py-2.5 text-[0.85rem] text-foreground/85 transition-colors duration-500 hover:text-bronze"
+                  >
+                    <span className="h-px w-0 bg-bronze transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-6" />
+                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                      {s}
+                    </span>
+                  </div>
                 ))}
               </Reveal>
             </div>

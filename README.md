@@ -1,5 +1,12 @@
 # Legacy Design Studio
 
+> **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · GSAP · React Three Fiber.
+> Routes live in `src/app`, shared UI in `src/components`, content in `src/lib/site-data.ts`, and images in `public/assets`.
+>
+> **Commands:** `npm run dev` (dev server), `npm run build` (production build), `npm run start` (serve the build), `npm run lint`.
+
+---
+
 i need new website using these animation skills. each and every section should have animations and 3d .so create a next js website for these requirements
 the website is interior site. theme should be white based. white black, brown shades, and.
 dont need usual ordinary website. need 3d animated and interactable website.

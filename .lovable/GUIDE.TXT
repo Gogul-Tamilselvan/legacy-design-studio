@@ -1,0 +1,332 @@
+Website Requirement — Premium Interior Design Portfolio
+
+I am an Interior Designer and I want a premium, elegant, modern and high-end professional website that represents both my personal identity as an Interior Designer and our family’s established business.
+
+The website should feel like a luxury interior design studio website, with strong visual presentation, smooth animations, premium typography and a sophisticated layout. It should look professional enough to present to high-value residential and commercial clients.
+
+1. Hero / Home Section
+
+The first screen should immediately create a premium impression.
+
+Please feature:
+
+* My professional photograph prominently
+* My name and professional title
+* A powerful short introduction
+* A premium interior project image/video in the background
+* A clear “View Projects” / “Explore Our Work” button
+* A subtle “Contact Us” / “Start Your Project” button
+
+Example positioning:
+
+Aadesh
+Interior Designer | Design & Spaces
+
+“Transforming spaces into timeless experiences.”
+
+The hero section should have elegant animations, but nothing excessive or distracting.
+
+2. About Me
+
+Create a dedicated section introducing me professionally.
+
+Include:
+
+* My professional photograph
+* My Interior Design qualifications
+* My design philosophy
+* My approach towards designing spaces
+* My strengths and areas of expertise
+* A short personal story about my journey into Interior Design
+
+I want this section to communicate that I am not simply decorating spaces — I create functional, luxurious and meaningful environments.
+
+3. My Father’s Profile
+
+My father is an important part of our company and should have a separate professional section.
+
+Feature:
+
+* My father’s professional photograph
+* His name
+* His position/title
+* His experience
+* His role in the company
+* His achievements
+* His vision and contribution to the business
+
+The website should visually present both of us as a next-generation + experienced leadership combination.
+
+For example:
+
+Our Legacy
+“Experience that built the foundation. A new generation shaping its future.”
+
+Use both my photograph and my father’s photograph in an elegant way.
+
+4. Father & Son / Leadership Section
+
+I specifically want a premium section showing both of us together.
+
+Use our photographs professionally and create a visual story around:
+
+Experience × Vision × Design
+
+This section should communicate:
+
+* Family legacy
+* Trust
+* Experience
+* Modern design thinking
+* Continuity
+* Future growth
+
+It should feel like an established design company evolving into its next generation.
+
+5. Portfolio / Projects
+
+This should be one of the strongest sections of the website.
+
+Create a beautiful project portfolio with large, high-quality images.
+
+Categories can include:
+
+* Luxury Residential
+* Modern Homes
+* Villas
+* Apartments
+* Commercial Interiors
+* Offices
+* Hospitality
+* Custom Interiors
+
+Each project should have:
+
+* Project name
+* Location
+* Project type
+* Design concept
+* Before/after if available
+* Multiple project photographs
+* Short description
+
+Images should be displayed large and beautifully, similar to a premium architecture/interior-design studio website.
+
+6. Project Case Studies
+
+For selected projects, create detailed project pages.
+
+Each case study should show:
+
+Concept → Planning → Materials → Execution → Final Result
+
+I want visitors to understand the thought process behind the design rather than seeing only photographs.
+
+7. Services
+
+Create a premium services section explaining what we offer.
+
+Possible services:
+
+* Residential Interior Design
+* Luxury Home Interiors
+* Villa Interiors
+* Apartment Interiors
+* Commercial Interiors
+* Office Design
+* Space Planning
+* 3D Visualization
+* Furniture & Material Selection
+* Turnkey Interior Solutions
+* Project Management
+* Custom Interior Concepts
+
+Each service should have a short professional explanation.
+
+8. Design Philosophy
+
+Create a visually beautiful section explaining my design philosophy.
+
+The message should communicate:
+
+Functionality + Aesthetics + Comfort + Personal Identity
+
+Every space should be designed around the client’s lifestyle, personality and requirements while maintaining timeless aesthetics.
+
+9. Our Process
+
+Show clients how working with us happens.
+
+For example:
+
+01 — Consultation
+Understanding the client and requirements.
+
+02 — Concept
+Developing the design direction.
+
+03 — Design Development
+Materials, layouts, colours, furniture and details.
+
+04 — 3D Visualization
+Helping clients experience the space before execution.
+
+05 — Execution
+Professional implementation and coordination.
+
+06 — Final Reveal
+Delivering the completed space.
+
+Make this interactive and visually impressive.
+
+10. Achievements / Credentials
+
+Create a section for:
+
+* Qualifications
+* Certifications
+* Awards
+* Major projects
+* Years of experience
+* Client numbers
+* Other professional achievements
+
+Use animated counters where appropriate, but keep everything elegant.
+
+11. Testimonials
+
+Add a premium client testimonial section.
+
+Include:
+
+* Client name
+* Project
+* Testimonial
+* Optional client photograph
+
+Make it feel authentic and trustworthy.
+
+12. Gallery
+
+Create a visually rich gallery for:
+
+* Completed interiors
+* Design details
+* Materials
+* Furniture
+* Site work
+* Behind-the-scenes
+* Team photographs
+* Father & son professional photographs
+
+The gallery should have smooth transitions and high-quality image presentation.
+
+13. Contact / Start Your Project
+
+Create a strong final section:
+
+Let’s Create Something Extraordinary.
+
+Include:
+
+* Name
+* Phone
+* Email
+* Project type
+* Location
+* Approximate project size
+* Budget range
+* Message
+* Submit / Book Consultation button
+
+Also include our:
+
+* Phone number
+* Email
+* Office address
+* Instagram
+* WhatsApp
+* Google Maps
+
+14. Website Style
+
+The overall website should feel:
+
+Luxury • Minimal • Architectural • Modern • Elegant • Premium • Professional
+
+Please avoid:
+
+* Cheap-looking templates
+* Excessive colours
+* Cartoonish animations
+* Overly flashy effects
+* Cluttered layouts
+* Generic stock-looking design
+
+Use a sophisticated colour palette such as:
+
+* Black
+* White
+* Warm beige
+* Charcoal
+* Subtle gold/bronze accents
+
+The design should be heavily image-focused because Interior Design is a visual profession.
+
+15. Animations & User Experience
+
+I want the website to feel premium when scrolling.
+
+Use:
+
+* Smooth page transitions
+* Subtle image reveals
+* Elegant hover effects
+* Parallax where appropriate
+* Smooth scrolling
+* Project image animations
+* Minimal loading animation
+
+Animations should enhance the website rather than make it slow.
+
+16. Mobile Version
+
+The website must be perfectly responsive on:
+
+* iPhone
+* Android
+* Tablet
+* Laptop
+* Desktop
+
+The mobile website is extremely important because many clients will visit through Instagram/WhatsApp.
+
+17. SEO & Professional Setup
+
+Please also make the website:
+
+* SEO optimized
+* Fast loading
+* Image optimized without losing quality
+* Google searchable
+* Social-media friendly
+* Secure
+* Easy to update with new projects
+
+Add proper metadata, project titles, image alt text and professional page structure.
+
+18. Overall Brand Story
+
+The most important thing is that the website should tell a story:
+
+A strong foundation built by my father → a new generation led by me → modern interior design → premium execution → the future of our company.
+
+I don’t want the website to feel like just another Interior Designer portfolio.
+
+I want visitors to feel:
+
+“This is a serious, premium and trustworthy design company with experience, legacy and a new-generation creative vision.”
+
+Please use my photographs and my father’s photographs prominently throughout the website, while keeping the presentation sophisticated and realistic.
+
+The final website should feel like a high-end architectural/interior design studio website, not a basic portfolio template.

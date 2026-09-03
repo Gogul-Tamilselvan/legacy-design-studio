@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
@@ -48,7 +50,7 @@ export function Philosophy() {
       <div className="absolute inset-0 bg-ink/45" />
       <div className="relative mx-auto max-w-5xl">
         <p className="eyebrow">Design philosophy</p>
-        <p className="mt-8 font-display text-3xl font-light leading-[1.28] text-background md:text-[3.2rem] md:leading-[1.22]">
+        <p className="mt-8 font-display text-3xl font-semibold leading-[1.28] text-background md:text-[3.2rem] md:leading-[1.22]">
           {words.map((w, i) => (
             <span key={i} data-word className="inline-block">
               {w}

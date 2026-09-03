@@ -1,11 +1,13 @@
-import { useRef, type ReactNode } from "react";
+"use client";
+
+import { createElement, useRef, type ElementType, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  as?: any;
+  as?: ElementType;
   delay?: number;
   y?: number;
   stagger?: number;
@@ -23,7 +25,7 @@ export function Reveal({
   stagger = 0.09,
   items = false,
 }: RevealProps) {
-  const ref = useRef<any>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
@@ -52,11 +54,7 @@ export function Reveal({
     { scope: ref },
   );
 
-  return (
-    <Tag ref={ref} className={className}>
-      {children}
-    </Tag>
-  );
+  return createElement(Tag, { ref, className }, children);
 }
 
 /** Image container that reveals with a clip-path wipe and a slow scale-down. */
