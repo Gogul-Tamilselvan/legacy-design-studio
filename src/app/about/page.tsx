@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
-import { About } from "@/components/sections/About";
-import { Father } from "@/components/sections/Father";
-import { LegacySection } from "@/components/sections/LegacySection";
+import { AboutEditorial } from "./AboutEditorial";
 
-const title = "About the Studio — Aadesh Interiors";
+const title = "About the Studio — Aadesh & Associates";
 const description =
-  "The story of Aadesh Interiors: a principal designer shaped by three decades of family craftsmanship, formal training in Chennai and Milan, and a quiet, plan-first philosophy.";
+  "The story of Aadesh & Associates and its founder Aadesh — over 30 years of interior design built on creativity, trust and a deep understanding of every client, based in Coimbatore.";
 
 export const metadata: Metadata = {
   title,
@@ -16,16 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="About the studio"
-        lines={["Design is", "our family", "language."]}
-        intro="Aadesh Interiors pairs a young designer's formal training with a thirty-year family legacy of building — one studio, two generations, a single standard of finish."
-      />
-      <About />
-      <Father />
-      <LegacySection />
-    </>
-  );
+  return <AboutEditorial />;
 }

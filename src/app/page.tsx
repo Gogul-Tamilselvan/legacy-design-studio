@@ -12,9 +12,9 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { Contact } from "@/components/sections/Contact";
 
-const title = "Aadesh Interiors — Luxury Interior Design Studio, Chennai";
+const title = "Aadesh & Associates — Interior Design & Architecture, Coimbatore";
 const description =
-  "Award-winning interior design studio in Chennai. Three decades of family craftsmanship behind residential, villa, apartment and commercial interiors delivered turnkey.";
+  "Interior design and architecture practice in Coimbatore. Three decades of family craftsmanship behind residential, commercial, office and turnkey interiors.";
 
 export const metadata: Metadata = {
   title,

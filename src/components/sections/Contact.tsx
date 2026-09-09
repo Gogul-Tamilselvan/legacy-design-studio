@@ -33,7 +33,7 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
     setSending(true);
     const data = new FormData(e.currentTarget);
     const lines = [
-      `New enquiry — Aadesh Interiors`,
+      `New enquiry — Aadesh & Associates`,
       `Name: ${data.get("name")}`,
       `Phone: ${data.get("phone")}`,
       `Email: ${data.get("email")}`,
@@ -53,51 +53,88 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
 
   const optionText = light ? "" : "[&>option]:text-foreground";
 
+  const divider = light ? "border-border" : "border-background/15";
+  const subtle = light ? "text-muted-foreground" : "text-background/70";
+
   return (
     <section
       id="contact"
       className={`px-6 md:px-12 ${
-        fullHeight
-          ? "flex min-h-screen items-center py-24 md:py-28"
-          : "py-28 md:py-40"
+        fullHeight ? "flex min-h-screen items-center py-24 md:py-28" : "py-28 md:py-40"
       } ${light ? "bg-background text-foreground" : "bg-ink text-background"}`}
     >
       <div className="mx-auto w-full max-w-[1300px]">
-        {/* Header */}
-        <div
-          className={`flex items-end justify-between gap-6 border-b pb-8 ${
-            light ? "border-border" : "border-background/15"
-          }`}
-        >
-          <div className="flex items-baseline gap-4">
-            <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">05</span>
-            <p className="eyebrow">Start your project</p>
-          </div>
-          <p
-            className={`hidden text-[0.7rem] uppercase tracking-[0.24em] sm:block ${
-              light ? "text-muted-foreground" : "text-background/50"
-            }`}
-          >
-            Replies within one working day
-          </p>
-        </div>
+        {/* One row, two columns: left = intro + contact + map, right = form.
+            Columns are aligned to the top and separated by a hairline rule. */}
+        <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-2 lg:gap-x-24">
+          {/* ── Left column ─────────────────────────────────────────────── */}
+          <Reveal className={fullHeight ? "space-y-8" : "space-y-12"} items>
+            <div className={`flex items-baseline gap-4 border-b pb-6 ${divider}`}>
+              <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">05</span>
+              <p className="eyebrow">Start your project</p>
+            </div>
 
-        <div className={`max-w-4xl ${fullHeight ? "mt-8" : "mt-12"}`}>
-          <SplitLines
-            lines={["Let's create", "something extraordinary."]}
-            lineClassName={`font-display font-semibold leading-[1.05] tracking-[-0.01em] ${
-              fullHeight ? "text-3xl md:text-5xl" : "text-4xl md:text-7xl"
-            } ${light ? "" : "text-background"}`}
-          />
-        </div>
+            <SplitLines
+              lines={["Let's create", "something extraordinary."]}
+              lineClassName={`font-display font-semibold leading-[1.05] tracking-[-0.01em] ${
+                fullHeight ? "text-3xl md:text-4xl" : "text-4xl md:text-6xl"
+              } ${light ? "" : "text-background"}`}
+            />
 
-        <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] ${
-            fullHeight ? "mt-10 gap-10" : "mt-20 gap-16"
-          }`}
-        >
-          <Reveal>
-            <form onSubmit={onSubmit} className={`grid sm:grid-cols-2 ${fullHeight ? "gap-5" : "gap-8"}`}>
+            <p className={`max-w-md text-sm leading-relaxed ${subtle}`}>
+              Tell us about the space and what you would like it to become. We reply within one working day.
+            </p>
+
+            {/* Studio address + direct links */}
+            <div className={`grid gap-8 border-t pt-8 sm:grid-cols-2 ${divider}`}>
+              <div>
+                <p className="eyebrow">Studio</p>
+                <p className={`mt-3 text-sm leading-relaxed ${subtle}`}>{studio.address}</p>
+              </div>
+              <div className="space-y-2">
+                <p className="eyebrow">Direct</p>
+                <a href={`tel:${studio.phone.replace(/\s/g, "")}`} className="block link-underline w-fit text-sm">
+                  {studio.phone}
+                </a>
+                <a href={`mailto:${studio.email}`} className="block link-underline w-fit text-sm">
+                  {studio.email}
+                </a>
+                <a
+                  href={`https://wa.me/${studio.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block link-underline w-fit text-sm"
+                >
+                  WhatsApp
+                </a>
+                <a href={studio.instagram} target="_blank" rel="noreferrer" className="block link-underline w-fit text-sm">
+                  Instagram
+                </a>
+              </div>
+            </div>
+
+            {/* Map */}
+            <div
+              className={`w-full overflow-hidden border grayscale ${
+                fullHeight ? "aspect-[16/9]" : "aspect-[16/8]"
+              } ${light ? "border-border" : "border-background/20"}`}
+            >
+              <iframe
+                title="Aadesh & Associates studio location on Google Maps"
+                src={studio.maps}
+                loading="lazy"
+                className="h-full w-full"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </Reveal>
+
+          {/* ── Right column: form (sticky on scroll) ───────────────────── */}
+          <Reveal className={`lg:sticky lg:top-28 lg:self-start lg:border-l lg:pl-16 ${divider}`}>
+            <p className={`hidden text-[0.7rem] uppercase tracking-[0.24em] lg:block ${subtle}`}>
+              Enquiry — replies within one working day
+            </p>
+            <form onSubmit={onSubmit} className={`mt-8 grid sm:grid-cols-2 ${fullHeight ? "gap-5" : "gap-7"}`}>
               <label className="block">
                 <span className="eyebrow">Name</span>
                 <input name="name" required placeholder="Your full name" className={field} />
@@ -152,48 +189,6 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
                 Book a consultation
               </ActionButton>
             </form>
-          </Reveal>
-
-          <Reveal className={fullHeight ? "space-y-6" : "space-y-10"} items>
-            <div>
-              <p className="eyebrow">Studio</p>
-              <p className={`mt-3 text-sm leading-relaxed ${light ? "text-muted-foreground" : "text-background/70"}`}>
-                {studio.address}
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p className="eyebrow">Direct</p>
-              <a href={`tel:${studio.phone.replace(/\s/g, "")}`} className="block link-underline w-fit text-sm">
-                {studio.phone}
-              </a>
-              <a href={`mailto:${studio.email}`} className="block link-underline w-fit text-sm">
-                {studio.email}
-              </a>
-              <a
-                href={`https://wa.me/${studio.whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-                className="block link-underline w-fit text-sm"
-              >
-                WhatsApp
-              </a>
-              <a href={studio.instagram} target="_blank" rel="noreferrer" className="block link-underline w-fit text-sm">
-                Instagram
-              </a>
-            </div>
-            <div
-              className={`w-full overflow-hidden border grayscale ${
-                fullHeight ? "aspect-[16/9]" : "aspect-[4/3]"
-              } ${light ? "border-border" : "border-background/20"}`}
-            >
-              <iframe
-                title="Aadesh Interiors studio location on Google Maps"
-                src={studio.maps}
-                loading="lazy"
-                className="h-full w-full"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
           </Reveal>
         </div>
       </div>

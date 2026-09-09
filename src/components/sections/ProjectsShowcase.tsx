@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { SplitLines } from "@/components/SplitLines";
 import { ActionButton } from "@/components/ActionButton";
 import { projects, categories } from "@/lib/site-data";
@@ -10,6 +12,26 @@ import { projects, categories } from "@/lib/site-data";
 export function ProjectsShowcase() {
   const [filter, setFilter] = useState("All");
   const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Gentle parallax on the sticky preview image as the section scrolls.
+  useGSAP(
+    () => {
+      initMotion();
+      if (prefersReducedMotion()) return;
+      gsap.to("[data-preview-parallax]", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    },
+    { scope: sectionRef },
+  );
 
   const visible = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
@@ -53,7 +75,7 @@ export function ProjectsShowcase() {
   const activeProject = visible[Math.min(active, visible.length - 1)] ?? visible[0];
 
   return (
-    <section id="projects" className="bg-background px-6 py-28 text-foreground md:px-12 md:py-40">
+    <section ref={sectionRef} id="projects" className="bg-background px-6 py-28 text-foreground md:px-12 md:py-40">
       <div className="mx-auto max-w-[1300px]">
         {/* Header */}
         <div className="flex items-end justify-between gap-6 border-b border-border pb-8">
@@ -182,7 +204,7 @@ export function ProjectsShowcase() {
 
             {/* Sticky preview (desktop) */}
             <div className="order-1 hidden lg:order-2 lg:block">
-              <div className="sticky top-28">
+              <div data-preview-parallax className="sticky top-28">
                 <Link
                   href={activeProject ? `/projects/${activeProject.slug}` : "/projects"}
                   className="group block"

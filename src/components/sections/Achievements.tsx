@@ -58,36 +58,52 @@ export function Achievements() {
           </p>
         </div>
 
-        {/* Animated counters */}
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 lg:grid-cols-4 lg:gap-12">
+        {/* Animated counters — bordered cells, borders-only depth */}
+        <Reveal
+          items
+          className="mt-16 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-4"
+        >
           {achievements.map((a) => (
-            <Reveal key={a.label}>
-              <p className="font-display text-4xl font-semibold sm:text-5xl md:text-6xl">
-                <span data-count={a.value}>0</span>
-                <span className="text-bronze">{a.suffix}</span>
-              </p>
-              <p className="mt-4 text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground md:text-xs">
-                {a.label}
-              </p>
-            </Reveal>
+            <div
+              key={a.label}
+              className="group flex flex-col justify-between gap-8 bg-background p-7 transition-colors duration-500 hover:bg-sand md:p-9"
+            >
+              <span className="h-px w-8 bg-bronze transition-all duration-500 group-hover:w-14" />
+              <div>
+                <p className="tabular font-display text-5xl font-semibold leading-none md:text-6xl">
+                  <span data-count={a.value}>0</span>
+                  <span className="text-bronze">{a.suffix}</span>
+                </p>
+                <p className="mt-4 text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
+                  {a.label}
+                </p>
+              </div>
+            </div>
           ))}
-        </div>
+        </Reveal>
 
-        {/* Credential groups */}
-        <div className="mt-20 grid gap-12 border-t border-border pt-14 md:grid-cols-3 md:gap-14">
-          {credentialGroups.map((group) => (
-            <Reveal key={group.title} items className="space-y-6">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
-                {group.title}
-              </h3>
-              <ul className="space-y-5">
-                {group.items.map((item) => (
-                  <li key={item} className="flex gap-4">
-                    <span className="mt-2 h-px w-6 flex-none bg-bronze/60" />
-                    <span className="text-sm leading-relaxed text-foreground/85">{item}</span>
-                  </li>
-                ))}
-              </ul>
+        {/* Credential groups — as considered blocks */}
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {credentialGroups.map((group, gi) => (
+            <Reveal key={group.title}>
+              <div className="group flex h-full flex-col border border-border bg-background p-7 transition-colors duration-500 hover:border-bronze md:p-9">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
+                    {group.title}
+                  </h3>
+                  <span className="font-display text-sm font-semibold text-bronze/40">
+                    {String(gi + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <ul className="mt-7 space-y-5">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-4">
+                      <span className="mt-2 h-px w-6 flex-none bg-bronze/60 transition-all duration-500 group-hover:w-9" />
+                      <span className="text-sm leading-relaxed text-foreground/85">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           ))}
         </div>

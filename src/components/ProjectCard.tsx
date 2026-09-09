@@ -36,7 +36,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
           alt={`${project.name} — ${project.type} in ${project.location}`}
           width={1600}
           height={1100}
-          className={large ? "aspect-[16/10]" : "aspect-[4/3]"}
+          className={`img-edge ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}
           imgClassName="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
         />
         <div className="pointer-events-none absolute inset-0 veil opacity-0 transition-opacity duration-700 group-hover:opacity-100" />

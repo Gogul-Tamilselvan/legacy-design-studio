@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ProjectsGrid } from "./ProjectsGrid";
 
-const title = "Projects — Aadesh Interiors, Chennai";
+const title = "Projects — Aadesh & Associates, Coimbatore";
 const description =
-  "Selected interior design case studies: penthouses, villas, apartments, workspaces and hospitality interiors delivered by Aadesh Interiors.";
+  "Selected interior design case studies: penthouses, villas, apartments, workspaces and hospitality interiors delivered by Aadesh & Associates.";
 
 export const metadata: Metadata = {
   title,

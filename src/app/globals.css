@@ -148,12 +148,29 @@
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.01em;
+    /* balance headline line breaks so no single word is stranded */
+    text-wrap: balance;
+  }
+
+  p {
+    /* avoid orphans/widows in body copy */
+    text-wrap: pretty;
   }
 
   ::selection {
     background: var(--bronze);
     color: var(--paper);
   }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1px inset edge so images don't bleed into light surfaces */
+@utility img-edge {
+  outline: 1px solid rgb(0 0 0 / 0.1);
+  outline-offset: -1px;
 }
 
 @utility eyebrow {
@@ -223,5 +240,27 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Mega-menu featured caption: gentle fade + rise when the text swaps. */
+@keyframes megaCaption {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-mega-caption {
+  animation: megaCaption 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mega-caption {
+    animation: none;
   }
 }

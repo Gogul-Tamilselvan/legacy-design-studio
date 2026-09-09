@@ -1,8 +1,13 @@
 "use client";
 
+import { lazy, Suspense } from "react";
 import Image from "next/image";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
+import { ClientOnly } from "@/components/ClientOnly";
+import { prefersReducedMotion, isCoarseOrSmall } from "@/lib/motion";
+
+const AmbientDust = lazy(() => import("@/components/three/AmbientDust"));
 
 const pillars = ["Functionality", "Aesthetics", "Comfort", "Personal Identity"];
 
@@ -18,6 +23,17 @@ export function DesignPhilosophy() {
     >
       {/* Soft glow to lift the centre of the panel off the dark ground */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_0%,rgba(242,237,231,0.08),transparent_55%)]" />
+
+      {/* Atmospheric 3D dust — capable devices only, purely ambient */}
+      <ClientOnly>
+        {!isCoarseOrSmall() && !prefersReducedMotion() && (
+          <div className="pointer-events-none absolute inset-0 opacity-70">
+            <Suspense fallback={null}>
+              <AmbientDust />
+            </Suspense>
+          </div>
+        )}
+      </ClientOnly>
 
       {/* Corner registration marks */}
       {(
@@ -52,7 +68,7 @@ export function DesignPhilosophy() {
         <Reveal className="flex justify-center">
           <Image
             src="/logo.webp"
-            alt="Aadesh Interiors"
+            alt="Aadesh & Associates"
             width={2200}
             height={520}
             className="h-14 w-auto [filter:brightness(0)_invert(1)] md:h-16"

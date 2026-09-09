@@ -1,11 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { Reveal } from "@/components/Reveal";
 import { SplitLines } from "@/components/SplitLines";
-import { images, studio } from "@/lib/site-data";
+import { images, studio, founder } from "@/lib/site-data";
 
 const expertise = [
   "Space planning & spatial flow",
@@ -16,29 +13,17 @@ const expertise = [
   "Turnkey execution",
 ];
 
+const facts = [
+  { k: "Qualification", v: "Master's in Interior Design" },
+  { k: "Experience", v: "30+ years" },
+  { k: "Based in", v: "Coimbatore, India" },
+];
+
 export function About() {
-  const ref = useRef<HTMLElement>(null);
   const years = new Date().getFullYear() - studio.founded;
 
-  useGSAP(
-    () => {
-      initMotion();
-      if (prefersReducedMotion()) return;
-      gsap.to("[data-about-img]", {
-        yPercent: -12,
-        ease: "none",
-        scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
-      });
-    },
-    { scope: ref },
-  );
-
   return (
-    <section
-      id="about"
-      ref={ref}
-      className="relative bg-background px-6 py-24 md:px-12 md:py-32"
-    >
+    <section id="about" className="relative bg-background px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Section header */}
         <div className="flex items-end justify-between gap-6 border-b border-border pb-8">
@@ -51,29 +36,36 @@ export function About() {
           </p>
         </div>
 
-        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[0.78fr_1fr] lg:gap-20">
+        {/* Full-width statement headline */}
+        <SplitLines
+          lines={["I do not decorate rooms —", "I design the way you live."]}
+          className="mt-12 max-w-5xl"
+          lineClassName="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.01em] md:text-6xl"
+        />
+
+        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[0.82fr_1fr] lg:gap-20">
           {/* Portrait */}
-          <div className="relative mb-16 lg:mb-0">
+          <div className="relative mb-16 lg:mb-0 lg:sticky lg:top-24">
             {/* Bronze frame accent */}
             <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/40 md:block" />
             <div className="relative overflow-hidden">
               <img
                 data-about-img
                 src={images.portraitAadesh}
-                alt="Portrait of Aadesh, principal interior designer"
+                alt="Portrait of Aadesh, founder and interior designer of Aadesh & Associates"
                 width={1024}
                 height={1280}
                 loading="lazy"
-                className="h-[52vh] min-h-[360px] w-full scale-110 object-cover lg:h-[72vh] lg:min-h-0"
+                className="h-[52vh] min-h-[360px] w-full object-cover object-top lg:h-[72vh] lg:min-h-0"
               />
-              {/* Name + role overlay, top right */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-end bg-gradient-to-b from-ink/55 to-transparent p-6 text-right">
+              {/* Name plate */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end bg-gradient-to-t from-ink/75 via-ink/20 to-transparent p-6 text-right">
                 <div>
                   <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
                     {studio.designer}
                   </p>
                   <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
-                    Principal Designer
+                    {studio.designerRole}
                   </p>
                 </div>
               </div>
@@ -90,42 +82,54 @@ export function About() {
 
           {/* Content */}
           <div>
-            <SplitLines
-              lines={["I do not decorate rooms.", "I design the way you live."]}
-              lineClassName="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.01em] md:text-5xl"
-            />
-
-            <Reveal className="mt-8 max-w-2xl" y={20}>
+            <Reveal className="max-w-2xl" y={20}>
               <p className="text-lg leading-relaxed text-foreground/90 md:text-xl">
-                I grew up on construction sites, sketching rooms in the margins of my father&apos;s site register.
+                With over 30 years of experience in interior design, I founded Aadesh &amp; Associates out of a passion
+                for creating beautiful, functional and timeless interiors.
               </p>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-                After formal training and a short spatial-design residency in Milan, I returned to the family practice
-                with a discipline rather than a style: plan the space first, choose finishes last, and never let an
-                image win over how a room actually works. A good interior should be quiet on the first visit and
-                rewarding on the hundredth — holding light well, ageing gracefully, and belonging unmistakably to the
-                person who lives in it.
+                Over the years, my work has been built on creativity, trust, attention to detail and a deep
+                understanding of my clients&apos; needs. My greatest strength is designing spaces from the client&apos;s
+                perspective — understanding their wishes and turning their ideas into interiors they truly love. With
+                three decades of experience, I continue to bring a combination of experience, creativity and personal
+                involvement to every project.
               </p>
+            </Reveal>
+
+            {/* Quick facts */}
+            <Reveal
+              className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3"
+              items
+            >
+              {facts.map((f) => (
+                <div key={f.k} className="bg-background px-5 py-5">
+                  <p className="eyebrow">{f.k}</p>
+                  <p className="mt-2 text-sm font-medium leading-snug text-foreground">{f.v}</p>
+                </div>
+              ))}
+            </Reveal>
+
+            {/* Signature ethos */}
+            <Reveal className="mt-10" y={16}>
+              <blockquote className="border-l-2 border-bronze pl-6">
+                <p className="font-display text-xl font-semibold italic leading-snug text-foreground md:text-2xl">
+                  &ldquo;{founder.quote}&rdquo;
+                </p>
+              </blockquote>
             </Reveal>
 
             {/* Expertise */}
             <div className="mt-12 border-t border-border pt-10">
-              <p className="eyebrow">Expertise</p>
-              <Reveal
-                className="mt-5 grid gap-x-10 sm:grid-cols-2 [&>*]:border-b [&>*]:border-border/70"
-                items
-                stagger={0.05}
-              >
+              <p className="eyebrow">Areas of expertise</p>
+              <Reveal className="mt-6 flex flex-wrap gap-3" items stagger={0.05}>
                 {expertise.map((s) => (
-                  <div
+                  <span
                     key={s}
-                    className="group flex items-center gap-3 py-2.5 text-[0.85rem] text-foreground/85 transition-colors duration-500 hover:text-bronze"
+                    className="group inline-flex items-center gap-2.5 border border-border bg-sand/60 px-4 py-2.5 text-[0.82rem] text-foreground/85 transition-colors duration-500 hover:border-bronze hover:text-bronze"
                   >
-                    <span className="h-px w-0 bg-bronze transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-6" />
-                    <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
-                      {s}
-                    </span>
-                  </div>
+                    <span className="h-1.5 w-1.5 rounded-full bg-bronze/50 transition-colors duration-500 group-hover:bg-bronze" />
+                    {s}
+                  </span>
                 ))}
               </Reveal>
             </div>

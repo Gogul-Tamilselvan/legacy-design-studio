@@ -4,21 +4,21 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { SplitLines } from "@/components/SplitLines";
-import { Reveal } from "@/components/Reveal";
-import { images, studio } from "@/lib/site-data";
+import { Reveal, RevealImage } from "@/components/Reveal";
+import { studio, legacy, images } from "@/lib/site-data";
 
 const pillars = [
   {
     label: "Trust",
-    body: "Two generations personally accountable for every site. You always speak to a principal, never a coordinator.",
+    body: "A reputation earned over three decades — the trust of more than a thousand clients across Tamil Nadu.",
   },
   {
-    label: "Continuity",
-    body: "The same craftsmen network we have worked with for two decades still executes our joinery, plaster and metalwork.",
+    label: "Quality",
+    body: "Quality craftsmanship and personalised design on every project, delivered from the client's perspective.",
   },
   {
-    label: "Future growth",
-    body: "Contemporary design thinking, 3D visualization and digital project management layered onto thirty years of site instinct.",
+    label: "Client satisfaction",
+    body: "Lasting relationships built on understanding what each client truly wants and delivering it, every time.",
   },
 ];
 
@@ -27,42 +27,10 @@ export function LegacySection() {
   const now = new Date().getFullYear();
   const years = now - studio.founded;
 
-  const eras = [
-    {
-      year: `${studio.founded}`,
-      kicker: "The foundation",
-      name: "Ramanathan Subramanian",
-      role: "Founder & Managing Director",
-      img: images.portraitFather,
-      alt: "Ramanathan Subramanian, founder",
-      body: "A carpenter, a measuring tape and a rented workshop in Teynampet. He built the practice one honest handover at a time — and the standard the studio still runs on.",
-    },
-    {
-      year: "Today",
-      kicker: "The future",
-      name: studio.designer,
-      role: "Principal Designer",
-      img: images.portraitAadesh,
-      alt: "Aadesh, principal designer",
-      body: "The same discipline, a new vocabulary. Spatial planning, material curation and digital craft carry that instinct into the work of the next decade.",
-    },
-  ];
-
   useGSAP(
     () => {
       initMotion();
       if (prefersReducedMotion()) return;
-
-      // Timeline spine draws in.
-      gsap.fromTo(
-        "[data-legacy-spine]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: { trigger: "[data-legacy-timeline]", start: "top 70%", end: "bottom 60%", scrub: true },
-        },
-      );
 
       // Oversized word parallax — drifts to the left as you scroll down.
       gsap.fromTo(
@@ -84,7 +52,7 @@ export function LegacySection() {
         {/* Header */}
         <div className="flex items-end justify-between gap-6 border-b border-background/15 pb-8">
           <div className="flex items-baseline gap-4">
-            <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">03</span>
+            <span className="text-[0.7rem] font-semibold tracking-[0.24em] text-bronze">02</span>
             <p className="eyebrow">Our legacy</p>
           </div>
           <p className="hidden text-[0.7rem] uppercase tracking-[0.24em] text-background/50 sm:block">
@@ -93,63 +61,59 @@ export function LegacySection() {
         </div>
 
         <SplitLines
-          lines={["A practice handed down,", "not handed over."]}
+          lines={["A passion for design,", "a lasting legacy."]}
           className="mt-12 max-w-3xl"
           lineClassName="font-display text-4xl font-semibold leading-[1.08] text-background md:text-6xl"
         />
-        <Reveal className="mt-6 max-w-xl" y={18}>
-          <p className="text-[0.95rem] leading-relaxed text-background/70">
-            Aadesh Interiors is two generations of the same family working under one roof — the experience that built
-            the foundation, and the vision now shaping what comes next.
-          </p>
-        </Reveal>
 
-        {/* Generational timeline */}
-        <div data-legacy-timeline className="relative mt-20">
-          {/* Center spine (desktop) */}
-          <div className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-background/12 md:block">
-            <span data-legacy-spine className="absolute inset-0 block origin-top bg-bronze" />
-          </div>
-
-          <div className="flex flex-col gap-16 md:gap-28">
-            {eras.map((e, i) => (
-              <div
-                key={e.year}
-                className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${
-                  i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-                }`}
-              >
-                {/* Image */}
-                <figure className="group relative overflow-hidden">
-                  <img
-                    src={e.img}
-                    alt={e.alt}
-                    width={1024}
-                    height={1280}
-                    loading="lazy"
-                    className="h-[380px] w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 md:h-[520px]"
-                  />
-                  <span className="absolute left-5 top-5 font-display text-5xl font-semibold leading-none text-background/90 mix-blend-difference md:text-6xl">
-                    {e.year}
-                  </span>
-                </figure>
-
-                {/* Text */}
-                <div className={i % 2 === 1 ? "md:pr-10 md:text-right" : "md:pl-10"}>
-                  <p className="eyebrow">{e.kicker}</p>
-                  <h3 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">{e.name}</h3>
-                  <p className="mt-2 text-[0.7rem] uppercase tracking-[0.24em] text-bronze">{e.role}</p>
-                  <p
-                    className={`mt-5 text-[0.95rem] leading-relaxed text-background/70 ${
-                      i % 2 === 1 ? "md:ml-auto" : ""
-                    } max-w-md`}
-                  >
-                    {e.body}
+        {/* Story + father & son image */}
+        <div className="mt-14 grid gap-12 lg:grid-cols-[0.95fr_1fr] lg:items-center lg:gap-20">
+          {/* Father & son together */}
+          <Reveal className="relative" y={18}>
+            {/* bronze frame accent */}
+            <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/50 md:block" />
+            <div className="relative">
+              <RevealImage
+                src={images.legacyDuo}
+                alt="Aadesh with his father in the studio — two generations of Aadesh & Associates"
+                width={1280}
+                height={960}
+                className="aspect-[4/3] w-full"
+              />
+              {/* caption overlay */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent p-6">
+                <div>
+                  <p className="font-display text-lg font-semibold leading-none text-background md:text-xl">
+                    Two generations, one studio
+                  </p>
+                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
+                    Experience × Vision × Design
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          </Reveal>
+
+          {/* Story text */}
+          <Reveal className="space-y-6" y={18}>
+            <p className="text-lg leading-relaxed text-background/85 md:text-xl">{legacy.body[0]}</p>
+            <p className="text-[0.95rem] leading-relaxed text-background/70">{legacy.body[1]}</p>
+            <p className="text-[0.95rem] leading-relaxed text-background/70">{legacy.body[2]}</p>
+
+            {/* Stats */}
+            <div className="grid gap-px overflow-hidden border border-background/12 bg-background/12 pt-px sm:grid-cols-3">
+              {legacy.stats.map((s) => (
+                <div key={s.k} className="bg-ink px-6 py-6">
+                  <span className="tabular block font-display text-3xl font-semibold text-background md:text-4xl">
+                    {s.v}
+                  </span>
+                  <span className="mt-2 block text-[0.6rem] uppercase tracking-[0.24em] text-background/60">
+                    {s.k}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
         {/* Oversized backdrop word */}
@@ -158,7 +122,7 @@ export function LegacySection() {
             data-legacy-word
             className="pointer-events-none whitespace-nowrap text-center font-display text-[5vw] leading-none text-background/[0.06]"
           >
-            Experience × Vision × Design
+            Creativity × Functionality × Timeless Elegance
           </p>
         </div>
 
@@ -180,6 +144,11 @@ export function LegacySection() {
             </div>
           ))}
         </Reveal>
+
+        {/* Strapline */}
+        <p className="mt-16 border-t border-background/12 pt-10 text-center font-display text-xl font-semibold italic text-bronze md:text-2xl">
+          {legacy.strapline}
+        </p>
       </div>
     </section>
   );

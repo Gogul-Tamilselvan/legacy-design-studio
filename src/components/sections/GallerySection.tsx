@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { SplitLines } from "@/components/SplitLines";
 import { RevealImage } from "@/components/Reveal";
 import { gallery } from "@/lib/site-data";
@@ -53,27 +53,53 @@ export function GallerySection() {
 
       {open !== null && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm sm:p-6"
           onClick={() => setOpen(null)}
         >
           <button
             onClick={() => setOpen(null)}
             aria-label="Close gallery"
-            className="absolute right-6 top-6 text-background"
+            className="absolute right-2 top-2 flex h-12 w-12 items-center justify-center text-background transition-colors hover:text-bronze sm:right-4 sm:top-4"
           >
-            <X className="h-7 w-7" strokeWidth={1} />
+            <X className="h-6 w-6" strokeWidth={1.25} />
           </button>
+
+          {/* Prev / next — on-screen touch controls */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((i) => ((i ?? 0) - 1 + gallery.length) % gallery.length);
+            }}
+            aria-label="Previous image"
+            className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-background transition-colors hover:text-bronze sm:left-4"
+          >
+            <ChevronLeft className="h-7 w-7" strokeWidth={1.25} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((i) => ((i ?? 0) + 1) % gallery.length);
+            }}
+            aria-label="Next image"
+            className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-background transition-colors hover:text-bronze sm:right-4"
+          >
+            <ChevronRight className="h-7 w-7" strokeWidth={1.25} />
+          </button>
+
           <figure
-            className="flex max-h-full flex-col items-center"
+            className="flex max-h-full flex-col items-center px-14 sm:px-16"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={gallery[open]!.src}
               alt={gallery[open]!.alt}
-              className="mx-auto max-h-[70vh] w-auto max-w-[85vw] object-contain sm:max-w-[60vw] lg:max-w-[40vw]"
+              className="mx-auto max-h-[70vh] w-auto max-w-full object-contain sm:max-w-[60vw] lg:max-w-[40vw]"
             />
             <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.2em] text-background/60">
               {gallery[open]!.alt}
+              <span className="tabular ml-3 text-background/40">
+                {String(open + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
+              </span>
             </figcaption>
           </figure>
         </div>

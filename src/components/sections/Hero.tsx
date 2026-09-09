@@ -1,15 +1,21 @@
 "use client";
 
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown } from "lucide-react";
-import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
+import { gsap, initMotion, prefersReducedMotion, isCoarseOrSmall } from "@/lib/motion";
 import { SplitLines } from "@/components/SplitLines";
 import { ActionButton } from "@/components/ActionButton";
+import { ClientOnly } from "@/components/ClientOnly";
 import { studio, images } from "@/lib/site-data";
+
+// R3F hero scene — client-only, code-split so it never blocks first paint.
+const HeroScene = lazy(() => import("@/components/three/HeroScene"));
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  // Live scroll progress (0→1) through the hero, fed to the WebGL scene.
+  const scroll = useRef(0);
 
   useGSAP(
     () => {
@@ -34,33 +40,44 @@ export function Hero() {
         ease: "none",
         scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
       });
+      // Feed scroll progress to the WebGL scene (receding depth + darken).
+      gsap.to(scroll, {
+        current: 1,
+        ease: "none",
+        scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
+      });
     },
     { scope: ref },
   );
+
+  // 3D scene only where it makes sense: not on coarse/small screens and not
+  // when the user prefers reduced motion.
+  const enable3d = () => !isCoarseOrSmall() && !prefersReducedMotion();
 
   return (
     <section
       ref={ref}
       className="sticky top-0 z-0 h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink"
     >
-      {/* Fixed image backdrop: interior photos pinned to the viewport so the
-          hero content scrolls over a still background. */}
+      {/* Backdrop. Static interior photo is the base layer (instant paint,
+          and the fallback for mobile / reduced-motion). On capable devices an
+          animated WebGL scene fades in on top of it. */}
       <div className="absolute inset-0">
-        {/* single image on small screens — no fixed attachment (janky/broken on iOS Safari) */}
+        {/* base still image — always present */}
         <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${images.heroInterior})` }}
         />
-        {/* three fixed panels on md+ */}
-        <div className="absolute inset-0 hidden md:grid md:grid-cols-3">
-          {[images.heroInterior, images.detailStudio, images.detailMaterials].map((src, i) => (
-            <div
-              key={i}
-              className="h-full w-full bg-cover bg-center"
-              style={{ backgroundImage: `url(${src})`, backgroundAttachment: "fixed" }}
-            />
-          ))}
-        </div>
+        {/* animated 3D scene, layered over the still on md+ capable devices */}
+        <ClientOnly>
+          {enable3d() && (
+            <div className="absolute inset-0 hidden md:block motion-safe:animate-[fadeInUp_1.4s_ease-out]">
+              <Suspense fallback={null}>
+                <HeroScene scroll={scroll} />
+              </Suspense>
+            </div>
+          )}
+        </ClientOnly>
       </div>
       {/* readability scrim over the fixed images */}
       <div className="absolute inset-0 bg-ink/45" />
@@ -76,7 +93,7 @@ export function Hero() {
           className="flex items-center justify-between border-b border-background/15 pt-28 pb-5 md:pt-32"
         >
           <p className="text-[0.65rem] uppercase tracking-[0.28em] text-background/70">
-            Chennai · Est. {studio.founded}
+            Coimbatore · Est. {studio.founded}
           </p>
           <p className="hidden text-[0.65rem] uppercase tracking-[0.28em] text-background/70 sm:block">
             {studio.title}
@@ -89,7 +106,7 @@ export function Hero() {
             lines={["Aadesh"]}
             onScroll={false}
             delay={0.7}
-            lineClassName="font-display text-[26vw] leading-[0.8] text-background md:text-[16vw]"
+            lineClassName="font-display text-[clamp(4.5rem,26vw,9rem)] leading-[0.8] text-background md:text-[16vw]"
           />
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <SplitLines
@@ -106,10 +123,10 @@ export function Hero() {
             >
               <img
                 src={images.portraitAadesh}
-                alt="Aadesh, interior designer, in his Chennai studio"
+                alt="Aadesh, interior designer, in his Coimbatore studio"
                 width={1024}
                 height={1280}
-                className="h-[300px] w-full object-cover"
+                className="img-edge h-[300px] w-full object-cover"
               />
               <div className="flex items-center justify-between border-t border-bronze bg-background/10 px-4 py-3 backdrop-blur-sm">
                 <p className="text-xs uppercase tracking-[0.2em] text-background">Aadesh</p>
@@ -140,7 +157,7 @@ export function Hero() {
               { v: "Turnkey", k: "Delivery" },
             ].map((s) => (
               <div key={s.k}>
-                <p className="font-display text-2xl font-semibold text-background md:text-3xl">{s.v}</p>
+                <p className="tabular font-display text-2xl font-semibold text-background md:text-3xl">{s.v}</p>
                 <p className="mt-1 text-[0.6rem] uppercase tracking-[0.24em] text-background/60">{s.k}</p>
               </div>
             ))}

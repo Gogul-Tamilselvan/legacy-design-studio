@@ -37,19 +37,29 @@ export function Reveal({
         gsap.set(targets, { opacity: 1, y: 0 });
         return;
       }
-      gsap.fromTo(
-        targets,
-        { opacity: 0, y },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.1,
-          delay,
-          stagger,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        },
-      );
+      gsap.set(targets, { opacity: 0, y });
+      let tween: gsap.core.Tween | null = null;
+      const id = requestAnimationFrame(() => {
+        tween = gsap.fromTo(
+          targets,
+          { opacity: 0, y },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            delay,
+            stagger,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          },
+        );
+      });
+
+      return () => {
+        cancelAnimationFrame(id);
+        tween?.scrollTrigger?.kill();
+        tween?.kill();
+      };
     },
     { scope: ref },
   );
@@ -87,10 +97,21 @@ export function RevealImage({
         gsap.set([el, img], { clipPath: "inset(0%)", scale: 1 });
         return;
       }
-      gsap
-        .timeline({ scrollTrigger: { trigger: el, start: "top 90%", once: true } })
-        .fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut" })
-        .fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.6, ease: "power3.out" }, 0);
+      gsap.set(el, { clipPath: "inset(0% 0% 100% 0%)" });
+      gsap.set(img, { scale: 1.22 });
+      let tl: gsap.core.Timeline | null = null;
+      const id = requestAnimationFrame(() => {
+        tl = gsap
+          .timeline({ scrollTrigger: { trigger: el, start: "top 90%", once: true } })
+          .fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.inOut" })
+          .fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.6, ease: "power3.out" }, 0);
+      });
+
+      return () => {
+        cancelAnimationFrame(id);
+        tl?.scrollTrigger?.kill();
+        tl?.kill();
+      };
     },
     { scope: ref },
   );

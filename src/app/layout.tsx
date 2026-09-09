@@ -4,10 +4,10 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Aadesh Interiors — Luxury Interior Design Studio, Chennai",
+  title: "Aadesh & Associates — Interior Design & Architecture, Coimbatore",
   description:
-    "Premium interior design studio in Chennai. Residential, villa, apartment and commercial interiors delivered turnkey by a second-generation design family.",
-  authors: [{ name: "Aadesh Interiors" }],
+    "Interior design and architecture practice in Coimbatore. Residential, commercial, office and turnkey interiors delivered by a second-generation design family with over 30 years of experience.",
+  authors: [{ name: "Aadesh & Associates" }],
   icons: {
     icon: "/favicon.ico",
   },

@@ -1,28 +1,34 @@
 import { Reveal, RevealImage } from "@/components/Reveal";
 import { SplitLines } from "@/components/SplitLines";
-import { images, studio } from "@/lib/site-data";
+import { images, studio, founder } from "@/lib/site-data";
 
 const points = [
   {
     n: "01",
-    title: "The role he plays",
-    body: "As Founder and Managing Director, he stays close to the work — owning execution, vendor partnerships and the final word on quality for every project we sign.",
+    title: "Interior Designer & Founder",
+    body: "Founder of Amar & Associates and a highly experienced interior designer, personally involved in the work he takes on.",
   },
   {
     n: "02",
-    title: "Experience earned on site",
-    body: "Thirty years across the trade, from modest room renovations in the nineties to large turnkey homes and commercial fit-outs delivered end to end.",
+    title: "30+ years of experience",
+    body: "Over three decades in interior design, with a career built on creativity, quality craftsmanship and a strong commitment to understanding his clients' needs.",
   },
   {
     n: "03",
-    title: "What he has built",
-    body: "More than 200 completed projects, a trusted network of 60+ specialist craftsmen, and a client list that grows almost entirely by word of mouth.",
+    title: "Trusted by 1000+ clients",
+    body: "Recognised by more than a thousand clients as one of the best interior designers in Tamil Nadu, through decades of trusted work, creativity, quality and client satisfaction.",
   },
   {
     n: "04",
-    title: "The standard he holds",
-    body: "No client should ever have to manage their own project. Build it right, hand it over on time, and let the finished work do the talking.",
+    title: "His greatest achievement",
+    body: "The lasting relationships and satisfaction he has built with his clients through decades of dedicated work — interiors that are elegant, functional and personalised.",
   },
+];
+
+const stats = [
+  { v: "30+", k: "Years" },
+  { v: "1000+", k: "Clients" },
+  { v: "Amar", k: "& Associates" },
 ];
 
 export function Father() {
@@ -38,23 +44,49 @@ export function Father() {
             <p className="eyebrow">Founder</p>
           </div>
           <p className="hidden text-[0.7rem] uppercase tracking-[0.24em] text-muted-foreground sm:block">
-            Founder &amp; Managing Director · Since {studio.founded}
+            Interior Designer &amp; Founder · Amar &amp; Associates
           </p>
         </div>
 
-        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[1fr_0.68fr] lg:gap-20">
+        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[1fr_0.7fr] lg:gap-20">
           {/* Content */}
-          <div>
+          <div className="order-2 lg:order-none">
+            {/* kicker */}
+            <Reveal>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-bronze" />
+                <p className="text-[0.68rem] uppercase tracking-[0.24em] text-bronze">
+                  The generation that built the foundation
+                </p>
+              </div>
+            </Reveal>
+
             <SplitLines
-              lines={["Ramanathan", "Subramanian"]}
+              lines={["Amarnath", "Prasad"]}
+              className="mt-6"
               lineClassName="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.01em] md:text-6xl"
             />
 
             <Reveal className="mt-8 max-w-xl" y={20}>
               <p className="text-lg leading-relaxed text-foreground/90 md:text-xl">
-                It began with one carpenter, a single measuring tape and a rented workshop in Teynampet — and a
-                promise to only hand over work he would live with himself.
+                With over 30 years of experience in interior design, Amarnath Prasad is a highly experienced designer
+                and the founder of Amar &amp; Associates. His career has been built on creativity, quality craftsmanship
+                and a strong commitment to understanding his clients&apos; needs.
               </p>
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+                Over the years, he has earned the trust and appreciation of 1000+ clients, creating interiors that are
+                elegant, functional and personalised. His greatest achievement is the lasting relationships and
+                satisfaction he has built with his clients through decades of dedicated work.
+              </p>
+            </Reveal>
+
+            {/* Signature quote */}
+            <Reveal className="mt-10" y={16}>
+              <blockquote className="border-l-2 border-bronze pl-6">
+                <p className="font-display text-2xl font-semibold italic leading-snug text-foreground md:text-3xl">
+                  &ldquo;{founder.quote}&rdquo;
+                </p>
+              </blockquote>
             </Reveal>
 
             {/* Points — single column */}
@@ -77,20 +109,46 @@ export function Father() {
             </div>
           </div>
 
-          {/* Portrait — sticky */}
-          <div className="relative mb-6 lg:sticky lg:top-24 lg:mb-0 lg:self-start">
+          {/* Portrait — first on mobile, sticky right column on desktop */}
+          <div className="relative order-1 mb-2 lg:order-none lg:mb-0 lg:sticky lg:top-24 lg:self-start">
             {/* Bronze frame accent */}
             <div className="absolute -right-3 -top-3 hidden h-full w-full border border-bronze/40 md:block" />
-            <div className="relative">
+            <div className="relative overflow-hidden">
               <RevealImage
                 src={images.portraitFather}
-                alt="Ramanathan Subramanian, founder and managing director of Aadesh Interiors"
+                alt="Amarnath Prasad, interior designer and founder of Amar & Associates"
                 width={1024}
                 height={1280}
-                className="h-[52vh] min-h-[360px] w-full lg:h-[76vh] lg:min-h-0"
+                className="h-[52vh] min-h-[360px] w-full lg:h-[80vh] lg:min-h-0"
               />
+              {/* Name plate */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent p-6">
+                <div>
+                  <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
+                    {founder.name}
+                  </p>
+                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
+                    Founder · Amar &amp; Associates
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="mt-5 flex items-center gap-4">
+
+            {/* Credential strip under the portrait */}
+            <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
+              {stats.map((s) => (
+                <div key={s.k} className="bg-sand px-2 py-4 text-center sm:px-4">
+                  <p className="tabular font-display text-xl font-semibold leading-none text-foreground sm:text-2xl md:text-3xl">
+                    {s.v}
+                  </p>
+                  <p className="mt-1.5 text-[0.5rem] uppercase tracking-[0.14em] text-muted-foreground sm:text-[0.55rem] sm:tracking-[0.18em]">
+                    {s.k}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 flex items-center gap-4">
               <span className="h-px flex-1 bg-bronze" />
               <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">{years} years on site</p>
             </div>

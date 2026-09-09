@@ -20,12 +20,12 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project not found — Aadesh Interiors",
+      title: "Project not found — Aadesh & Associates",
       robots: { index: false },
     };
   }
 
-  const title = `${project.name} — ${project.type} | Aadesh Interiors`;
+  const title = `${project.name} — ${project.type} | Aadesh & Associates`;
   return {
     title,
     description: project.concept,

@@ -52,10 +52,14 @@ export function Loader() {
     { scope: ref },
   );
 
-  if (done) return null;
-
   return (
-    <div ref={ref} className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden">
+    <div
+      ref={ref}
+      aria-hidden={done}
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden ${
+        done ? "pointer-events-none invisible" : ""
+      }`}
+    >
       {/* Vertical panel background */}
       <div className="absolute inset-0 flex">
         {Array.from({ length: PANELS }).map((_, i) => (
@@ -72,7 +76,7 @@ export function Loader() {
       <div data-loader-mark className="relative z-10 flex flex-col items-center">
         <Image
           src="/logo.webp"
-          alt="Aadesh Interiors"
+          alt="Aadesh & Associates"
           width={2200}
           height={520}
           priority

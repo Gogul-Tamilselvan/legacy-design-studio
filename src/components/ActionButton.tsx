@@ -39,8 +39,8 @@ function shell(tone: Tone, className: string) {
   return [
     "group inline-flex items-stretch gap-1 font-medium uppercase tracking-[0.24em]",
     "text-[0.7rem] leading-none",
-    // whole-button lift on hover
-    "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5",
+    // whole-button lift on hover, tactile press on active
+    "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
     "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
     toneClasses[tone],
     className,

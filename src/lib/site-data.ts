@@ -1,6 +1,6 @@
 // Assets are served statically from /public/assets by Next.js.
-const portraitAadesh = "/assets/portrait-aadesh.jpg";
-const portraitFather = "/assets/portrait-father.jpg";
+const portraitAadesh = "/founder.webp";
+const portraitFather = "/Father.webp";
 const legacyDuo = "/assets/legacy-duo.jpg";
 const heroInterior = "/assets/hero-interior.jpg";
 const p1 = "/assets/project-1.jpg";
@@ -26,18 +26,60 @@ export const images = {
 };
 
 export const studio = {
-  name: "Aadesh Interiors",
+  name: "Aadesh & Associates",
   designer: "Aadesh",
-  title: "Interior Designer | Design & Spaces",
-  tagline: "Transforming spaces into timeless experiences.",
-  phone: "+91 98400 12345",
-  whatsapp: "919840012345",
-  email: "studio@aadeshinteriors.com",
-  address: "No. 14, Poes Garden Road, Teynampet, Chennai 600018, India",
-  instagram: "https://instagram.com/aadeshinteriors",
-  maps: "https://www.google.com/maps?q=Teynampet,Chennai&output=embed",
+  designerRole: "Founder & Interior Designer",
+  designerQualification: "Master's Degree in Interior Design",
+  designerExperience: "30+ years of professional experience",
+  title: "Interior Design & Architecture",
+  tagline: "Your wish, my design.",
+  phone: "+91 93450 91873",
+  phoneAlt: "+91 94437 45067",
+  whatsapp: "919345091873",
+  email: "info@aadeshassociates.com",
+  address: "206, 2nd Floor, 2-A, Saravana Complex, Punniyakodi Street, R.S. Puram, Coimbatore 641002, India",
+  instagram: "https://instagram.com/aadeshassociates",
+  maps: "https://www.google.com/maps?q=Saravana+Complex,R.S.+Puram,Coimbatore&output=embed",
   founded: 1994,
 };
+
+// Founder profile used on the About page.
+export const founder = {
+  name: "Aadesh",
+  role: "Interior Designer & Founder",
+  qualification: "Master's Degree in Interior Design",
+  experience: "30+ years of professional experience in interior design",
+  achievement:
+    "Recognised by his clients for creativity, trust, attention to detail and a deep understanding of their needs — designing spaces from the client's perspective and turning their ideas into interiors they truly love.",
+  bio: [
+    "With over 30 years of experience in interior design, Aadesh is the founder of Aadesh & Associates, with a passion for creating beautiful, functional and timeless interiors.",
+    "Over the years, his work has been built on creativity, trust, attention to detail and a deep understanding of his clients' needs. His greatest strength is designing spaces from the client's perspective — understanding their wishes and turning their ideas into interiors they truly love.",
+    "With three decades of experience, he continues to bring a combination of experience, creativity and personal involvement to every project.",
+  ],
+  quote: "Your wish, my design.",
+};
+
+// Company history / legacy used on the homepage LegacySection.
+export const legacy = {
+  body: [
+    "Aadesh & Associates carries a legacy of over 30 years in the interior design industry, founded by Amarnath Prasad with a vision to create interiors that combine creativity, functionality and timeless elegance.",
+    "What began as a passion for design has grown into a trusted name through decades of dedicated work and strong relationships with clients. With 1000+ clients placing their trust in the company, Aadesh & Associates has built its reputation through quality, personalised design and a commitment to delivering every project from the client's perspective.",
+    "Today, the company continues its legacy by combining three decades of experience with fresh ideas and modern design, while staying true to the values of trust, quality and client satisfaction.",
+  ],
+  strapline: "30+ Years of Design. 1000+ Happy Clients. One Lasting Legacy.",
+  stats: [
+    { v: "30+", k: "Years of design" },
+    { v: "1000+", k: "Happy clients" },
+    { v: "One", k: "Lasting legacy" },
+  ],
+};
+
+// Vision & mission statements used on the About / Services pages.
+export const vision =
+  "To create beautiful, functional and timeless spaces that reflect the personality, lifestyle and vision of every client, while maintaining the highest standards of creativity, quality and craftsmanship.";
+
+export const mission =
+  "To transform every client's idea into a thoughtfully designed space through personalised design, professional expertise, quality execution and complete client satisfaction. With over 30 years of experience, we believe great interior design is not just about creating beautiful spaces — it is about creating spaces people truly love to live and work in.";
 
 export type Project = {
   slug: string;
@@ -256,19 +298,213 @@ export const projects: Project[] = [
 
 export const categories = ["All", "Residential", "Villas", "Apartments", "Commercial", "Hospitality"];
 
-export const services = [
-  { n: "01", title: "Residential Interior Design", body: "Complete homes designed around how a family actually lives, from planning to final styling.", image: p1, tags: ["Homes", "Planning", "Styling"] },
-  { n: "02", title: "Luxury Home Interiors", body: "High-specification residences with bespoke joinery, curated materials and layered lighting design.", image: p5, tags: ["Bespoke", "Materials", "Lighting"] },
-  { n: "03", title: "Villa Interiors", body: "Large-format homes where architecture, landscape and interior are resolved as one composition.", image: p2, tags: ["Villas", "Architecture", "Landscape"] },
-  { n: "04", title: "Apartment Interiors", body: "Space-efficient, tactile apartments that feel generous regardless of footprint.", image: p7, tags: ["Apartments", "Compact", "Tactile"] },
-  { n: "05", title: "Commercial Interiors", body: "Retail, showroom and clinic environments designed to hold attention and convert it.", image: p8, tags: ["Retail", "Showroom", "Clinics"] },
-  { n: "06", title: "Office Design", body: "Workplaces planned around acoustics, focus and the culture of the organisation.", image: p3, tags: ["Workplace", "Acoustics", "Culture"] },
-  { n: "07", title: "Space Planning", body: "Rigorous zoning, circulation and ergonomics before a single finish is selected.", image: detailStudio, tags: ["Zoning", "Circulation", "Ergonomics"] },
-  { n: "08", title: "3D Visualization", body: "Photoreal walkthroughs so clients experience the space fully before execution begins.", image: p6, tags: ["Renders", "Walkthroughs", "Preview"] },
-  { n: "09", title: "Furniture & Material Selection", body: "Curated procurement across Indian and international makers, sourced and quality-checked by us.", image: detailMaterials, tags: ["Procurement", "Curation", "QC"] },
-  { n: "10", title: "Turnkey Interior Solutions", body: "One contract, one accountable team, from demolition to the day you move in.", image: p4, tags: ["Turnkey", "End-to-end", "Delivery"] },
-  { n: "11", title: "Project Management", body: "On-site supervision, vendor coordination, cost control and weekly progress reporting.", image: detailJoinery, tags: ["Supervision", "Coordination", "Reporting"] },
-  { n: "12", title: "Custom Interior Concepts", body: "Bespoke pieces and one-off details designed and fabricated for a single space.", image: p6, tags: ["Custom", "One-off", "Fabrication"] },
+export type Service = {
+  n: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  body: string;
+  intro: string;
+  image: string;
+  gallery: string[];
+  tags: string[];
+  features: { title: string; body: string }[];
+  deliverables: string[];
+  // Layout variant (1–5) — controls which template the detail page renders.
+  layout: 1 | 2 | 3 | 4 | 5;
+};
+
+export const services: Service[] = [
+  {
+    n: "01",
+    slug: "residential-interior-design",
+    title: "Residential Interior Design",
+    tagline: "Homes designed around how you actually live.",
+    body: "Complete homes designed around how a family actually lives, from planning to final styling.",
+    intro:
+      "We design complete homes that fit the way you live — not a template, but a space shaped around your routines, your family and the light you have. From the first layout to the final cushion, every decision is made with how the room will actually be used.",
+    image: p1,
+    gallery: [p1, p7, p6],
+    tags: ["Homes", "Planning", "Styling"],
+    features: [
+      { title: "Lifestyle-led planning", body: "Layouts built around your daily routines, storage needs and how each room is really used." },
+      { title: "Considered material palette", body: "Finishes chosen for how they age, hold light and feel underfoot — comfort as much as looks." },
+      { title: "Full styling", body: "Furniture, textiles, lighting and the finishing details that make a house feel like home." },
+    ],
+    deliverables: ["Space planning", "Material & colour scheme", "Furniture layout", "Lighting design", "Styling & handover"],
+    layout: 1,
+  },
+  {
+    n: "02",
+    slug: "commercial-interior-design",
+    title: "Commercial Interior Design",
+    tagline: "Spaces that hold attention and convert it.",
+    body: "Retail, showroom and clinic environments designed to hold attention and convert it.",
+    intro:
+      "Retail floors, showrooms and clinics designed to work commercially — guiding people through the space, framing what matters, and leaving the right impression. Good commercial design is measured in how people move, feel and return.",
+    image: p8,
+    gallery: [p8, p4, p3],
+    tags: ["Retail", "Showroom", "Clinics"],
+    features: [
+      { title: "Customer-flow planning", body: "Circulation mapped so visitors are drawn naturally to key products and zones." },
+      { title: "Brand-aligned identity", body: "Materials, colour and lighting tuned to reflect the brand the moment someone walks in." },
+      { title: "Durable specification", body: "Finishes selected to take heavy footfall and still look considered years later." },
+    ],
+    deliverables: ["Footfall & zoning study", "Brand-aligned concept", "Fixture & display design", "Lighting scheme", "Execution"],
+    layout: 2,
+  },
+  {
+    n: "03",
+    slug: "office-workspace-interiors",
+    title: "Office & Workspace Interiors",
+    tagline: "Workplaces planned around focus and culture.",
+    body: "Workplaces planned around acoustics, focus and the culture of the organisation.",
+    intro:
+      "Workplaces designed around how a team actually works — balancing focus and collaboration, managing acoustics, and reflecting the culture of the organisation. A good office is one people are glad to return to.",
+    image: p3,
+    gallery: [p3, p8, detailStudio],
+    tags: ["Workplace", "Acoustics", "Culture"],
+    features: [
+      { title: "Zoned for the work", body: "Focus, collaboration and client-facing areas planned as distinct, calibrated bands." },
+      { title: "Acoustic comfort", body: "Materials and layout tuned against real noise targets, not guesswork." },
+      { title: "Culture made visible", body: "The identity of the organisation carried through every surface and detail." },
+    ],
+    deliverables: ["Workspace zoning", "Acoustic strategy", "Furniture & systems", "Lighting & power planning", "Phased fit-out"],
+    layout: 3,
+  },
+  {
+    n: "04",
+    slug: "turnkey-interior-projects",
+    title: "Turnkey Interior Projects",
+    tagline: "One contract, one team, one point of accountability.",
+    body: "One contract, one accountable team, from demolition to the day you move in.",
+    intro:
+      "The whole project delivered under one roof — design, procurement, execution and handover — so you never have to coordinate separate contractors. One contract, one accountable team, from demolition to the day you move in.",
+    image: p4,
+    gallery: [p4, p1, p5],
+    tags: ["Turnkey", "End-to-end", "Delivery"],
+    features: [
+      { title: "Single point of contact", body: "One team owns design, build and delivery — no gaps between vendors to manage." },
+      { title: "Fixed scope & timeline", body: "Clear deliverables and a schedule agreed before work begins." },
+      { title: "Move-in ready", body: "Handover of a finished, styled, snag-free space on the agreed date." },
+    ],
+    deliverables: ["Complete design", "Procurement", "Civil & joinery works", "Coordination", "Snagging & handover"],
+    layout: 4,
+  },
+  {
+    n: "05",
+    slug: "space-planning-layout-design",
+    title: "Space Planning & Layout Design",
+    tagline: "The discipline that comes before any finish.",
+    body: "Rigorous zoning, circulation and ergonomics before a single finish is selected.",
+    intro:
+      "Before any colour or material is chosen, the plan has to work. We resolve zoning, circulation and ergonomics first — the invisible discipline that makes a finished space feel effortless to move through.",
+    image: detailStudio,
+    gallery: [detailStudio, p3, p7],
+    tags: ["Zoning", "Circulation", "Ergonomics"],
+    features: [
+      { title: "Zoning", body: "Every function given the right place, size and relationship to the rooms around it." },
+      { title: "Circulation", body: "Clear, natural movement through the space with no wasted or awkward paths." },
+      { title: "Ergonomics", body: "Heights, clearances and reach distances resolved to human scale before design begins." },
+    ],
+    deliverables: ["Site & requirement study", "Zoning plan", "Circulation diagram", "Furniture layout", "Ergonomic detailing"],
+    layout: 5,
+  },
+  {
+    n: "06",
+    slug: "furniture-custom-design",
+    title: "Furniture & Custom Design",
+    tagline: "Bespoke pieces made for a single space.",
+    body: "Bespoke furniture and one-off details designed and fabricated for a single space.",
+    intro:
+      "When nothing off-the-shelf fits, we design and fabricate it. Bespoke furniture, joinery and one-off details drawn for a specific space and made to millimetre tolerance by craftsmen we've worked with for years.",
+    image: detailMaterials,
+    gallery: [detailMaterials, detailJoinery, p6],
+    tags: ["Bespoke", "Furniture", "Fabrication"],
+    features: [
+      { title: "Designed for the space", body: "Pieces drawn to fit the exact dimensions, use and character of the room." },
+      { title: "Material honesty", body: "Solid timber, stone and metal chosen to wear well and improve with age." },
+      { title: "Workshop precision", body: "Prototyped and fabricated to guarantee shadow-gap and grain alignment." },
+    ],
+    deliverables: ["Concept sketches", "Technical drawings", "Material selection", "Prototyping", "Fabrication & install"],
+    layout: 1,
+  },
+  {
+    n: "07",
+    slug: "false-ceiling-lighting-flooring",
+    title: "False Ceiling, Lighting & Flooring",
+    tagline: "The layers that tie a room together.",
+    body: "Layered ceilings, considered lighting schemes and flooring detailed to tie every room together.",
+    intro:
+      "Ceiling, lighting and flooring are the three planes that quietly define a room. We design them together — layered ceilings, a considered lighting scheme and flooring detailed to the edge — so the space reads as one resolved whole.",
+    image: p6,
+    gallery: [p6, p1, detailJoinery],
+    tags: ["Ceiling", "Lighting", "Flooring"],
+    features: [
+      { title: "Layered ceilings", body: "Recesses, coves and levels that shape volume and conceal services cleanly." },
+      { title: "Lighting scheme", body: "Ambient, task and accent layers set to warm, comfortable levels for every use." },
+      { title: "Flooring detail", body: "Materials, transitions and edges resolved so the floor grounds the whole scheme." },
+    ],
+    deliverables: ["Ceiling design", "Lighting layout", "Fixture selection", "Flooring specification", "Coordination"],
+    layout: 2,
+  },
+  {
+    n: "08",
+    slug: "material-colour-selection",
+    title: "Material & Colour Selection",
+    tagline: "Palettes chosen for how they age and hold light.",
+    body: "Curated materials, finishes and palettes chosen for how they age and hold light.",
+    intro:
+      "The palette is the personality of a space. We curate materials, finishes and colour with a designer's eye — tested in your light, chosen for how they age, and locked into a coherent scheme before execution begins.",
+    image: detailJoinery,
+    gallery: [detailJoinery, detailMaterials, p5],
+    tags: ["Materials", "Colour", "Finishes"],
+    features: [
+      { title: "Tested in your light", body: "Samples viewed in the actual space, at the times of day you'll live in it." },
+      { title: "Coherent palette", body: "A disciplined, limited palette that holds the whole project together." },
+      { title: "Ages well", body: "Finishes chosen to improve with wear rather than date quickly." },
+    ],
+    deliverables: ["Palette concept", "Material sampling", "Finish specification", "Colour scheme", "Approval boards"],
+    layout: 3,
+  },
+  {
+    n: "09",
+    slug: "interior-renovation-redesign",
+    title: "Interior Renovation & Redesign",
+    tagline: "New life for the space you already have.",
+    body: "Reworking existing spaces — reimagined layouts, refreshed finishes and better flow.",
+    intro:
+      "Not every project starts from scratch. We rework existing spaces — opening up layouts, refreshing finishes and fixing the flow — to give a home or workplace a new life without the cost of starting over.",
+    image: p7,
+    gallery: [p7, p2, p1],
+    tags: ["Renovation", "Redesign", "Refresh"],
+    features: [
+      { title: "Assess & reimagine", body: "A clear-eyed look at what works, what doesn't, and what the space could become." },
+      { title: "Better flow", body: "Reworked layouts that fix the awkward corners and open up how the space is used." },
+      { title: "Refreshed finishes", body: "Updated materials, colour and lighting that modernise without a full rebuild." },
+    ],
+    deliverables: ["Existing-condition study", "Redesign concept", "Layout changes", "Finish upgrades", "Execution"],
+    layout: 4,
+  },
+  {
+    n: "10",
+    slug: "project-management-execution",
+    title: "Project Management & Execution",
+    tagline: "Design that actually gets built, on time.",
+    body: "On-site supervision, vendor coordination, cost control and weekly progress reporting.",
+    intro:
+      "A design is only as good as its execution. We manage the site end to end — supervision, vendor coordination, cost control and weekly reporting — so the finished space matches the drawings exactly and lands on schedule.",
+    image: p5,
+    gallery: [p5, p4, detailStudio],
+    tags: ["Supervision", "Coordination", "Reporting"],
+    features: [
+      { title: "On-site supervision", body: "Regular quality audits so the build matches the drawing, detail for detail." },
+      { title: "Vendor coordination", body: "Civil, joinery, electrical and finishing teams sequenced to work without clashes." },
+      { title: "Cost & time control", body: "Transparent budgeting and weekly progress reporting from start to handover." },
+    ],
+    deliverables: ["Project schedule", "Vendor coordination", "Quality audits", "Cost control", "Weekly reporting"],
+    layout: 5,
+  },
 ];
 
 export const process = [
@@ -281,33 +517,31 @@ export const process = [
 ];
 
 export const achievements = [
-  { value: 31, suffix: "+", label: "Years of experience" },
-  { value: 248, suffix: "", label: "Major projects delivered" },
-  { value: 190, suffix: "+", label: "Clients served" },
-  { value: 11, suffix: "", label: "Design awards won" },
+  { value: 30, suffix: "+", label: "Years of experience" },
+  { value: 1000, suffix: "+", label: "Clients served" },
+  { value: 3, suffix: "", label: "Decades of design" },
+  { value: 1, suffix: "", label: "Lasting legacy" },
 ];
 
 // Grouped professional credentials used by the Achievements / Credentials section.
 export const credentialGroups = [
   {
-    title: "Qualifications",
+    title: "Qualification",
     items: [
-      "B.Sc. Interior Design, Chennai School of Architecture",
-      "Advanced Diploma in Spatial Design, Milan (short residency)",
+      "Master's Degree in Interior Design",
     ],
   },
   {
-    title: "Certifications",
+    title: "Experience",
     items: [
-      "Registered member, Institute of Indian Interior Designers (IIID)",
-      "Certified in AutoCAD, 3ds Max, V-Ray and SketchUp workflows",
+      "30+ years of professional experience in interior design",
+      "Residential, commercial, office and turnkey interiors",
     ],
   },
   {
-    title: "Awards & Recognition",
+    title: "Recognition",
     items: [
-      "South India Design Review — Emerging Designer, 2024",
-      "IIID Southern Chapter — Residential Project of the Year, 2025",
+      "Recognised by 1000+ clients as one of the best interior designers in Tamil Nadu",
     ],
   },
 ];
@@ -326,7 +560,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Thirty years of experience on site is not something you can fake. Mr. Ramanathan caught structural issues our contractor missed, and the handover was flawless.",
+      "Thirty years of experience on site is not something you can fake. Aadesh caught issues our contractor missed, and the handover was flawless.",
     name: "Dr. S. Krishnan",
     project: "Casa Terra",
     date: "18 Nov, 2025",

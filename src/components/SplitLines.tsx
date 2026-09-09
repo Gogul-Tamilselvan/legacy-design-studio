@@ -33,19 +33,37 @@ export function SplitLines({
         gsap.set(targets, { yPercent: 0, opacity: 1 });
         return;
       }
-      gsap.fromTo(
-        targets,
-        { yPercent: 115, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.25,
-          delay,
-          stagger: 0.1,
-          ease: "power4.out",
-          ...(onScroll ? { scrollTrigger: { trigger: el, start: "top 88%", once: true } } : {}),
-        },
-      );
+
+      // Keep lines hidden up front, then build the scroll-reveal on the next
+      // frame. Deferring one frame lets ScrollTrigger finish wiring its record
+      // (start/end) before the tween attaches to it — creating the tween in the
+      // same synchronous tick as registration crashes with
+      // "Cannot read properties of undefined (reading 'end')" under Turbopack
+      // HMR / first paint. Behaviour is otherwise identical to before.
+      gsap.set(targets, { yPercent: 115, opacity: 0 });
+
+      let tween: gsap.core.Tween | null = null;
+      const id = requestAnimationFrame(() => {
+        tween = gsap.fromTo(
+          targets,
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.25,
+            delay,
+            stagger: 0.1,
+            ease: "power4.out",
+            ...(onScroll ? { scrollTrigger: { trigger: el, start: "top 88%", once: true } } : {}),
+          },
+        );
+      });
+
+      return () => {
+        cancelAnimationFrame(id);
+        tween?.scrollTrigger?.kill();
+        tween?.kill();
+      };
     },
     { scope: ref },
   );

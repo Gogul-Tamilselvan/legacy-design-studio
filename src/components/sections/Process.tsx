@@ -1,51 +1,28 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentType } from "react";
+import { MessagesSquare, Lightbulb, PencilRuler, Box, Hammer, KeyRound } from "lucide-react";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
 import { process } from "@/lib/site-data";
 
 /**
- * Distinct line-icon per process step. Drawn with currentColor so they invert
- * automatically on the dark cards.
+ * Real, meaningful icon per process step (lucide-react). Rendered with
+ * currentColor so they invert automatically on the dark active card.
+ *   01 Consultation      — conversation / listening
+ *   02 Concept           — idea / direction
+ *   03 Design Development — drawing, layouts, detailing
+ *   04 3D Visualization   — 3D render / walkthrough
+ *   05 Execution          — build / site work
+ *   06 Final Reveal       — handover / move-in keys
  */
-const icons: ReactNode[] = [
-  // 01 Consultation — concentric conversation rings
-  <svg key="i0" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <circle cx="32" cy="32" r="6" stroke="currentColor" strokeWidth="1.25" />
-    <circle cx="32" cy="32" r="14" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-    <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-  </svg>,
-  // 02 Concept — overlapping frames / idea
-  <svg key="i1" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <rect x="14" y="18" width="26" height="26" stroke="currentColor" strokeWidth="1.25" />
-    <rect x="24" y="26" width="26" height="26" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-  </svg>,
-  // 03 Design Development — layered plan lines
-  <svg key="i2" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <path d="M12 40 L32 20 L52 40" stroke="currentColor" strokeWidth="1.25" />
-    <path d="M18 44 H46" stroke="currentColor" strokeWidth="1" opacity="0.6" />
-    <path d="M22 50 H42" stroke="currentColor" strokeWidth="1" opacity="0.35" />
-  </svg>,
-  // 04 3D Visualization — isometric cube
-  <svg key="i3" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <path d="M32 14 L50 24 V44 L32 54 L14 44 V24 Z" stroke="currentColor" strokeWidth="1.25" />
-    <path d="M32 14 V34 M32 34 L50 24 M32 34 L14 24" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-  </svg>,
-  // 05 Execution — build grid / checkerboard
-  <svg key="i4" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <rect x="16" y="16" width="10" height="10" fill="currentColor" />
-    <rect x="38" y="16" width="10" height="10" stroke="currentColor" strokeWidth="1" />
-    <rect x="16" y="38" width="10" height="10" stroke="currentColor" strokeWidth="1" />
-    <rect x="38" y="38" width="10" height="10" fill="currentColor" />
-    <rect x="27" y="27" width="10" height="10" stroke="currentColor" strokeWidth="1" opacity="0.6" />
-  </svg>,
-  // 06 Final Reveal — opening doorway / arch
-  <svg key="i5" viewBox="0 0 64 64" fill="none" className="h-full w-full">
-    <path d="M20 50 V26 a12 12 0 0 1 24 0 V50" stroke="currentColor" strokeWidth="1.25" />
-    <path d="M32 50 V16" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-    <path d="M20 50 H44" stroke="currentColor" strokeWidth="1.25" />
-  </svg>,
+const icons: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
+  MessagesSquare,
+  Lightbulb,
+  PencilRuler,
+  Box,
+  Hammer,
+  KeyRound,
 ];
 
 export function Process() {
@@ -104,13 +81,17 @@ export function Process() {
 
                   {/* Middle — icon */}
                   <div className="flex flex-1 items-center justify-center py-6">
-                    <div
-                      className={`h-16 w-16 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isActive ? "scale-110 text-background" : "text-foreground/70 group-hover:scale-105"
-                      }`}
-                    >
-                      {icons[i]}
-                    </div>
+                    {(() => {
+                      const Icon = icons[i]!;
+                      return (
+                        <Icon
+                          className={`h-14 w-14 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            isActive ? "scale-110 text-background" : "text-foreground/70 group-hover:scale-105"
+                          }`}
+                          strokeWidth={1.25}
+                        />
+                      );
+                    })()}
                   </div>
 
                   {/* Bottom — description */}

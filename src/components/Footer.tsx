@@ -18,8 +18,7 @@ export function Footer() {
 
   const contacts = [
     { label: "Call", value: studio.phone, href: `tel:${studio.phone.replace(/\s/g, "")}` },
-    { label: "Email", value: studio.email, href: `mailto:${studio.email}` },
-    { label: "Instagram", value: "@aadeshinteriors", href: studio.instagram, external: true },
+    { label: "Call", value: studio.phoneAlt, href: `tel:${studio.phoneAlt.replace(/\s/g, "")}` },
     { label: "WhatsApp", value: "Message us", href: `https://wa.me/${studio.whatsapp}`, external: true },
   ];
 
@@ -59,13 +58,13 @@ export function Footer() {
           <div>
             <Image
               src="/logo.webp"
-              alt="Aadesh Interiors"
+              alt="Aadesh & Associates"
               width={2200}
               height={520}
               className="h-12 w-auto md:h-14"
             />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-background/65">
-              A family design practice in Chennai — {experience} years of building interiors that are meant to last.
+              A family design practice in Coimbatore — {experience} years of building interiors that are meant to last.
             </p>
             <p className="mt-6 text-[0.65rem] uppercase tracking-[0.22em] text-background/40">
               Since {studio.founded}
@@ -95,7 +94,7 @@ export function Footer() {
             <p className="eyebrow">Get in touch</p>
             <ul className="mt-5 space-y-4">
               {contacts.map((c) => (
-                <li key={c.label} className="flex flex-col">
+                <li key={c.value} className="flex flex-col">
                   <span className="text-[0.6rem] uppercase tracking-[0.22em] text-background/40">{c.label}</span>
                   <a
                     href={c.href}
@@ -119,14 +118,14 @@ export function Footer() {
         <div className="mx-auto flex max-w-[1300px] flex-col-reverse items-start gap-4 text-[0.7rem] uppercase tracking-[0.18em] text-background/45 md:flex-row md:items-center md:justify-between">
           <p>© {year} {studio.name}. Design &amp; Spaces.</p>
           <div className="flex items-center gap-6">
-            <span className="hidden sm:inline">Chennai, India</span>
+            <span className="hidden sm:inline">Coimbatore, India</span>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="group inline-flex items-center gap-2 text-background/70 transition-colors duration-500 hover:text-bronze"
+              className="group -my-2 inline-flex min-h-11 items-center gap-2 py-2 text-background/70 transition-colors duration-500 hover:text-bronze"
               aria-label="Back to top"
             >
               Back to top
-              <span className="flex h-8 w-8 items-center justify-center rounded-md border border-background/20 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:border-bronze">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-background/20 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:border-bronze">
                 <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
               </span>
             </button>

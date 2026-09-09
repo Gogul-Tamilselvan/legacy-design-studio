@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Contact } from "@/components/sections/Contact";
+import { ContactFlow } from "./ContactFlow";
 
-const title = "Contact — Aadesh Interiors";
+const title = "Contact — Aadesh & Associates";
 const description =
-  "Book a design consultation with Aadesh Interiors, Chennai. Tell us about your home, villa, apartment or commercial space and we will respond within one working day.";
+  "Get in touch with Aadesh & Associates, Coimbatore. Tell us about your home, office or commercial space and we will respond within one working day.";
 
 export const metadata: Metadata = {
   title,
@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <Contact tone="light" fullHeight />;
+  return <ContactFlow />;
 }
