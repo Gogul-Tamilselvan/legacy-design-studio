@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { ServicesIndex } from "./ServicesIndex";
+import { HeadInjector } from "@/components/HeadInjector";
+import { metadataForPage } from "@/lib/supabase/page-meta";
 
-const title = "Services — Aadesh & Associates";
-const description =
-  "Full-scope interior design services in Coimbatore: residential, commercial and office interiors, space planning, custom design, renovation and turnkey execution.";
+// Always render fresh so admin edits show without a rebuild.
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadataForPage("services", {
+    title: "Services — Aadesh & Associates",
+    description:
+      "Full-scope interior design services in Coimbatore: residential, commercial and office interiors, space planning, custom design, renovation and turnkey execution.",
+  });
+}
 
 export default function ServicesPage() {
-  return <ServicesIndex />;
+  return (
+    <>
+      <HeadInjector pageId="services" />
+      <ServicesIndex />
+    </>
+  );
 }

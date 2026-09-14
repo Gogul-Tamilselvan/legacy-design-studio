@@ -29,11 +29,11 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="bg-sand px-6 py-24 text-foreground md:px-12 md:py-32"
+      className="flex min-h-screen flex-col justify-center bg-sand px-6 py-24 text-foreground md:px-12 md:py-32"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1300px]">
+      <div className="mx-auto w-full max-w-[1300px]">
         {/* Header row */}
         <div className="flex items-end justify-between gap-6 border-b border-border pb-8">
           <div className="flex items-baseline gap-4">

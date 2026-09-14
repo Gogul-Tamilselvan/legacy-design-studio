@@ -1,24 +1,43 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Loader } from "@/components/Loader";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { FloatingContact } from "@/components/FloatingContact";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/lib/supabase/auth";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
+  const pathname = usePathname();
+  // The admin area has its own shell — skip the public site chrome (loading
+  // animation, nav, footer, smooth scroll, floating contact) entirely.
+  const isAdmin = pathname?.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll />
-      <Loader />
-      <Nav />
-      <main>{children}</main>
-      <Footer />
-      <Toaster position="bottom-right" />
+      <AuthProvider>
+        {isAdmin ? (
+          <>
+            {children}
+            <Toaster position="bottom-right" />
+          </>
+        ) : (
+          <>
+            <SmoothScroll />
+            <Loader />
+            <Nav />
+            <main>{children}</main>
+            <Footer />
+            <FloatingContact />
+            <Toaster position="bottom-right" />
+          </>
+        )}
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

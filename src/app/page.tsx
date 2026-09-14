@@ -11,21 +11,24 @@ import { Achievements } from "@/components/sections/Achievements";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { Contact } from "@/components/sections/Contact";
+import { HeadInjector } from "@/components/HeadInjector";
+import { metadataForPage } from "@/lib/supabase/page-meta";
 
-const title = "Aadesh & Associates — Interior Design & Architecture, Coimbatore";
-const description =
-  "Interior design and architecture practice in Coimbatore. Three decades of family craftsmanship behind residential, commercial, office and turnkey interiors.";
+// Always render fresh so admin edits show without a rebuild.
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadataForPage("home", {
+    title: "Aadesh & Associates — Interior Design & Architecture, Coimbatore",
+    description:
+      "Interior design and architecture practice in Coimbatore. Three decades of family craftsmanship behind residential, commercial, office and turnkey interiors.",
+  });
+}
 
 export default function HomePage() {
   return (
     <>
+      <HeadInjector pageId="home" />
       <Hero />
       {/* This block scrolls up and overlaps the pinned (sticky) hero,
           giving the hero a fixed-in-place feel behind the content. */}
@@ -40,7 +43,7 @@ export default function HomePage() {
         <Achievements />
         <Testimonials />
         <GallerySection />
-        <Contact tone="light" />
+        <Contact tone="light" fullHeight />
       </div>
     </>
   );

@@ -7,6 +7,7 @@ import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
 import { ActionButton } from "@/components/ActionButton";
 import { studio } from "@/lib/site-data";
+import { createLead } from "@/lib/supabase/leads";
 
 const projectTypes = [
   "Residential",
@@ -31,27 +32,54 @@ export function ContactFlow() {
   const field =
     "w-full border-0 border-b border-border bg-transparent py-3 text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-bronze";
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const type = String(data.get("type") ?? "Residential");
+    const location = String(data.get("location") ?? "").trim();
+    const size = String(data.get("size") ?? "").trim();
+    const budget = String(data.get("budget") ?? "").trim();
+    const messageBody = String(data.get("message") ?? "").trim();
+
+    // Compose the full enquiry note stored with the lead + sent via WhatsApp.
+    const details = [
+      location && `Location: ${location}`,
+      size && `Approx. size: ${size}`,
+      budget && `Budget: ${budget}`,
+      messageBody,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    // 1) Persist the lead to Supabase so it appears in the admin panel.
+    try {
+      await createLead({ name, email, phone, type, message: details || null });
+      toast.success("Thank you — we've received your enquiry and reply within one working day.");
+      form.reset();
+    } catch {
+      toast.error("Something went wrong saving your enquiry. Please try WhatsApp or call us directly.");
+    }
+
+    // 2) Also open WhatsApp as a fast, direct handoff.
     const lines = [
       `New enquiry — Aadesh & Associates`,
-      `Name: ${data.get("name")}`,
-      `Phone: ${data.get("phone")}`,
-      `Email: ${data.get("email")}`,
-      `Project type: ${data.get("type")}`,
-      `Location: ${data.get("location")}`,
-      `Approx. size: ${data.get("size")}`,
-      `Budget: ${data.get("budget")}`,
-      ``,
-      `${data.get("message")}`,
-    ].join("\n");
-
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+      `Project type: ${type}`,
+      details,
+    ]
+      .filter(Boolean)
+      .join("\n");
     window.open(`https://wa.me/${studio.whatsapp}?text=${encodeURIComponent(lines)}`, "_blank", "noopener");
-    toast.success("Thank you — your enquiry is ready to send. We reply within one working day.");
+
     setSending(false);
-    e.currentTarget.reset();
   };
 
   return (

@@ -2,12 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal, RevealImage } from "@/components/Reveal";
-import { projects, categories } from "@/lib/site-data";
+import { fetchPublishedProjects } from "@/lib/supabase/projects";
 
 export function ProjectsGrid() {
   const [filter, setFilter] = useState("All");
+  const { data: projects = [], isLoading } = useQuery({
+    queryKey: ["published-projects"],
+    queryFn: fetchPublishedProjects,
+  });
+
+  const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
   const list = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
@@ -17,7 +25,7 @@ export function ProjectsGrid() {
         <div className="mx-auto max-w-[1300px]">
           <div className="flex flex-wrap items-center justify-between gap-4 text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
             <span>Selected Work</span>
-            <span className="tabular">{projects.length} projects · 2022 — 2025</span>
+            <span className="tabular">{projects.length} projects</span>
           </div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
@@ -67,7 +75,7 @@ export function ProjectsGrid() {
                   <div className="relative overflow-hidden">
                     <RevealImage
                       src={p.cover}
-                      alt={`${p.name} — ${p.type} in ${p.location}`}
+                      alt={`${p.name} — ${p.category} in ${p.location}`}
                       width={1200}
                       height={1500}
                       className="img-edge aspect-[4/5]"
@@ -106,7 +114,12 @@ export function ProjectsGrid() {
             ))}
           </div>
 
-          {list.length === 0 && (
+          {isLoading && (
+            <div className="flex justify-center py-24">
+              <Loader2 className="h-6 w-6 animate-spin text-bronze" />
+            </div>
+          )}
+          {!isLoading && list.length === 0 && (
             <p className="border-t border-border py-24 text-center text-sm text-muted-foreground">
               No projects in this category yet.
             </p>

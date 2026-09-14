@@ -1,28 +1,27 @@
-import { Users, Mail, Briefcase, Calendar } from "lucide-react";
-import { cn } from "@/lib/cn";
+"use client";
 
-const stats = [
-  { label: "Total Leads", value: "1,248", change: "+12%", icon: Users, trend: "up" as const },
-  { label: "Pending Leads", value: "43", change: "-2", icon: Mail, trend: "down" as const },
-  { label: "Projects Completed", value: "217", change: "+5", icon: Briefcase, trend: "up" as const },
-  { label: "Active Projects", value: "28", change: "+2", icon: Calendar, trend: "up" as const },
-] as const;
-
-function TrendBadge({ trend }: { trend: "up" | "down" }) {
-  const isUp = trend === "up";
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-medium",
-        isUp ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700",
-      )}
-    >
-      {isUp ? "↑" : "↓"} {trend === "up" ? "+15%" : "-8%"}
-    </span>
-  );
-}
+import { Users, Mail, PhoneCall, Hammer } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchLeads } from "@/lib/supabase/leads";
 
 export function DashboardStats() {
+  const { data: leads = [], isLoading } = useQuery({
+    queryKey: ["leads"],
+    queryFn: fetchLeads,
+  });
+
+  const count = (status?: string) =>
+    status ? leads.filter((l) => l.status === status).length : leads.length;
+  const val = (n: number) => (isLoading ? "…" : n.toLocaleString());
+
+  // Every card is derived from real Supabase lead data.
+  const stats = [
+    { label: "Total Leads", value: val(count()), icon: Users },
+    { label: "New Leads", value: val(count("New")), icon: Mail },
+    { label: "Contacted", value: val(count("Contacted")), icon: PhoneCall },
+    { label: "In Progress", value: val(count("In Progress")), icon: Hammer },
+  ];
+
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => {
@@ -37,10 +36,6 @@ export function DashboardStats() {
               <div className="rounded-md bg-sand p-2.5">
                 <Icon className="h-5 w-5 text-ink" strokeWidth={1.5} />
               </div>
-            </div>
-            <div className="mt-4 flex items-center gap-2">
-              <TrendBadge trend={stat.trend} />
-              <p className="text-xs text-muted-foreground">vs last month</p>
             </div>
           </div>
         );

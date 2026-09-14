@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { Menu, X, ArrowUpRight, ChevronDown, Plus } from "lucide-react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
+import { ActionButton } from "@/components/ActionButton";
 import { studio, services, projects, categories } from "@/lib/site-data";
 
 type MegaKind = "services" | "projects";
@@ -20,7 +21,7 @@ type NavLink = {
 const links: NavLink[] = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services", mega: "services" },
-  { label: "Projects", to: "/projects", mega: "projects" },
+  { label: "Projects", to: "/projects" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -30,6 +31,11 @@ const featuredService = services[0];
 
 export function Nav() {
   const [atTop, setAtTop] = useState(true);
+  // Whether the bar is hidden by the scroll-direction logic.
+  const [hidden, setHidden] = useState(false);
+  // Whether the hero has been scrolled past (homepage only).
+  const [pastHero, setPastHero] = useState(false);
+  const lastYRef = useRef(0);
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<MegaKind | null>(null);
   // Content actually painted in the panel. Lags `mega` on close so the panel
@@ -43,15 +49,48 @@ export function Nav() {
   const headerRef = useRef<HTMLElement>(null);
   const megaRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const overHero = pathname === "/" && atTop;
+  const isHome = pathname === "/";
+  const overHero = isHome && atTop;
   const scrolled = !overHero || mega !== null;
 
   useEffect(() => {
-    const onScroll = () => setAtTop(window.scrollY <= 40);
+    // Reset direction tracking whenever the route changes.
+    lastYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setAtTop(y <= 40);
+
+      // On the homepage the hero occupies the first viewport; the bar only
+      // becomes eligible to show once you've scrolled past it. Other pages
+      // have no hero, so the bar is eligible immediately.
+      const heroEnd = isHome ? window.innerHeight * 0.9 : 0;
+      const past = y > heroEnd;
+
+      const last = lastYRef.current;
+      const delta = y - last;
+
+      setPastHero((wasPast) => {
+        if (!past) {
+          // Still in the hero → keep hidden (handled by overHero/pastHero).
+          setHidden(false);
+        } else if (!wasPast) {
+          // Just crossed the end of the hero → reveal the bar immediately.
+          setHidden(false);
+        } else if (Math.abs(delta) > 6) {
+          // Past the hero → hide on scroll-down, show on scroll-up.
+          setHidden(delta > 0);
+        }
+        return past;
+      });
+
+      lastYRef.current = y;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   // Close menus whenever the route changes.
   useEffect(() => {
@@ -153,10 +192,19 @@ export function Nav() {
     closeTimer.current = setTimeout(() => setMega(null), 140);
   };
 
+  // Visibility of the bar:
+  //  - keep it up whenever a menu (mobile or mega) is open;
+  //  - on the homepage hero (before scrolling past it) it stays hidden;
+  //  - past the hero, hide on scroll-down and reveal on scroll-up.
+  const menuOpen = open || mega !== null;
+  const barHidden = !menuOpen && (overHero || (isHome && !pastHero) || hidden);
+
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        barHidden ? "-translate-y-full" : "translate-y-0"
+      } ${
         scrolled
           ? "border-b border-border bg-background/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
@@ -250,16 +298,9 @@ export function Nav() {
 
         {/* Right: primary CTA */}
         <div className="hidden items-center md:flex">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 bg-bronze px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.2em] text-background transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
-          >
+          <ActionButton href="/contact" size="sm" tone={scrolled ? "solid" : "invert"}>
             Start your project
-            <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              strokeWidth={1.75}
-            />
-          </Link>
+          </ActionButton>
         </div>
 
         {/* Mobile trigger */}
@@ -535,14 +576,14 @@ export function Nav() {
           })}
         </nav>
 
-        <Link
+        <ActionButton
           href="/contact"
           onClick={() => setOpen(false)}
-          className="group mt-8 inline-flex items-center justify-between gap-2 bg-bronze px-6 py-4 text-[0.72rem] uppercase tracking-[0.2em] text-background"
+          tone="invert"
+          className="mt-8"
         >
           Start your project
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-        </Link>
+        </ActionButton>
 
         <div className="mt-auto space-y-1 pt-8 text-sm text-background/70">
           <a href={`mailto:${studio.email}`} className="block">

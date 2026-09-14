@@ -18,10 +18,12 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
  *   - "invert": filled paper pills on dark sections (Hero, Contact) that sit on the ink.
  */
 type Tone = "solid" | "invert";
+type Size = "default" | "sm" | "responsive";
 
 type BaseProps = {
   children: ReactNode;
   tone?: Tone;
+  size?: Size;
   className?: string;
 };
 
@@ -35,10 +37,17 @@ const toneClasses: Record<Tone, string> = {
     "hover:[&_.ab-label]:bg-sand hover:[&_.ab-arrow]:bg-bronze hover:[&_.ab-arrow]:text-background",
 };
 
-function shell(tone: Tone, className: string) {
+const sizeClasses: Record<Size, string> = {
+  default: "text-[0.7rem] tracking-[0.24em]",
+  responsive: "text-[0.58rem] tracking-[0.14em] sm:text-[0.7rem] sm:tracking-[0.24em]",
+  sm: "text-[0.58rem] tracking-[0.14em]",
+};
+
+function shell(tone: Tone, size: Size, className: string) {
   return [
-    "group inline-flex items-stretch gap-1 font-medium uppercase tracking-[0.24em]",
-    "text-[0.7rem] leading-none",
+    "group inline-flex items-stretch gap-1 font-medium uppercase",
+    sizeClasses[size],
+    "leading-none whitespace-nowrap shrink-0",
     // whole-button lift on hover, tactile press on active
     "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
     "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
@@ -47,20 +56,41 @@ function shell(tone: Tone, className: string) {
   ].join(" ");
 }
 
-function Inner({ children }: { children: ReactNode }) {
+function Inner({ children, size = "default" }: { children: ReactNode; size?: Size }) {
+  const arrowWidth =
+    size === "responsive"
+      ? "w-8 sm:w-11"
+      : size === "sm"
+      ? "w-9"
+      : "w-11";
+
+  const arrowIconSize =
+    size === "responsive"
+      ? "h-3.5 w-3.5 sm:h-4 sm:w-4"
+      : size === "sm"
+      ? "h-3.5 w-3.5"
+      : "h-4 w-4";
+
+  const labelPadding =
+    size === "responsive"
+      ? "px-3 py-2.5 sm:px-6 sm:py-4"
+      : size === "sm"
+      ? "px-4 py-2.5"
+      : "px-6 py-4";
+
   return (
     <>
       <span
-        className="ab-cell ab-arrow flex w-11 shrink-0 items-center justify-center overflow-hidden rounded-md
-                   transition-colors duration-500 group-hover:translate-x-0.5"
+        className={`ab-cell ab-arrow flex ${arrowWidth} shrink-0 items-center justify-center overflow-hidden rounded-md transition-colors duration-500 group-hover:translate-x-0.5`}
       >
         <ArrowUpRight
-          className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
-                     group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-45"
+          className={`${arrowIconSize} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-45`}
           strokeWidth={1.5}
         />
       </span>
-      <span className="ab-cell ab-label relative flex items-center overflow-hidden rounded-md px-6 py-4 transition-colors duration-500">
+      <span
+        className={`ab-cell ab-label relative flex items-center overflow-hidden rounded-md ${labelPadding} transition-colors duration-500`}
+      >
         <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-px">
           {children}
         </span>
@@ -78,21 +108,21 @@ type ButtonProps = BaseProps &
   Omit<ComponentPropsWithoutRef<"button">, "className" | "children"> & { href?: undefined };
 
 export function ActionButton(props: LinkProps | ButtonProps) {
-  const { children, tone = "solid", className = "" } = props;
+  const { children, tone = "solid", size = "default", className = "" } = props;
 
   if ("href" in props && props.href !== undefined) {
-    const { href, tone: _t, className: _c, children: _ch, ...rest } = props as LinkProps;
+    const { href, tone: _t, size: _s, className: _c, children: _ch, ...rest } = props as LinkProps;
     return (
-      <Link href={href} className={shell(tone, className)} {...rest}>
-        <Inner>{children}</Inner>
+      <Link href={href} className={shell(tone, size, className)} {...rest}>
+        <Inner size={size}>{children}</Inner>
       </Link>
     );
   }
 
-  const { tone: _t, className: _c, children: _ch, ...rest } = props as ButtonProps;
+  const { tone: _t, size: _s, className: _c, children: _ch, ...rest } = props as ButtonProps;
   return (
-    <button className={shell(tone, className)} {...rest}>
-      <Inner>{children}</Inner>
+    <button className={shell(tone, size, className)} {...rest}>
+      <Inner size={size}>{children}</Inner>
     </button>
   );
 }

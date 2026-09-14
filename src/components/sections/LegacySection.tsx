@@ -1,25 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal, RevealImage } from "@/components/Reveal";
 import { studio, legacy, images } from "@/lib/site-data";
 
-const pillars = [
-  {
-    label: "Trust",
-    body: "A reputation earned over three decades — the trust of more than a thousand clients across Tamil Nadu.",
-  },
-  {
-    label: "Quality",
-    body: "Quality craftsmanship and personalised design on every project, delivered from the client's perspective.",
-  },
-  {
-    label: "Client satisfaction",
-    body: "Lasting relationships built on understanding what each client truly wants and delivering it, every time.",
-  },
+// Three quiet value lines — the studio's reputation distilled, shown as a
+// numbered ledger rather than competing cards.
+const values = [
+  { label: "Trust", body: "Earned over three decades — the confidence of more than a thousand clients." },
+  { label: "Quality", body: "Personalised design and craftsmanship on every project, from the client's view." },
+  { label: "Satisfaction", body: "Lasting relationships built on delivering exactly what each client wanted." },
 ];
 
 export function LegacySection() {
@@ -27,28 +18,12 @@ export function LegacySection() {
   const now = new Date().getFullYear();
   const years = now - studio.founded;
 
-  useGSAP(
-    () => {
-      initMotion();
-      if (prefersReducedMotion()) return;
-
-      // Oversized word parallax — drifts to the left as you scroll down.
-      gsap.fromTo(
-        "[data-legacy-word]",
-        { xPercent: 12 },
-        {
-          xPercent: -12,
-          ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
-        },
-      );
-    },
-    { scope: ref },
-  );
-
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ink px-6 py-28 text-background md:px-12 md:py-40">
-      <div className="mx-auto max-w-[1300px]">
+    <section
+      ref={ref}
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-ink px-6 py-28 text-background md:px-12 md:py-32"
+    >
+      <div className="mx-auto w-full max-w-[1300px]">
         {/* Header */}
         <div className="flex items-end justify-between gap-6 border-b border-background/15 pb-8">
           <div className="flex items-baseline gap-4">
@@ -60,95 +35,71 @@ export function LegacySection() {
           </p>
         </div>
 
-        <SplitLines
-          lines={["A passion for design,", "a lasting legacy."]}
-          className="mt-12 max-w-3xl"
-          lineClassName="font-display text-4xl font-semibold leading-[1.08] text-background md:text-6xl"
-        />
-
-        {/* Story + father & son image */}
-        <div className="mt-14 grid gap-12 lg:grid-cols-[0.95fr_1fr] lg:items-center lg:gap-20">
-          {/* Father & son together */}
+        {/* Editorial spread: portrait anchors the left, story leads the right */}
+        <div className="mt-12 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch lg:gap-20 md:mt-16">
+          {/* Portrait — the emotional anchor */}
           <Reveal className="relative" y={18}>
-            {/* bronze frame accent */}
-            <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/50 md:block" />
-            <div className="relative">
+            <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/40 md:block" />
+            <div className="relative h-full min-h-[420px] overflow-hidden">
               <RevealImage
                 src={images.legacyDuo}
                 alt="Aadesh with his father in the studio — two generations of Aadesh & Associates"
                 width={1280}
-                height={960}
-                className="aspect-[4/3] w-full"
+                height={1600}
+                className="h-full w-full"
+                imgClassName="object-cover object-top"
               />
-              {/* caption overlay */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent p-6">
-                <div>
-                  <p className="font-display text-lg font-semibold leading-none text-background md:text-xl">
-                    Two generations, one studio
-                  </p>
-                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
-                    Experience × Vision × Design
-                  </p>
-                </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent p-6 md:p-8">
+                <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
+                  Two generations, one studio
+                </p>
+                <p className="mt-2.5 text-[0.6rem] uppercase tracking-[0.28em] text-bronze">
+                  Experience · Vision · Design
+                </p>
               </div>
             </div>
           </Reveal>
 
-          {/* Story text */}
-          <Reveal className="space-y-6" y={18}>
-            <p className="text-lg leading-relaxed text-background/85 md:text-xl">{legacy.body[0]}</p>
-            <p className="text-[0.95rem] leading-relaxed text-background/70">{legacy.body[1]}</p>
-            <p className="text-[0.95rem] leading-relaxed text-background/70">{legacy.body[2]}</p>
+          {/* Narrative + ledger */}
+          <div className="flex flex-col justify-center">
+            <SplitLines
+              lines={["A passion for design,", "a lasting legacy."]}
+              lineClassName="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-background md:text-5xl"
+            />
 
-            {/* Stats */}
-            <div className="grid gap-px overflow-hidden border border-background/12 bg-background/12 pt-px sm:grid-cols-3">
+            <Reveal className="mt-8 space-y-5" y={18}>
+              <p className="text-lg leading-relaxed text-background/85 md:text-xl">{legacy.body[0]}</p>
+              <p className="text-[0.95rem] leading-relaxed text-background/65">{legacy.body[2]}</p>
+            </Reveal>
+
+            {/* Stat ledger — a quiet baseline row, not competing boxes */}
+            <Reveal className="mt-10 flex flex-wrap gap-x-12 gap-y-6 border-t border-background/15 pt-8" items>
               {legacy.stats.map((s) => (
-                <div key={s.k} className="bg-ink px-6 py-6">
-                  <span className="tabular block font-display text-3xl font-semibold text-background md:text-4xl">
+                <div key={s.k}>
+                  <span className="tabular block font-display text-3xl font-semibold leading-none text-background md:text-4xl">
                     {s.v}
                   </span>
-                  <span className="mt-2 block text-[0.6rem] uppercase tracking-[0.24em] text-background/60">
+                  <span className="mt-2 block text-[0.6rem] uppercase tracking-[0.24em] text-background/55">
                     {s.k}
                   </span>
                 </div>
               ))}
-            </div>
-          </Reveal>
+            </Reveal>
+
+            {/* Values — three quiet lines, bronze rule as the only accent */}
+            <Reveal className="mt-10 space-y-5 border-t border-background/15 pt-8" items stagger={0.06}>
+              {values.map((v) => (
+                <div key={v.label} className="group flex items-baseline gap-5">
+                  <span className="w-28 shrink-0 text-[0.68rem] uppercase tracking-[0.22em] text-bronze">
+                    {v.label}
+                  </span>
+                  <span className="h-px w-6 shrink-0 translate-y-[-3px] bg-bronze/40 transition-all duration-500 group-hover:w-10" />
+                  <p className="text-sm leading-relaxed text-background/70">{v.body}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
-
-        {/* Oversized backdrop word */}
-        <div className="mt-24 overflow-hidden">
-          <p
-            data-legacy-word
-            className="pointer-events-none whitespace-nowrap text-center font-display text-[5vw] leading-none text-background/[0.06]"
-          >
-            Creativity × Functionality × Timeless Elegance
-          </p>
-        </div>
-
-        {/* Pillars */}
-        <Reveal
-          className="mt-4 grid gap-px overflow-hidden border border-background/12 bg-background/12 md:grid-cols-3"
-          items
-        >
-          {pillars.map((p) => (
-            <div
-              key={p.label}
-              className="group bg-ink p-8 transition-colors duration-500 hover:bg-charcoal md:p-10"
-            >
-              <div className="flex items-center gap-3">
-                <span className="h-px w-6 bg-bronze transition-all duration-500 group-hover:w-10" />
-                <p className="eyebrow">{p.label}</p>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-background/70">{p.body}</p>
-            </div>
-          ))}
-        </Reveal>
-
-        {/* Strapline */}
-        <p className="mt-16 border-t border-background/12 pt-10 text-center font-display text-xl font-semibold italic text-bronze md:text-2xl">
-          {legacy.strapline}
-        </p>
       </div>
     </section>
   );

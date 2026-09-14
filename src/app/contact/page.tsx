@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { ContactFlow } from "./ContactFlow";
+import { HeadInjector } from "@/components/HeadInjector";
+import { metadataForPage } from "@/lib/supabase/page-meta";
 
-const title = "Contact — Aadesh & Associates";
-const description =
-  "Get in touch with Aadesh & Associates, Coimbatore. Tell us about your home, office or commercial space and we will respond within one working day.";
+// Always render fresh so admin edits show without a rebuild.
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadataForPage("contact", {
+    title: "Contact — Aadesh & Associates",
+    description:
+      "Get in touch with Aadesh & Associates, Coimbatore. Tell us about your home, office or commercial space and we will respond within one working day.",
+  });
+}
 
 export default function ContactPage() {
-  return <ContactFlow />;
+  return (
+    <>
+      <HeadInjector pageId="contact" />
+      <ContactFlow />
+    </>
+  );
 }

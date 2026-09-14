@@ -30,3 +30,8 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Local reference material / stray tooling (not part of the app)
+red.pdf
+ref.png
+scroll-animation-skill/

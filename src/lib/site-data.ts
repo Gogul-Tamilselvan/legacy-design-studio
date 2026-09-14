@@ -1,7 +1,7 @@
 // Assets are served statically from /public/assets by Next.js.
 const portraitAadesh = "/founder.webp";
 const portraitFather = "/Father.webp";
-const legacyDuo = "/assets/legacy-duo.jpg";
+const legacyDuo = "/assets/legacy-duo.webp";
 const heroInterior = "/assets/hero-interior.jpg";
 const p1 = "/assets/project-1.jpg";
 const p2 = "/assets/project-2.jpg";
@@ -36,9 +36,10 @@ export const studio = {
   phone: "+91 93450 91873",
   phoneAlt: "+91 94437 45067",
   whatsapp: "919345091873",
-  email: "info@aadeshassociates.com",
+  whatsappAlt: "919443745067",
+  email: "aadeshamar57@gmail.com",
   address: "206, 2nd Floor, 2-A, Saravana Complex, Punniyakodi Street, R.S. Puram, Coimbatore 641002, India",
-  instagram: "https://instagram.com/aadeshassociates",
+  instagram: "https://www.instagram.com/aadhudarkprince?igsi=MW5jaXA2NDZ2cDBuNg%3D%3D&utm_source=qr",
   maps: "https://www.google.com/maps?q=Saravana+Complex,R.S.+Puram,Coimbatore&output=embed",
   founded: 1994,
 };

@@ -16,9 +16,10 @@ export function SmoothScroll() {
       if (cancelled) return;
 
       const lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.4,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        wheelMultiplier: 0.9,
       });
 
       const onScroll = () => ScrollTrigger.update();

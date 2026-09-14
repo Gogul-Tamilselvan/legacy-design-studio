@@ -1,27 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
-import { Search, Filter } from "lucide-react";
+import { format, parseISO } from "date-fns";
+import { Search, Filter, Loader2 } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
-
-// Dummy data for leads
-const allLeads = [
-  { id: "1", name: "Rajesh Kumar", email: "rajesh.kumar@example.com", phone: "+91 98765 43210", type: "Residential", status: "New", date: new Date(2026, 8, 3, 14, 30) },
-  { id: "2", name: "Priya Sharma", email: "priya.sharma@example.com", phone: "+91 98765 43211", type: "Villa", status: "Contacted", date: new Date(2026, 8, 2, 10, 15) },
-  { id: "3", name: "Design Studio Corp", email: "contact@designstudio.com", phone: "+91 98765 43212", type: "Commercial", status: "New", date: new Date(2026, 8, 1, 9, 45) },
-  { id: "4", name: "Arvind Patel", email: "arvind.patel@example.com", phone: "+91 98765 43213", type: "Apartment", status: "Quote Sent", date: new Date(2026, 7, 31, 16, 20) },
-  { id: "5", name: "Kavita Menon", email: "kavita.menon@example.com", phone: "+91 98765 43214", type: "Residential", status: "New", date: new Date(2026, 7, 30, 11, 0) },
-  { id: "6", name: "Suresh Reddy", email: "suresh.reddy@example.com", phone: "+91 98765 43215", type: "Villa", status: "In Progress", date: new Date(2026, 7, 29, 15, 0) },
-  { id: "7", name: "Neha Gupta", email: "neha.gupta@example.com", phone: "+91 98765 43216", type: "Residential", status: "New", date: new Date(2026, 7, 28, 13, 45) },
-  { id: "8", name: "Mumbai Interiors", email: "hello@mumbainteriors.com", phone: "+91 98765 43217", type: "Commercial", status: "Contacted", date: new Date(2026, 7, 27, 10, 30) },
-  { id: "9", name: "Divya Krishnan", email: "divya.krishnan@example.com", phone: "+91 98765 43218", type: "Apartment", status: "New", date: new Date(2026, 7, 26, 16, 15) },
-  { id: "10", name: "Chennai Luxury Homes", email: "info@chennailuxury.com", phone: "+91 98765 43219", type: "Villa", status: "Quote Sent", date: new Date(2026, 7, 25, 14, 0) },
-  { id: "11", name: "Vikram Singh", email: "vikram.singh@example.com", phone: "+91 98765 43220", type: "Residential", status: "New", date: new Date(2026, 7, 24, 11, 45) },
-  { id: "12", name: "Green Spaces Design", email: "contact@greenspaces.com", phone: "+91 98765 43221", type: "Commercial", status: "New", date: new Date(2026, 7, 23, 9, 30) },
-];
-
-type LeadStatus = "New" | "Contacted" | "Quote Sent" | "In Progress";
+import { fetchLeads, updateLeadStatus } from "@/lib/supabase/leads";
+import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/lib/supabase/types";
 
 const statusColors: Record<LeadStatus, string> = {
   New: "bg-blue-100 text-blue-700",
@@ -31,29 +16,38 @@ const statusColors: Record<LeadStatus, string> = {
 };
 
 const projectTypes = ["All", "Residential", "Commercial", "Villa", "Apartment"];
-const statuses = ["All", "New", "Contacted", "Quote Sent", "In Progress"];
+const statuses = ["All", ...LEAD_STATUSES];
 
 export function LeadsTable() {
+  const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("All");
   const [filterStatus, setFilterStatus] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  const filteredLeads = allLeads.filter((lead) => {
-    const matchesSearch = lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  const { data: leads = [], isLoading, isError } = useQuery({
+    queryKey: ["leads"],
+    queryFn: fetchLeads,
+  });
+
+  const statusMutation = useMutation({
+    mutationFn: ({ id, status }: { id: string; status: LeadStatus }) => updateLeadStatus(id, status),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["leads"] }),
+  });
+
+  const filteredLeads = leads.filter((lead) => {
+    const matchesSearch =
+      lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       lead.email.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = filterType === "All" || lead.type === filterType;
     const matchesStatus = filterStatus === "All" || lead.status === filterStatus;
     return matchesSearch && matchesType && matchesStatus;
   });
 
-  const paginatedLeads = filteredLeads.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage,
-  );
-
-  const totalPages = Math.ceil(filteredLeads.length / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(filteredLeads.length / itemsPerPage));
+  const page = Math.min(currentPage, totalPages);
+  const paginatedLeads = filteredLeads.slice((page - 1) * itemsPerPage, page * itemsPerPage);
 
   return (
     <div className="space-y-4 rounded-lg border border-border bg-card">
@@ -66,7 +60,10 @@ export function LeadsTable() {
               type="text"
               placeholder="Search leads..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
               className="w-full rounded-md border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-ink outline-none focus:border-bronze focus:ring-1 focus:ring-bronze"
             />
           </div>
@@ -75,7 +72,10 @@ export function LeadsTable() {
         <div className="flex gap-2">
           <select
             value={filterType}
-            onChange={(e) => setFilterType(e.target.value)}
+            onChange={(e) => {
+              setFilterType(e.target.value);
+              setCurrentPage(1);
+            }}
             className="rounded-md border border-border bg-background px-3 py-2.5 text-sm text-ink outline-none focus:border-bronze focus:ring-1 focus:ring-bronze"
           >
             {projectTypes.map((type) => (
@@ -86,7 +86,10 @@ export function LeadsTable() {
           </select>
           <select
             value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
+            onChange={(e) => {
+              setFilterStatus(e.target.value);
+              setCurrentPage(1);
+            }}
             className="rounded-md border border-border bg-background px-3 py-2.5 text-sm text-ink outline-none focus:border-bronze focus:ring-1 focus:ring-bronze"
           >
             {statuses.map((status) => (
@@ -112,8 +115,21 @@ export function LeadsTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {paginatedLeads.length > 0 ? (
-              paginatedLeads.map((lead) => (
+            {isLoading ? (
+              <tr>
+                <td colSpan={6} className="px-5 py-12 text-center text-muted-foreground">
+                  <Loader2 className="mx-auto h-5 w-5 animate-spin text-bronze" />
+                  <span className="mt-2 block">Loading leads…</span>
+                </td>
+              </tr>
+            ) : isError ? (
+              <tr>
+                <td colSpan={6} className="px-5 py-12 text-center text-red-600">
+                  Couldn&apos;t load leads. Check the Supabase connection and try again.
+                </td>
+              </tr>
+            ) : paginatedLeads.length > 0 ? (
+              paginatedLeads.map((lead: Lead) => (
                 <tr key={lead.id} className="group hover:bg-sand/30">
                   <td className="px-5 py-3">
                     <div className="font-medium text-ink">{lead.name}</div>
@@ -125,15 +141,25 @@ export function LeadsTable() {
                   </td>
                   <td className="px-5 py-3 text-ink">{lead.type}</td>
                   <td className="px-5 py-3">
-                    <Badge className={`rounded-full ${statusColors[lead.status as LeadStatus]}`}>
-                      {lead.status}
-                    </Badge>
+                    <Badge className={`rounded-full ${statusColors[lead.status]}`}>{lead.status}</Badge>
                   </td>
                   <td className="px-5 py-3 text-muted-foreground">
-                    {format(lead.date, "MMM dd, yyyy")}
+                    {format(parseISO(lead.created_at), "MMM dd, yyyy")}
                   </td>
                   <td className="px-5 py-3 text-right">
-                    <button className="text-bronze hover:text-ink">View</button>
+                    <select
+                      value={lead.status}
+                      onChange={(e) =>
+                        statusMutation.mutate({ id: lead.id, status: e.target.value as LeadStatus })
+                      }
+                      className="rounded-md border border-border bg-background px-2 py-1 text-xs text-ink outline-none focus:border-bronze"
+                    >
+                      {LEAD_STATUSES.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
                   </td>
                 </tr>
               ))
@@ -151,24 +177,24 @@ export function LeadsTable() {
       {/* Pagination */}
       <div className="flex items-center justify-between border-t border-border px-5 py-4">
         <p className="text-xs text-muted-foreground">
-          Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredLeads.length)}-
-          {Math.min(currentPage * itemsPerPage, filteredLeads.length)} of {filteredLeads.length} leads
+          Showing {filteredLeads.length === 0 ? 0 : (page - 1) * itemsPerPage + 1}-
+          {Math.min(page * itemsPerPage, filteredLeads.length)} of {filteredLeads.length} leads
         </p>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm text-ink disabled:opacity-50 disabled:cursor-not-allowed hover:bg-sand"
+            disabled={page === 1}
+            className="rounded-md border border-border bg-background px-3 py-2 text-sm text-ink hover:bg-sand disabled:cursor-not-allowed disabled:opacity-50"
           >
             Previous
           </button>
           <span className="text-sm text-ink">
-            Page {currentPage} of {totalPages}
+            Page {page} of {totalPages}
           </span>
           <button
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm text-ink disabled:opacity-50 disabled:cursor-not-allowed hover:bg-sand"
+            disabled={page === totalPages}
+            className="rounded-md border border-border bg-background px-3 py-2 text-sm text-ink hover:bg-sand disabled:cursor-not-allowed disabled:opacity-50"
           >
             Next
           </button>

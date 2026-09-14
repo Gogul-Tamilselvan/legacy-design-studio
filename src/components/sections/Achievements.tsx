@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { SplitLines } from "@/components/SplitLines";
 import { Reveal } from "@/components/Reveal";
-import { achievements, credentialGroups } from "@/lib/site-data";
+import { achievements } from "@/lib/site-data";
 
 export function Achievements() {
   const ref = useRef<HTMLElement>(null);
@@ -39,9 +39,9 @@ export function Achievements() {
     <section
       ref={ref}
       id="achievements"
-      className="bg-background px-6 py-24 text-foreground md:px-12 md:py-32"
+      className="flex min-h-screen flex-col justify-center bg-background px-6 py-24 text-foreground md:px-12 md:py-32"
     >
-      <div className="mx-auto max-w-[1300px]">
+      <div className="mx-auto w-full max-w-[1300px]">
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -82,31 +82,51 @@ export function Achievements() {
           ))}
         </Reveal>
 
-        {/* Credential groups — as considered blocks */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {credentialGroups.map((group, gi) => (
-            <Reveal key={group.title}>
-              <div className="group flex h-full flex-col border border-border bg-background p-7 transition-colors duration-500 hover:border-bronze md:p-9">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
-                    {group.title}
-                  </h3>
-                  <span className="font-display text-sm font-semibold text-bronze/40">
-                    {String(gi + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <ul className="mt-7 space-y-5">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex gap-4">
-                      <span className="mt-2 h-px w-6 flex-none bg-bronze/60 transition-all duration-500 group-hover:w-9" />
-                      <span className="text-sm leading-relaxed text-foreground/85">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+        {/* Award moment — photo + note */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <Reveal className="relative" y={18}>
+            <div className="absolute -left-3 -top-3 hidden h-full w-full border border-bronze/40 md:block" />
+            <div className="relative aspect-[4/3] overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/award.webp"
+                alt="Aadesh receiving an award on stage — a recognised interior design practice"
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent p-6 md:p-8">
+                <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
+                  A recognised practice
+                </p>
+                <p className="mt-2.5 text-[0.6rem] uppercase tracking-[0.28em] text-bronze">
+                  Awarded for design excellence
+                </p>
               </div>
-            </Reveal>
-          ))}
+            </div>
+          </Reveal>
+
+          <Reveal className="flex flex-col justify-start pt-2 lg:pl-4" y={18}>
+            <p className="font-display text-2xl font-semibold leading-snug text-ink md:text-3xl">
+              Three decades of trusted work, recognised by clients and peers alike.
+            </p>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Behind every completed space is a reputation earned through quality, personalised design and a
+              commitment to delivering on what was promised — the recognition that matters most coming from the
+              clients who live and work in our interiors.
+            </p>
+
+            {/* Signature line — balances the column against the tall image */}
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="font-display text-lg font-semibold italic leading-snug text-ink md:text-xl">
+                &ldquo;Best Interior Designer — recognising excellence in design &amp; spaces.&rdquo;
+              </p>
+              <p className="mt-3 text-[0.6rem] uppercase tracking-[0.24em] text-bronze">
+                Ideamax · Design Recognition
+              </p>
+            </div>
+          </Reveal>
         </div>
+
       </div>
     </section>
   );

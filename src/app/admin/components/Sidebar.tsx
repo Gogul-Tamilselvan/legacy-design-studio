@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, FileText, Briefcase, Settings } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Briefcase, Settings, LogOut } from "lucide-react";
 
 const navItems = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
@@ -12,7 +11,7 @@ const navItems = [
   { label: "Pages Meta", href: "/admin/pages-meta", icon: Settings },
 ];
 
-export function Sidebar({ activePath }: { activePath: string }) {
+export function Sidebar({ activePath, onSignOut }: { activePath: string; onSignOut?: () => void }) {
   return (
     <aside className="w-64 border-r border-border bg-sand/30 px-4 py-8">
       <div className="mb-8 px-2">
@@ -42,7 +41,17 @@ export function Sidebar({ activePath }: { activePath: string }) {
         })}
       </nav>
 
-      <div className="mt-auto">
+      {onSignOut && (
+        <button
+          onClick={onSignOut}
+          className="mt-4 flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm text-ink transition-colors hover:bg-bronze/10 hover:text-bronze"
+        >
+          <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+          Sign out
+        </button>
+      )}
+
+      <div className="mt-8">
         <div className="rounded-md bg-ink px-3 py-4 text-sm text-background">
           <p className="font-medium">Aadesh & Associates</p>
           <p className="text-xs opacity-70">Est. 1994 · Coimbatore</p>

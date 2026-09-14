@@ -21,8 +21,8 @@ export function GallerySection() {
   }, [open]);
 
   return (
-    <section id="gallery" className="bg-background px-6 py-28 md:px-12 md:py-40">
-      <div className="mx-auto max-w-[1300px]">
+    <section id="gallery" className="flex min-h-screen flex-col justify-center bg-background px-6 py-28 md:px-12 md:py-40">
+      <div className="mx-auto w-full max-w-[1300px]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Gallery</p>

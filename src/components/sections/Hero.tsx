@@ -1,22 +1,89 @@
 "use client";
 
-import { lazy, Suspense, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown } from "lucide-react";
-import { gsap, initMotion, prefersReducedMotion, isCoarseOrSmall } from "@/lib/motion";
-import { SplitLines } from "@/components/SplitLines";
+import { gsap, ScrollTrigger, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { ActionButton } from "@/components/ActionButton";
-import { ClientOnly } from "@/components/ClientOnly";
 import { studio, images } from "@/lib/site-data";
 
-// R3F hero scene — client-only, code-split so it never blocks first paint.
-const HeroScene = lazy(() => import("@/components/three/HeroScene"));
+const FRAME_COUNT = 180;
+
+interface AnnotationCard {
+  id: string;
+  show: number;
+  hide: number;
+  tag: string;
+  title: string;
+  desc: string;
+  metric: string;
+  alignment: "left" | "right";
+  hasCta?: boolean;
+}
+
+const ANNOTATION_CARDS: AnnotationCard[] = [
+  {
+    id: "card-architecture",
+    show: 0.16,
+    hide: 0.35,
+    tag: "01 / ARCHITECTURE",
+    title: "Monolithic Proportions & Light",
+    desc: "Form following calm. Expansive glass envelopes, cantilevered volumes, and stone textures designed specifically for the Coimbatore climate.",
+    metric: "Facade Engineering",
+    alignment: "left",
+  },
+  {
+    id: "card-foyer",
+    show: 0.38,
+    hide: 0.58,
+    tag: "02 / SPATIAL FLOW",
+    title: "Curated Partitions & Warmth",
+    desc: "Spaces that breathe. Seamless architectural dividers create intimate functional zones without sacrificing open-concept serenity.",
+    metric: "Custom Joinery",
+    alignment: "right",
+  },
+  {
+    id: "card-lounge",
+    show: 0.61,
+    hide: 0.82,
+    tag: "03 / LIVING ARTISTRY",
+    title: "Layered Materiality & Lighting",
+    desc: "Warm ambient illumination, handpicked Italian marble surfaces, and bespoke acoustic accents executed with millimeter precision.",
+    metric: "Turnkey Craftsmanship",
+    alignment: "left",
+  },
+  {
+    id: "card-legacy",
+    show: 0.85,
+    hide: 0.98,
+    tag: "04 / FAMILY LEGACY",
+    title: "Three Decades of Mastery",
+    desc: "Over 30 years of family craftsmanship, executing residences from initial blueprint to final hand-finished detail.",
+    metric: "Turnkey Delivery",
+    alignment: "right",
+    hasCta: true,
+  },
+];
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  // Live scroll progress (0→1) through the hero, fed to the WebGL scene.
-  const scroll = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const heroTextRef = useRef<HTMLDivElement>(null);
+  const gradientScrimRef = useRef<HTMLDivElement>(null);
+  const progressIndicatorRef = useRef<HTMLDivElement>(null);
+  const progressTextRef = useRef<HTMLSpanElement>(null);
 
+  const framesRef = useRef<HTMLImageElement[]>([]);
+  const lastFrameRef = useRef<number>(-1);
+  const prevVisibleIdsRef = useRef<string>("");
+
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  const [loaded, setLoaded] = useState<boolean>(false);
+  const [loadProgress, setLoadProgress] = useState<number>(0);
+  const [visibleCards, setVisibleCards] = useState<string[]>([]);
+
+  // Entrance animations for typography
   useGSAP(
     () => {
       initMotion();
@@ -24,148 +91,405 @@ export function Hero() {
       gsap.fromTo(
         "[data-hero-fade]",
         { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 1.2, delay: 0.9, stagger: 0.12, ease: "power3.out" },
+        { opacity: 1, y: 0, duration: 1.2, delay: 0.4, stagger: 0.12, ease: "power3.out" },
       );
-      gsap.fromTo(
-        "[data-hero-portrait]",
-        { opacity: 0, clipPath: "inset(100% 0 0 0)", scale: 1.1 },
-        { opacity: 1, clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.6, delay: 1.1, ease: "power4.out" },
-      );
-      // Subtle depth: as the next section slides up over the pinned hero,
-      // ease the hero content back so it feels like it recedes behind it.
-      gsap.to("[data-hero-content]", {
-        yPercent: 10,
-        opacity: 0.35,
-        scale: 0.97,
-        ease: "none",
-        scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
-      });
-      // Feed scroll progress to the WebGL scene (receding depth + darken).
-      gsap.to(scroll, {
-        current: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
-      });
     },
-    { scope: ref },
+    { scope: sectionRef },
   );
 
-  // 3D scene only where it makes sense: not on coarse/small screens and not
-  // when the user prefers reduced motion.
-  const enable3d = () => !isCoarseOrSmall() && !prefersReducedMotion();
+  const lastDimensionsRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+
+  // Cover-fit canvas drawing function with high-quality smoothing & zero alpha overhead
+  const drawFrame = useCallback((index: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    const img = framesRef.current[index];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const canvasRatio = cw / ch;
+
+    let drawW: number;
+    let drawH: number;
+
+    if (canvasRatio > imgRatio) {
+      drawW = cw;
+      drawH = cw / imgRatio;
+    } else {
+      drawH = ch;
+      drawW = ch * imgRatio;
+    }
+
+    const drawX = (cw - drawW) / 2;
+    const drawY = (ch - drawH) / 2;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+  }, []);
+
+  // Resize canvas with devicePixelRatio scaling & mobile address-bar buffer protection
+  const resizeCanvas = useCallback(
+    (force = false) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      const widthChanged = Math.abs(w - lastDimensionsRef.current.w) > 4;
+      const heightChanged = Math.abs(h - lastDimensionsRef.current.h) > 75;
+
+      if (force || widthChanged || heightChanged) {
+        lastDimensionsRef.current = { w, h };
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      }
+
+      const frameToDraw = lastFrameRef.current >= 0 ? lastFrameRef.current : 0;
+      drawFrame(frameToDraw);
+    },
+    [drawFrame],
+  );
+
+  // Screen size detection (Mobile/tablet < 1024px, Desktop >= 1024px)
+  useEffect(() => {
+    const checkScreen = () => {
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      setIsInitialized(true);
+    };
+
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
+
+  // Frame preloading: loads vertical frames on mobile and horizontal on desktop
+  useEffect(() => {
+    if (!isInitialized) return;
+
+    setLoaded(false);
+    setLoadProgress(0);
+
+    let loadedCount = 0;
+    const imgs: HTMLImageElement[] = [];
+    let isCancelled = false;
+
+    const folder = isMobile ? "/frames-mobile" : "/frames";
+
+    for (let i = 1; i <= FRAME_COUNT; i++) {
+      const img = new Image();
+      img.src = `${folder}/frame_${String(i).padStart(4, "0")}.jpg`;
+
+      const onFrameReady = () => {
+        if (isCancelled) return;
+        loadedCount++;
+        setLoadProgress(loadedCount / FRAME_COUNT);
+
+        if (loadedCount === FRAME_COUNT) {
+          setLoaded(true);
+          requestAnimationFrame(() => {
+            resizeCanvas(true);
+            drawFrame(0);
+          });
+        }
+      };
+
+      img.onload = () => {
+        if ("decode" in img) {
+          img.decode().then(onFrameReady).catch(onFrameReady);
+        } else {
+          onFrameReady();
+        }
+      };
+      img.onerror = onFrameReady;
+      imgs.push(img);
+    }
+    framesRef.current = imgs;
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [isMobile, isInitialized, resizeCanvas, drawFrame]);
+
+  // Resize listener for canvas
+  useEffect(() => {
+    if (!isInitialized) return;
+
+    const handleResize = () => {
+      resizeCanvas();
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isInitialized, resizeCanvas]);
+
+  // GSAP Physics-based Scrubbing for both mobile & desktop
+  useGSAP(
+    () => {
+      initMotion();
+      if (!loaded || !sectionRef.current) return;
+
+      ScrollTrigger.refresh();
+
+      const frameObj = { frame: 0 };
+
+      // Initialize frame to current scroll position
+      const rect = sectionRef.current.getBoundingClientRect();
+      const scrollableHeight = sectionRef.current.offsetHeight - window.innerHeight;
+      const initialProgress =
+        scrollableHeight > 0 ? Math.min(1, Math.max(0, -rect.top / scrollableHeight)) : 0;
+      frameObj.frame = Math.min(FRAME_COUNT - 1, Math.floor(initialProgress * FRAME_COUNT));
+      drawFrame(frameObj.frame);
+
+      const tween = gsap.to(frameObj, {
+        frame: FRAME_COUNT - 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: isMobile ? 0.35 : 0.8, // snappier touch scrub on mobile, momentum glide on desktop
+          onUpdate: (self) => {
+            const progress = self.progress;
+
+            // Direct DOM hero title fade-out in first 8% of scroll
+            if (heroTextRef.current) {
+              const opacity = Math.max(0, 1 - progress / 0.08);
+              heroTextRef.current.style.opacity = String(opacity);
+              heroTextRef.current.style.pointerEvents = opacity < 0.05 ? "none" : "auto";
+              heroTextRef.current.style.transform = `translateY(${progress * -35}px)`;
+            }
+
+            if (gradientScrimRef.current) {
+              const opacity = Math.max(0, 1 - progress / 0.08);
+              gradientScrimRef.current.style.opacity = String(opacity);
+            }
+
+            // Direct DOM scroll HUD update
+            if (progressIndicatorRef.current) {
+              progressIndicatorRef.current.style.transform = `scaleY(${progress})`;
+            }
+
+            // Toggle annotation cards (only trigger setState when visible set actually changes)
+            const newVisible: string[] = [];
+            for (const card of ANNOTATION_CARDS) {
+              if (progress >= card.show && progress <= card.hide) {
+                newVisible.push(card.id);
+              }
+            }
+            const newIds = newVisible.sort().join(",");
+            if (newIds !== prevVisibleIdsRef.current) {
+              prevVisibleIdsRef.current = newIds;
+              setVisibleCards(newVisible);
+            }
+          },
+        },
+        onUpdate: () => {
+          // Runs on every animation frame during the smoothed momentum catch-up
+          const frameIndex = Math.min(FRAME_COUNT - 1, Math.max(0, Math.round(frameObj.frame)));
+          if (frameIndex !== lastFrameRef.current) {
+            lastFrameRef.current = frameIndex;
+            drawFrame(frameIndex);
+            if (progressTextRef.current) {
+              progressTextRef.current.innerText = `${String(frameIndex + 1).padStart(3, "0")} / ${FRAME_COUNT}`;
+            }
+          }
+        },
+      });
+
+      return () => {
+        tween.kill();
+      };
+    },
+    { scope: sectionRef, dependencies: [isMobile, loaded] },
+  );
 
   return (
     <section
-      ref={ref}
-      className="sticky top-0 z-0 h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink"
+      ref={sectionRef}
+      style={{ height: isMobile ? "300vh" : "400vh" }}
+      className="relative w-full bg-ink"
     >
-      {/* Backdrop. Static interior photo is the base layer (instant paint,
-          and the fallback for mobile / reduced-motion). On capable devices an
-          animated WebGL scene fades in on top of it. */}
-      <div className="absolute inset-0">
-        {/* base still image — always present */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${images.heroInterior})` }}
-        />
-        {/* animated 3D scene, layered over the still on md+ capable devices */}
-        <ClientOnly>
-          {enable3d() && (
-            <div className="absolute inset-0 hidden md:block motion-safe:animate-[fadeInUp_1.4s_ease-out]">
-              <Suspense fallback={null}>
-                <HeroScene scroll={scroll} />
-              </Suspense>
-            </div>
-          )}
-        </ClientOnly>
-      </div>
-      {/* readability scrim over the fixed images */}
-      <div className="absolute inset-0 bg-ink/45" />
-      <div className="veil absolute inset-0" />
-
+      {/* Sticky viewport pinned while scrolling */}
       <div
-        data-hero-content
-        className="relative mx-auto flex h-full max-w-[1300px] flex-col px-6 md:px-12"
+        className="sticky top-0 z-0 h-screen h-[100dvh] w-full overflow-hidden bg-ink"
+        style={{ willChange: "transform", transform: "translateZ(0)" }}
       >
-        {/* top meta row */}
+        {/* Base fallback before frames load */}
         <div
-          data-hero-fade
-          className="flex items-center justify-between border-b border-background/15 pt-28 pb-5 md:pt-32"
-        >
-          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-background/70">
-            Coimbatore · Est. {studio.founded}
-          </p>
-          <p className="hidden text-[0.65rem] uppercase tracking-[0.28em] text-background/70 sm:block">
-            {studio.title}
-          </p>
-        </div>
+          className="absolute inset-0 bg-cover bg-center transition-opacity duration-700"
+          style={{
+            backgroundImage: `url(${isMobile ? "/frames-mobile/frame_0001.jpg" : "/frames/frame_0001.jpg"})`,
+            opacity: loaded ? 0 : 1,
+          }}
+        />
 
-        {/* centre wordmark + tagline */}
-        <div className="flex flex-1 flex-col justify-center">
-          <SplitLines
-            lines={["Aadesh"]}
-            onScroll={false}
-            delay={0.7}
-            lineClassName="font-display text-[clamp(4.5rem,26vw,9rem)] leading-[0.8] text-background md:text-[16vw]"
-          />
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <SplitLines
-              lines={[studio.tagline]}
-              onScroll={false}
-              delay={1.15}
-              className="mt-6 max-w-xl"
-              lineClassName="font-display text-2xl font-semibold italic text-background/90 md:text-3xl"
-            />
+        {/* Scroll-driven canvas sequence */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          style={{
+            willChange: "contents",
+            transform: "translateZ(0)",
+            backfaceVisibility: "hidden",
+            opacity: loaded ? 1 : 0,
+          }}
+        />
 
-            <div
-              data-hero-portrait
-              className="hidden w-[220px] shrink-0 self-end overflow-hidden lg:block"
-            >
-              <img
-                src={images.portraitAadesh}
-                alt="Aadesh, interior designer, in his Coimbatore studio"
-                width={1024}
-                height={1280}
-                className="img-edge h-[300px] w-full object-cover"
-              />
-              <div className="flex items-center justify-between border-t border-bronze bg-background/10 px-4 py-3 backdrop-blur-sm">
-                <p className="text-xs uppercase tracking-[0.2em] text-background">Aadesh</p>
-                <p className="text-[0.62rem] uppercase tracking-[0.18em] text-background/70">Principal</p>
+        {/* Frame preloader overlay */}
+        {!loaded && (
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-ink/80 backdrop-blur-sm transition-opacity duration-700">
+            <div className="flex w-64 max-w-[85vw] flex-col gap-3">
+              <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.26em] text-background/80">
+                <span>Walkthrough</span>
+                <span className="tabular font-mono text-bronze">{Math.round(loadProgress * 100)}%</span>
               </div>
+              <div className="h-[2px] w-full overflow-hidden bg-background/15">
+                <div
+                  className="h-full bg-bronze transition-all duration-150 ease-out"
+                  style={{ width: `${Math.round(loadProgress * 100)}%` }}
+                />
+              </div>
+              <p className="text-center text-[0.6rem] uppercase tracking-[0.2em] text-background/50">
+                Curating spatial sequence
+              </p>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* bottom bar: CTAs, stats, scroll cue */}
+        {/* Minimal Scroll HUD */}
+        {loaded && (
+          <div className="pointer-events-none absolute right-4 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 sm:flex md:right-6">
+            <div className="relative h-24 w-[2px] overflow-hidden bg-background/20">
+              <div
+                ref={progressIndicatorRef}
+                className="absolute left-0 top-0 h-full w-full origin-top bg-bronze"
+                style={{ transform: "scaleY(0)" }}
+              />
+            </div>
+            <span
+              ref={progressTextRef}
+              className="font-mono text-[0.58rem] tracking-[0.24em] text-background/60 [writing-mode:vertical-rl]"
+            >
+              001 / {FRAME_COUNT}
+            </span>
+          </div>
+        )}
+
+        {/* Dynamic Storytelling Annotation Cards with glassmorphism */}
+        {loaded &&
+          ANNOTATION_CARDS.map((card) => {
+            const isVisible = visibleCards.includes(card.id);
+            return (
+              <div
+                key={card.id}
+                className={`absolute z-20 w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/20 bg-black/45 p-5 shadow-[0_16px_40px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-6 md:p-8 ${
+                  card.alignment === "left"
+                    ? "bottom-24 left-4 sm:left-6 md:bottom-20 md:left-14"
+                    : "bottom-24 right-4 sm:right-6 md:bottom-20 md:right-14"
+                } ${
+                  isVisible
+                    ? "pointer-events-auto translate-y-0 opacity-100 scale-100"
+                    : "pointer-events-none translate-y-8 opacity-0 scale-95"
+                }`}
+              >
+                <div className="mb-3 sm:mb-4 flex items-center justify-between border-b border-white/15 pb-2.5 sm:pb-3">
+                  <span className="text-[0.62rem] sm:text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-bronze">
+                    {card.tag}
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[0.58rem] sm:text-[0.6rem] uppercase tracking-[0.18em] text-white/85">
+                    {card.metric}
+                  </span>
+                </div>
+                <h3 className="mb-1.5 sm:mb-2 font-display text-xl sm:text-2xl md:text-3xl font-semibold leading-tight text-white">
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm font-light leading-relaxed text-white/85">
+                  {card.desc}
+                </p>
+                {card.hasCta && (
+                  <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5">
+                    <ActionButton href="#contact" tone="invert" size="sm">
+                      Start your project
+                    </ActionButton>
+                    <ActionButton href="/projects" tone="invert" size="sm">
+                      Explore work
+                    </ActionButton>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+        {/* Ambient bottom gradient for 100% text legibility without tinting the house or sky */}
         <div
-          data-hero-fade
-          className="flex flex-col gap-8 border-t border-background/15 py-8 lg:flex-row lg:items-center lg:justify-between"
+          ref={gradientScrimRef}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-500"
+          style={{ willChange: "opacity" }}
+        />
+
+        {/* Refined Luxury Hero Intro (Anchored safely above bottom floating actions) */}
+        <div
+          ref={heroTextRef}
+          data-hero-content
+          className="relative mx-auto flex h-full max-w-[1200px] flex-col items-center justify-end px-4 pb-28 sm:pb-32 md:pb-16 text-center transition-opacity duration-300 md:px-12"
         >
-          <div className="flex flex-wrap items-center gap-4">
-            <ActionButton href="/projects" tone="invert">
+          {/* Eyebrow badge: sleek, slim, non-duplicative, guaranteed single-line */}
+          <div
+            data-hero-fade
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-3 py-1 text-[0.55rem] sm:text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/90 backdrop-blur-md shadow-sm whitespace-nowrap"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-bronze animate-pulse shrink-0" />
+            <span>Spatial Walkthrough</span>
+            <span className="hidden sm:inline text-white/40">·</span>
+            <span className="hidden sm:inline text-white/75">Est. {studio.founded}</span>
+          </div>
+
+          {/* Signature Headline: bold, crisp, drop-shadowed for contrast */}
+          <h1
+            data-hero-fade
+            className="mt-2.5 sm:mt-4 font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)] max-w-4xl"
+          >
+            Architecture in Motion
+          </h1>
+
+          {/* Poetic Tagline */}
+          <p
+            data-hero-fade
+            className="mt-1.5 sm:mt-3 max-w-md text-xs sm:text-sm md:text-base font-light tracking-wide text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]"
+          >
+            <span className="font-display italic">"{studio.tagline}"</span>
+            <span className="hidden sm:inline"> — Turnkey residences & commercial spaces</span>
+          </p>
+
+          {/* Action CTAs: signature studio ActionButton with responsive sizing */}
+          <div data-hero-fade className="mt-3.5 sm:mt-5 flex flex-row items-center justify-center gap-2 sm:gap-3.5">
+            <ActionButton href="/projects" tone="invert" size="responsive">
               Explore our work
             </ActionButton>
-            <ActionButton href="#contact" tone="invert">
+            <ActionButton href="#contact" tone="invert" size="responsive">
               Start your project
             </ActionButton>
           </div>
 
-          <div className="flex items-center gap-8 sm:gap-12">
-            {[
-              { v: "30+", k: "Years" },
-              { v: "200+", k: "Projects" },
-              { v: "Turnkey", k: "Delivery" },
-            ].map((s) => (
-              <div key={s.k}>
-                <p className="tabular font-display text-2xl font-semibold text-background md:text-3xl">{s.v}</p>
-                <p className="mt-1 text-[0.6rem] uppercase tracking-[0.24em] text-background/60">{s.k}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden items-center gap-3 text-background/60 lg:flex">
-            <ArrowDown className="h-4 w-4 animate-bounce" strokeWidth={1.25} />
-            <span className="text-[0.6rem] uppercase tracking-[0.28em]">Scroll</span>
+          {/* High-contrast scroll prompt pill */}
+          <div
+            data-hero-fade
+            className="mt-3.5 sm:mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 backdrop-blur-md shadow-sm whitespace-nowrap"
+          >
+            <span className="text-[0.52rem] sm:text-[0.58rem] uppercase tracking-[0.2em] text-white/90 font-medium">
+              Scroll to step inside
+            </span>
+            <ArrowDown className="h-2.5 w-2.5 animate-bounce text-bronze" strokeWidth={2} />
           </div>
         </div>
       </div>
