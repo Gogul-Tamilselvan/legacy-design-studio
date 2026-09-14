@@ -176,8 +176,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-ink/70" />
-                    <p className="absolute inset-x-0 bottom-0 p-4 text-[0.58rem] uppercase tracking-[0.22em] text-background/80">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/90 to-transparent" />
+                    <p className="absolute inset-x-0 bottom-0 p-4 text-[0.58rem] uppercase tracking-[0.22em] text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0_/_0.7)]">
                       {p.category}
                     </p>
                     <h3 className="absolute inset-x-0 bottom-6 p-4 font-display text-base font-semibold leading-tight text-background">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -42,6 +43,8 @@ export function Nav() {
   // can fade out smoothly before it unmounts its content.
   const [renderedMega, setRenderedMega] = useState<MegaKind | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<MegaKind | null>(null);
+  // Portal target only exists after mount (client-side), so gate rendering.
+  const [mounted, setMounted] = useState(false);
   // Slug of the service currently hovered in the mega list — drives the
   // featured promo image. Null falls back to the default featured service.
   const [hoveredService, setHoveredService] = useState<string | null>(null);
@@ -52,6 +55,10 @@ export function Nav() {
   const isHome = pathname === "/";
   const overHero = isHome && atTop;
   const scrolled = !overHero || mega !== null;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     // Reset direction tracking whenever the route changes.
@@ -203,7 +210,7 @@ export function Nav() {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        barHidden ? "-translate-y-full" : "translate-y-0"
+        barHidden ? "md:-translate-y-full" : "translate-y-0"
       } ${
         scrolled
           ? "border-b border-border bg-background/80 backdrop-blur-xl"
@@ -471,14 +478,17 @@ export function Nav() {
         </div>
       </div>
 
-      {/* Mobile menu overlay */}
-      <div
-        id="mobile-menu"
-        aria-hidden={!open}
-        className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink px-6 py-5 text-background transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
-          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
-        }`}
-      >
+      {/* Mobile menu overlay — rendered via portal below to escape the
+          transformed <header> which would otherwise trap `fixed` positioning. */}
+      {mounted &&
+        createPortal(
+          <div
+            id="mobile-menu"
+            aria-hidden={!open}
+            className={`fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-ink px-6 py-5 text-background transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+              open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
+            }`}
+          >
         <div className="flex items-center justify-between">
           <Image
             src="/logo.webp"
@@ -590,7 +600,9 @@ export function Nav() {
             {studio.email}
           </a>
         </div>
-      </div>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }

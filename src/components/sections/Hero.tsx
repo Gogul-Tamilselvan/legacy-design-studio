@@ -392,7 +392,7 @@ export function Hero() {
             return (
               <div
                 key={card.id}
-                className={`absolute z-20 w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/20 bg-black/45 p-5 shadow-[0_16px_40px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-6 md:p-8 ${
+                className={`absolute z-20 w-[calc(100%-3rem)] max-w-[15rem] rounded-xl border border-white/20 bg-black/45 p-3 shadow-[0_16px_40px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:max-w-xs sm:rounded-2xl sm:p-5 md:max-w-sm ${
                   card.alignment === "left"
                     ? "bottom-24 left-4 sm:left-6 md:bottom-20 md:left-14"
                     : "bottom-24 right-4 sm:right-6 md:bottom-20 md:right-14"
@@ -402,22 +402,22 @@ export function Hero() {
                     : "pointer-events-none translate-y-8 opacity-0 scale-95"
                 }`}
               >
-                <div className="mb-3 sm:mb-4 flex items-center justify-between border-b border-white/15 pb-2.5 sm:pb-3">
-                  <span className="text-[0.62rem] sm:text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-bronze">
+                <div className="mb-2 sm:mb-3 flex items-center justify-between border-b border-white/15 pb-1.5 sm:pb-2">
+                  <span className="text-[0.5rem] sm:text-[0.6rem] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-bronze">
                     {card.tag}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[0.58rem] sm:text-[0.6rem] uppercase tracking-[0.18em] text-white/85">
+                  <span className="rounded-full border border-white/15 bg-white/10 px-1.5 py-0.5 text-[0.46rem] sm:text-[0.55rem] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white/85">
                     {card.metric}
                   </span>
                 </div>
-                <h3 className="mb-1.5 sm:mb-2 font-display text-xl sm:text-2xl md:text-3xl font-semibold leading-tight text-white">
+                <h3 className="mb-1 sm:mb-1.5 font-display text-sm sm:text-xl md:text-2xl font-semibold leading-tight text-white">
                   {card.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-light leading-relaxed text-white/85">
+                <p className="text-[0.62rem] sm:text-xs font-light leading-snug sm:leading-relaxed text-white/85">
                   {card.desc}
                 </p>
                 {card.hasCta && (
-                  <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5">
+                  <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <ActionButton href="#contact" tone="invert" size="sm">
                       Start your project
                     </ActionButton>
@@ -441,7 +441,7 @@ export function Hero() {
         <div
           ref={heroTextRef}
           data-hero-content
-          className="relative mx-auto flex h-full max-w-[1200px] flex-col items-center justify-end px-4 pb-28 sm:pb-32 md:pb-16 text-center transition-opacity duration-300 md:px-12"
+          className="relative mx-auto flex h-full max-w-[1200px] flex-col items-center justify-end px-4 pb-20 sm:pb-28 md:pb-16 text-center transition-opacity duration-300 md:px-12"
         >
           {/* Eyebrow badge: sleek, slim, non-duplicative, guaranteed single-line */}
           <div
@@ -471,22 +471,22 @@ export function Hero() {
             <span className="hidden sm:inline"> — Turnkey residences & commercial spaces</span>
           </p>
 
-          {/* Action CTAs: signature studio ActionButton with responsive sizing */}
-          <div data-hero-fade className="mt-3.5 sm:mt-5 flex flex-row items-center justify-center gap-2 sm:gap-3.5">
-            <ActionButton href="/projects" tone="invert" size="responsive">
+          {/* Action CTAs: stack on mobile, row on larger screens */}
+          <div data-hero-fade className="mt-4 sm:mt-5 flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
+            <ActionButton href="/projects" tone="invert" size="responsive" className="w-full justify-center sm:w-auto sm:justify-start">
               Explore our work
             </ActionButton>
-            <ActionButton href="#contact" tone="invert" size="responsive">
+            <ActionButton href="#contact" tone="invert" size="responsive" className="w-full justify-center sm:w-auto sm:justify-start">
               Start your project
             </ActionButton>
           </div>
 
-          {/* High-contrast scroll prompt pill */}
+          {/* Scroll prompt pill — hidden on mobile (overlaps floating actions) */}
           <div
             data-hero-fade
-            className="mt-3.5 sm:mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 backdrop-blur-md shadow-sm whitespace-nowrap"
+            className="mt-5 hidden items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 backdrop-blur-md shadow-sm whitespace-nowrap sm:inline-flex"
           >
-            <span className="text-[0.52rem] sm:text-[0.58rem] uppercase tracking-[0.2em] text-white/90 font-medium">
+            <span className="text-[0.58rem] uppercase tracking-[0.2em] text-white/90 font-medium">
               Scroll to step inside
             </span>
             <ArrowDown className="h-2.5 w-2.5 animate-bounce text-bronze" strokeWidth={2} />

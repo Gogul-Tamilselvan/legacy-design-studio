@@ -111,10 +111,10 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ slu
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.cover} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/90 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-4">
-                      <p className="text-[0.58rem] uppercase tracking-[0.22em] text-background/80">{p.category}</p>
-                      <h3 className="mt-1 font-display text-sm font-semibold text-background">{p.name}</h3>
+                      <p className="text-[0.58rem] uppercase tracking-[0.2em] text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0_/_0.7)]">{p.category}</p>
+                      <h3 className="mt-1 break-words font-display text-sm font-semibold text-white [text-shadow:0_1px_10px_rgb(0_0_0_/_0.6)]">{p.name}</h3>
                     </div>
                   </div>
                 </Link>

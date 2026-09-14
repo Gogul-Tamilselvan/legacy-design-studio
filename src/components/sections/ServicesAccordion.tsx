@@ -70,7 +70,7 @@ export function ServicesAccordion() {
           horizontal swipe strip with a normal static header. */}
       <div
         ref={pinRef}
-        className="flex flex-col justify-center py-20 md:h-screen md:justify-center md:overflow-hidden md:py-0"
+        className="flex flex-col justify-center pt-16 pb-8 md:h-screen md:justify-center md:overflow-hidden md:py-0"
       >
         {/* Header */}
         <div className="mx-auto w-full max-w-[1300px] px-6 md:px-12">
@@ -99,42 +99,42 @@ export function ServicesAccordion() {
         <div className="mt-10 md:mt-14">
           <div
             ref={trackRef}
-            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-6 md:snap-none md:overflow-visible md:px-12 md:pb-0 md:will-change-transform"
+            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 md:snap-none md:overflow-visible md:px-12 md:pb-0 md:will-change-transform"
           >
             {services.map((s) => (
               <article
                 key={s.n}
-                className="group relative flex h-[440px] w-[82vw] flex-none snap-start flex-col justify-between overflow-hidden rounded-2xl border border-border bg-sand p-7 transition-colors duration-500 hover:border-bronze sm:w-[60vw] md:h-[56vh] md:w-[44vw] md:p-8 lg:w-[32vw] xl:w-[28vw]"
+                className="group relative flex h-[440px] w-[82vw] flex-none snap-start overflow-hidden rounded-2xl border border-border transition-colors duration-500 hover:border-bronze sm:w-[60vw] md:h-[56vh] md:w-[44vw] lg:w-[32vw] xl:w-[28vw]"
               >
-                {/* top: index + title */}
-                <header className="relative z-10">
-                  <span className="font-display text-xs tracking-[0.1em] text-bronze md:text-sm">
-                    {s.n} /
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-semibold leading-tight md:text-3xl">
+                {/* Full-bleed image — every card the same size */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                />
+                {/* Top gradient for title legibility */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
+
+                {/* Top: index + title */}
+                <header className="absolute inset-x-0 top-0 z-10 p-6 md:p-7">
+                  <span className="font-display text-xs tracking-[0.1em] text-bronze md:text-sm">{s.n} /</span>
+                  <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-background md:text-3xl">
                     {s.title}
                   </h3>
                 </header>
 
-                {/* middle: image */}
-                <div className="relative z-10 my-6 aspect-[16/10] w-full overflow-hidden rounded-lg">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={s.image}
-                    alt={s.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                  />
-                </div>
-
-                {/* bottom: copy + tags */}
-                <div className="relative z-10">
-                  <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                {/* Bottom: glassmorphism panel with copy + tags */}
+                <div className="absolute inset-x-3 bottom-3 z-10 rounded-xl border border-white/15 bg-white/5 p-3.5 backdrop-blur-md md:inset-x-4 md:bottom-4 md:p-5">
+                  <p className="text-[0.8rem] leading-snug text-background [text-shadow:0_1px_12px_rgb(0_0_0_/_0.55)] md:text-sm md:leading-relaxed">
+                    {s.body}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 md:mt-4 md:gap-2">
                     {s.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-border bg-background px-3 py-1 text-[0.66rem] uppercase tracking-[0.14em] text-foreground/70"
+                        className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-[0.58rem] uppercase tracking-[0.12em] text-background backdrop-blur-sm md:px-3 md:py-1 md:text-[0.66rem] md:tracking-[0.14em]"
                       >
                         {t}
                       </span>
