@@ -116,7 +116,17 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-background/12 px-6 py-6 md:px-12">
         <div className="mx-auto flex max-w-[1300px] flex-col-reverse items-start gap-4 text-[0.7rem] uppercase tracking-[0.18em] text-background/45 md:flex-row md:items-center md:justify-between">
-          <p>© {year} {studio.name}. Design &amp; Spaces.</p>
+          <p>
+            © {year} {studio.name}. Design &amp; Spaces.{" "}
+            <a
+              href="https://www.gogultamilselvan.in/"
+              target="_blank"
+              rel="noopener"
+              className="transition-colors duration-500 hover:text-bronze"
+            >
+              Built by Gogul Tamilselvan
+            </a>
+          </p>
           <div className="flex items-center gap-6">
             <span className="hidden sm:inline">Coimbatore, India</span>
             <button
