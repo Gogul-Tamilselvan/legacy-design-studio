@@ -65,6 +65,9 @@ const ANNOTATION_CARDS: AnnotationCard[] = [
   },
 ];
 
+// Module-level in-memory cache for loaded canvas frames across client navigations
+const globalHeroFramesCache = new Map<string, HTMLImageElement[]>();
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -176,6 +179,21 @@ export function Hero() {
   useEffect(() => {
     if (!isInitialized) return;
 
+    const folder = isMobile ? "/frames-mobile" : "/frames";
+
+    // Instant return if already loaded in memory
+    const cached = globalHeroFramesCache.get(folder);
+    if (cached && cached.length === FRAME_COUNT) {
+      framesRef.current = cached;
+      setLoadProgress(1);
+      setLoaded(true);
+      requestAnimationFrame(() => {
+        resizeCanvas(true);
+        drawFrame(0);
+      });
+      return;
+    }
+
     setLoaded(false);
     setLoadProgress(0);
 
@@ -183,11 +201,8 @@ export function Hero() {
     const imgs: HTMLImageElement[] = [];
     let isCancelled = false;
 
-    const folder = isMobile ? "/frames-mobile" : "/frames";
-
     for (let i = 1; i <= FRAME_COUNT; i++) {
       const img = new Image();
-      img.src = `${folder}/frame_${String(i).padStart(4, "0")}.jpg`;
 
       const onFrameReady = () => {
         if (isCancelled) return;
@@ -195,6 +210,7 @@ export function Hero() {
         setLoadProgress(loadedCount / FRAME_COUNT);
 
         if (loadedCount === FRAME_COUNT) {
+          globalHeroFramesCache.set(folder, imgs);
           setLoaded(true);
           requestAnimationFrame(() => {
             resizeCanvas(true);
@@ -211,6 +227,7 @@ export function Hero() {
         }
       };
       img.onerror = onFrameReady;
+      img.src = `${folder}/frame_${String(i).padStart(4, "0")}.jpg`;
       imgs.push(img);
     }
     framesRef.current = imgs;

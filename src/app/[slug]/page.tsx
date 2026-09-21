@@ -208,7 +208,7 @@ function SplitSection({
 function ContentSection({ heading, content }: { heading?: string | undefined; content: string }) {
   return (
     <section className="border-t border-border px-6 py-20 md:px-12">
-      <div className="mx-auto max-w-[900px]">
+      <div className="mx-auto max-w-[1300px]">
         {heading && <h2 className="font-display text-3xl font-semibold text-ink md:text-4xl">{heading}</h2>}
         <div
           className="prose-editorial mt-5 space-y-4 text-base leading-[1.85] text-muted-foreground"

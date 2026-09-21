@@ -48,10 +48,10 @@ export function Testimonials() {
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_0.42fr] lg:gap-20">
           {/* ── Left: the quote is the hero ─────────────────────────────── */}
           <div className="relative">
-            {/* oversized quote mark accent */}
+            {/* oversized quote mark accent positioned to the left of the headline */}
             <span
               aria-hidden
-              className="pointer-events-none absolute left-0 -top-8 font-display text-[6rem] leading-none text-bronze/20 sm:text-[10rem] md:-left-2 md:-top-16 md:text-[16rem]"
+              className="pointer-events-none absolute -left-8 -top-6 select-none font-display text-[5.5rem] leading-none text-bronze/20 sm:-left-12 sm:-top-8 sm:text-[9rem] md:-left-[4.5rem] md:-top-10 md:text-[16rem]"
             >
               &ldquo;
             </span>

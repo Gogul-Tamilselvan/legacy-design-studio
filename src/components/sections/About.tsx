@@ -59,14 +59,17 @@ export function About() {
                 loading="lazy"
                 className="h-full w-full object-cover object-top"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end bg-gradient-to-t from-ink/80 via-ink/20 to-transparent p-6 text-right md:p-8">
-                <div>
-                  <p className="font-display text-xl font-semibold leading-none text-background md:text-2xl">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end p-4 sm:p-6 md:p-8">
+                <div className="inline-flex flex-col items-end rounded-2xl border border-white/25 bg-black/65 px-5 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)] backdrop-blur-xl backdrop-saturate-150">
+                  <p className="font-display text-xl font-semibold leading-none text-white drop-shadow-sm md:text-2xl">
                     {studio.designer}
                   </p>
-                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.24em] text-background/75">
-                    {studio.designerRole}
-                  </p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#d9a57a]">
+                      {studio.designerRole}
+                    </p>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d9a57a] animate-pulse" />
+                  </div>
                 </div>
               </div>
             </div>

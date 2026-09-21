@@ -8,6 +8,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { updateSeoPage, type SeoPage, type SeoPageInput, type Testimonial, type FaqItem } from "@/lib/supabase/seo-pages";
 import { uploadProjectImage } from "@/lib/supabase/storage";
 import { fetchAllProjects } from "@/lib/supabase/projects";
+import { CKEditorField } from "@/components/admin/CKEditorField";
+
 
 const label = "mb-1 block text-xs uppercase tracking-[0.2em] text-muted-foreground";
 const field =
@@ -283,8 +285,13 @@ export function SeoPageEditor({ page }: { page: SeoPage }) {
           <input className={field} value={form.why_section.heading} onChange={(e) => setWhy("heading", e.target.value)} />
         </div>
         <div>
-          <label className={label}>Body Content (HTML allowed)</label>
-          <textarea className={`${field} resize-y`} rows={5} value={form.why_section.content} onChange={(e) => setWhy("content", e.target.value)} />
+          <label className={label}>Body Content</label>
+          <CKEditorField
+            value={form.why_section.content}
+            onChange={(v) => setWhy("content", v)}
+            placeholder="Write Why Choose Us story & highlights..."
+            minHeight="220px"
+          />
         </div>
       </Section>
 
@@ -299,8 +306,13 @@ export function SeoPageEditor({ page }: { page: SeoPage }) {
           <input className={field} value={form.about_section.heading} onChange={(e) => setAbout("heading", e.target.value)} />
         </div>
         <div>
-          <label className={label}>Body Content (HTML allowed)</label>
-          <textarea className={`${field} resize-y`} rows={5} value={form.about_section.content} onChange={(e) => setAbout("content", e.target.value)} />
+          <label className={label}>Body Content</label>
+          <CKEditorField
+            value={form.about_section.content}
+            onChange={(v) => setAbout("content", v)}
+            placeholder="Write About Us story & studio ethos..."
+            minHeight="220px"
+          />
         </div>
       </Section>
 
@@ -311,8 +323,13 @@ export function SeoPageEditor({ page }: { page: SeoPage }) {
           <input className={field} value={form.content_block1.heading ?? ""} onChange={(e) => setTop("content_block1", { ...form.content_block1, heading: e.target.value })} />
         </div>
         <div>
-          <label className={label}>Content (HTML allowed)</label>
-          <textarea className={`${field} resize-y`} rows={5} value={form.content_block1.content} onChange={(e) => setTop("content_block1", { ...form.content_block1, content: e.target.value })} />
+          <label className={label}>Content</label>
+          <CKEditorField
+            value={form.content_block1.content}
+            onChange={(v) => setTop("content_block1", { ...form.content_block1, content: v })}
+            placeholder="Write primary editorial SEO content..."
+            minHeight="240px"
+          />
         </div>
       </Section>
 
@@ -358,8 +375,13 @@ export function SeoPageEditor({ page }: { page: SeoPage }) {
       {/* 7. Content Block 2 */}
       <Section title="7. Content Block 2">
         <div>
-          <label className={label}>Content (HTML allowed)</label>
-          <textarea className={`${field} resize-y`} rows={5} value={form.content_block2.content} onChange={(e) => setTop("content_block2", { content: e.target.value })} />
+          <label className={label}>Content</label>
+          <CKEditorField
+            value={form.content_block2.content}
+            onChange={(v) => setTop("content_block2", { content: v })}
+            placeholder="Write secondary editorial SEO content..."
+            minHeight="240px"
+          />
         </div>
       </Section>
 

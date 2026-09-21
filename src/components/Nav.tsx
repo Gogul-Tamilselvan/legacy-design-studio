@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
-import { Menu, X, ArrowUpRight, ChevronDown, Plus } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown, Plus, Phone, Mail, MapPin } from "lucide-react";
 import { gsap, initMotion, prefersReducedMotion } from "@/lib/motion";
 import { ActionButton } from "@/components/ActionButton";
 import { studio, services, projects, categories } from "@/lib/site-data";
@@ -310,17 +310,23 @@ export function Nav() {
           </ActionButton>
         </div>
 
-        {/* Mobile trigger */}
+        {/* Mobile trigger button — refined minimal architectural styling */}
         <button
           onClick={() => setOpen(true)}
-          aria-label="Open menu"
+          aria-label="Open navigation menu"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className={`-mr-2 flex h-11 w-11 items-center justify-center md:hidden ${
-            scrolled ? "text-foreground" : "text-background [filter:drop-shadow(0_1px_6px_rgb(61_50_41_/_0.5))]"
+          className={`group flex items-center gap-2 rounded-full border px-3.5 py-1.5 md:hidden transition-all duration-300 ${
+            scrolled
+              ? "border-border bg-card/75 text-foreground backdrop-blur-md hover:border-bronze"
+              : "border-white/25 bg-black/35 text-white backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:border-bronze"
           }`}
         >
-          <Menu className="h-6 w-6" strokeWidth={1.25} />
+          <span className="text-[0.62rem] uppercase tracking-[0.22em] font-medium text-inherit">Menu</span>
+          <span className="flex flex-col gap-1 w-3.5">
+            <span className="h-[1.5px] w-full bg-current rounded-full transition-transform" />
+            <span className="h-[1.5px] w-2/3 ml-auto bg-current rounded-full transition-transform group-hover:w-full" />
+          </span>
         </button>
       </div>
 
@@ -478,129 +484,177 @@ export function Nav() {
         </div>
       </div>
 
-      {/* Mobile menu overlay — rendered via portal below to escape the
-          transformed <header> which would otherwise trap `fixed` positioning. */}
+      {/* Mobile slide-over drawer with backdrop blur */}
       {mounted &&
         createPortal(
-          <div
-            id="mobile-menu"
-            aria-hidden={!open}
-            className={`fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-ink px-6 py-5 text-background transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
-              open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
-            }`}
-          >
-        <div className="flex items-center justify-between">
-          <Image
-            src="/logo.webp"
-            alt="Aadesh & Associates"
-            width={2200}
-            height={520}
-            className="h-9 w-auto [filter:brightness(0)_invert(1)]"
-          />
-          <button
-            onClick={() => setOpen(false)}
-            aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center"
-          >
-            <X className="h-6 w-6" strokeWidth={1.25} />
-          </button>
-        </div>
+          <>
+            {/* Backdrop overlay */}
+            <div
+              aria-hidden="true"
+              onClick={() => setOpen(false)}
+              className={`fixed inset-0 z-[95] bg-black/70 backdrop-blur-sm transition-opacity duration-500 md:hidden ${
+                open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+              }`}
+            />
 
-        <p className="mt-10 text-[0.6rem] uppercase tracking-[0.28em] text-background/45">
-          Coimbatore · Est. {studio.founded}
-        </p>
-
-        <nav className="mt-6 flex flex-col">
-          {links.map((l) => {
-            const active = isActive(l.to);
-            const hasMega = Boolean(l.mega);
-            const expanded = mobileExpanded === l.mega;
-            return (
-              <div key={l.label} className="border-b border-background/10">
-                <div className="flex items-center justify-between">
-                  <Link
-                    href={l.to}
+            {/* Slide-over menu drawer */}
+            <div
+              id="mobile-menu"
+              aria-hidden={!open}
+              className={`fixed inset-y-0 right-0 z-[100] flex w-full max-w-[340px] sm:max-w-sm flex-col justify-between overflow-y-auto bg-[#1b1612] text-[#f2ede7] shadow-[0_0_60px_rgba(0,0,0,0.7)] border-l border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+                open ? "translate-x-0" : "translate-x-full"
+              }`}
+            >
+              <div>
+                {/* Header: Logo & circular Close button */}
+                <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+                  <Image
+                    src="/logo.webp"
+                    alt="Aadesh & Associates"
+                    width={2200}
+                    height={520}
+                    className="h-8 w-auto [filter:brightness(0)_invert(1)]"
+                  />
+                  <button
                     onClick={() => setOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className="group flex flex-1 items-baseline py-5"
+                    aria-label="Close menu"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-bronze hover:text-white"
                   >
-                    <span
-                      className={`font-display text-4xl font-semibold transition-colors duration-300 ${
-                        active ? "text-bronze" : "text-background group-hover:text-bronze"
-                      }`}
-                    >
-                      {l.label}
-                    </span>
-                  </Link>
-                  {hasMega && (
-                    <button
-                      onClick={() => setMobileExpanded(expanded ? null : l.mega!)}
-                      aria-label={`Toggle ${l.label} submenu`}
-                      aria-expanded={expanded}
-                      className="flex h-11 w-11 items-center justify-center text-background/70"
-                    >
-                      <Plus
-                        className={`h-5 w-5 transition-transform duration-300 ${expanded ? "rotate-45" : ""}`}
-                        strokeWidth={1.5}
-                      />
-                    </button>
-                  )}
+                    <X className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
                 </div>
 
-                {/* Expandable submenu */}
-                {hasMega && (
-                  <div
-                    className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      expanded ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
-                    }`}
+                {/* Subheader info strip */}
+                <div className="flex items-center justify-between px-6 pt-4 pb-2 border-b border-white/[0.05]">
+                  <p className="text-[0.58rem] uppercase tracking-[0.24em] text-[#d9a57a] font-medium">
+                    Coimbatore · Est. {studio.founded}
+                  </p>
+                  <span className="text-[0.55rem] uppercase tracking-[0.2em] text-white/40">
+                    Studio Menu
+                  </span>
+                </div>
+
+                {/* Main Navigation Links */}
+                <nav className="mt-1 flex flex-col">
+                  {links.map((l, i) => {
+                    const active = isActive(l.to);
+                    const hasMega = Boolean(l.mega);
+                    const expanded = mobileExpanded === l.mega;
+                    return (
+                      <div key={l.label} className="border-b border-white/[0.06]">
+                        <div className="flex items-center justify-between px-6 py-3.5 transition-colors hover:bg-white/[0.02]">
+                          <Link
+                            href={l.to}
+                            onClick={() => setOpen(false)}
+                            aria-current={active ? "page" : undefined}
+                            className="group flex flex-1 items-center"
+                          >
+                            <span className="tabular font-mono text-[0.68rem] tracking-wider text-bronze/75 mr-3.5">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span
+                              className={`font-display text-xl font-medium tracking-tight transition-colors duration-300 ${
+                                active ? "text-bronze" : "text-white/90 group-hover:text-bronze"
+                              }`}
+                            >
+                              {l.label}
+                            </span>
+                          </Link>
+                          {hasMega && (
+                            <button
+                              type="button"
+                              onClick={() => setMobileExpanded(expanded ? null : l.mega!)}
+                              aria-label={`Toggle ${l.label} submenu`}
+                              aria-expanded={expanded}
+                              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-white/70 transition-colors hover:border-bronze hover:text-white"
+                            >
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                                  expanded ? "rotate-180 text-bronze" : ""
+                                }`}
+                                strokeWidth={1.5}
+                              />
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Expandable Submenu */}
+                        {hasMega && (
+                          <div
+                            className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                              expanded ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+                            }`}
+                          >
+                            <div className="ml-12 mr-6 my-1.5 border-l border-bronze/35 pl-4 py-1.5 space-y-1 bg-black/20 rounded-r-sm">
+                              {l.mega === "services" &&
+                                services.map((s) => (
+                                  <Link
+                                    key={s.slug}
+                                    href={`/services/${s.slug}`}
+                                    onClick={() => setOpen(false)}
+                                    className="group flex items-baseline justify-between py-1.5 text-xs text-white/75 transition-colors hover:text-white"
+                                  >
+                                    <span className="group-hover:translate-x-0.5 transition-transform">{s.title}</span>
+                                    <span className="tabular font-mono text-[0.62rem] text-bronze/80">{s.n}</span>
+                                  </Link>
+                                ))}
+                              {l.mega === "services" && (
+                                <Link
+                                  href="/services"
+                                  onClick={() => setOpen(false)}
+                                  className="inline-flex items-center gap-1.5 pt-2 text-[0.65rem] uppercase tracking-[0.2em] text-bronze font-medium hover:text-white transition-colors"
+                                >
+                                  <span>All Services</span>
+                                  <ArrowUpRight className="h-3 w-3" />
+                                </Link>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </nav>
+
+                {/* Primary CTA */}
+                <div className="px-6 pt-5">
+                  <Link
+                    href="/contact"
+                    onClick={() => setOpen(false)}
+                    className="group flex w-full items-center justify-between rounded-lg border border-bronze/60 bg-bronze/15 px-4 py-3 text-xs uppercase tracking-[0.2em] font-medium text-white transition-all hover:bg-bronze hover:text-black"
                   >
-                    <div className="pb-5">
-                      {l.mega === "services" &&
-                        services.map((s) => (
-                          <Link
-                            key={s.slug}
-                            href={`/services/${s.slug}`}
-                            onClick={() => setOpen(false)}
-                            className="flex items-baseline gap-3 py-2.5 text-background/70"
-                          >
-                            <span className="tabular text-[0.68rem] text-bronze">{s.n}</span>
-                            <span className="text-sm">{s.title}</span>
-                          </Link>
-                        ))}
-                      {l.mega === "projects" &&
-                        projectCategories.map((c) => (
-                          <Link
-                            key={c}
-                            href="/projects"
-                            onClick={() => setOpen(false)}
-                            className="block py-2.5 text-sm text-background/70"
-                          >
-                            {c}
-                          </Link>
-                        ))}
-                    </div>
-                  </div>
-                )}
+                    <span>Start Your Project</span>
+                    <ArrowUpRight className="h-4 w-4 text-bronze transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-black" />
+                  </Link>
+                </div>
               </div>
-            );
-          })}
-        </nav>
 
-        <ActionButton
-          href="/contact"
-          onClick={() => setOpen(false)}
-          tone="invert"
-          className="mt-8"
-        >
-          Start your project
-        </ActionButton>
-
-        <div className="mt-auto space-y-1 pt-8 text-sm text-background/70">
-          <a href={`mailto:${studio.email}`} className="block">
-            {studio.email}
-          </a>
-        </div>
-          </div>,
+              {/* Footer contact details with safe bottom padding */}
+              <div className="border-t border-white/10 px-6 pt-4 pb-16 space-y-2">
+                <p className="text-[0.55rem] uppercase tracking-[0.26em] text-white/40">
+                  Studio Enquiries
+                </p>
+                <a
+                  href={`tel:${studio.phone.replace(/[^\d+]/g, "")}`}
+                  className="flex items-center gap-2.5 text-xs text-white/80 transition-colors hover:text-bronze"
+                >
+                  <Phone className="h-3.5 w-3.5 text-bronze shrink-0" />
+                  <span>{studio.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${studio.email}`}
+                  className="flex items-center gap-2.5 text-xs text-white/80 transition-colors hover:text-bronze"
+                >
+                  <Mail className="h-3.5 w-3.5 text-bronze shrink-0" />
+                  <span className="truncate">{studio.email}</span>
+                </a>
+                <p className="flex items-center gap-2.5 text-[0.68rem] text-white/50">
+                  <MapPin className="h-3.5 w-3.5 text-bronze/70 shrink-0" />
+                  <span>R.S. Puram, Coimbatore</span>
+                </p>
+              </div>
+            </div>
+          </>,
           document.body
         )}
     </header>
