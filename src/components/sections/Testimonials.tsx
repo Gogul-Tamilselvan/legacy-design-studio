@@ -29,7 +29,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="flex min-h-screen flex-col justify-center bg-sand px-6 py-24 text-foreground md:px-12 md:py-32"
+      className="flex min-h-screen flex-col justify-center bg-sand px-6 py-20 text-foreground md:px-12 md:py-28"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

@@ -4,7 +4,7 @@ import { images, studio, founder } from "@/lib/site-data";
 
 // Signature credentials shown as an inline meta rail beside the intro.
 const credentials = [
-  { k: "Role", v: "Interior Designer & Founder" },
+  { k: "Role", v: "Founder of Amar & Associates" },
   { k: "Experience", v: "30+ years" },
   { k: "Trusted by", v: "1000+ clients" },
 ];
@@ -22,7 +22,7 @@ export function Father() {
   return (
     <section
       id="legacy"
-      className="relative flex min-h-screen flex-col justify-center bg-sand px-6 py-24 md:px-12 md:py-32"
+      className="relative flex min-h-screen flex-col justify-center bg-sand px-6 py-20 md:px-12 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Section header */}
@@ -107,7 +107,7 @@ export function Father() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={images.portraitFather}
-                alt="Amarnath Prasad, interior designer and founder"
+                alt="Amarnath Prasad, founder of Amar & Associates"
                 width={1024}
                 height={1280}
                 loading="lazy"
@@ -121,7 +121,7 @@ export function Father() {
                   <div className="mt-2 flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#d9a57a] animate-pulse" />
                     <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#d9a57a]">
-                      Founder
+                      Founder of Amar & Associates
                     </p>
                   </div>
                 </div>

@@ -17,7 +17,7 @@ export function ProjectsShowcase() {
   return (
     <section
       id="projects"
-      className="flex min-h-screen flex-col justify-center bg-background px-6 py-28 text-foreground md:px-12 md:py-40"
+      className="flex min-h-screen flex-col justify-center bg-background px-6 pt-8 pb-20 text-foreground md:px-12 md:pt-10 md:pb-28"
     >
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Header */}

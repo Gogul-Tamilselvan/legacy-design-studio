@@ -21,7 +21,7 @@ export function LegacySection() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-ink px-6 py-28 text-background md:px-12 md:py-32"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-ink px-6 py-20 text-background md:px-12 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Header */}

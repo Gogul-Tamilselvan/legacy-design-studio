@@ -24,7 +24,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative flex min-h-screen flex-col justify-center bg-background px-6 py-24 md:px-12 md:py-32"
+      className="relative flex min-h-screen flex-col justify-center bg-background px-6 py-20 md:px-12 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Section header */}
@@ -53,7 +53,7 @@ export function About() {
               <img
                 data-about-img
                 src={images.portraitAadesh}
-                alt="Portrait of Aadesh, founder and interior designer of Aadesh & Associates"
+                alt="Portrait of Aadesh Prasad, founder of Aadesh & Associates"
                 width={1024}
                 height={1280}
                 loading="lazy"

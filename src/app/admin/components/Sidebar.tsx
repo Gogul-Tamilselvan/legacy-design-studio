@@ -54,7 +54,7 @@ export function Sidebar({ activePath, onSignOut }: { activePath: string; onSignO
       <div className="mt-8">
         <div className="rounded-md bg-ink px-3 py-4 text-sm text-background">
           <p className="font-medium">Aadesh & Associates</p>
-          <p className="text-xs opacity-70">Est. 1994 · Coimbatore</p>
+          <p className="text-xs opacity-70">Est. 1997 · Coimbatore</p>
           <div className="mt-3 border-t border-white/15 pt-3 text-xs">
             <p>Current Version</p>
             <p className="font-mono">v1.0.0</p>

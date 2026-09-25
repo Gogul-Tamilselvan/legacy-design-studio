@@ -42,7 +42,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="flex min-h-screen flex-col justify-center bg-background px-6 py-24 text-foreground md:px-12 md:py-32"
+      className="flex min-h-screen flex-col justify-center bg-background px-6 py-20 text-foreground md:px-12 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1300px]">
         {/* Header */}

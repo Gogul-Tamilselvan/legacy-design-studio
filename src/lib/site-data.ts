@@ -1,7 +1,7 @@
 // Assets are served statically from /public/assets by Next.js.
 const portraitAadesh = "/founder.webp";
 const portraitFather = "/Father.webp";
-const legacyDuo = "/assets/legacy-duo.webp";
+const legacyDuo = "/assets/legacy-duo.jpg";
 const heroInterior = "/assets/hero-interior.jpg";
 const p1 = "/assets/project-1.jpg";
 const p2 = "/assets/project-2.jpg";
@@ -27,8 +27,8 @@ export const images = {
 
 export const studio = {
   name: "Aadesh & Associates",
-  designer: "Aadesh",
-  designerRole: "Founder & Interior Designer",
+  designer: "Aadesh Prasad",
+  designerRole: "Founder of Aadesh & Associates",
   designerQualification: "Master's Degree in Interior Design",
   designerExperience: "30+ years of professional experience",
   title: "Interior Design & Architecture",
@@ -41,19 +41,19 @@ export const studio = {
   address: "206, 2nd Floor, 2-A, Saravana Complex, Punniyakodi Street, R.S. Puram, Coimbatore 641002, India",
   instagram: "https://www.instagram.com/aadhudarkprince?igsi=MW5jaXA2NDZ2cDBuNg%3D%3D&utm_source=qr",
   maps: "https://www.google.com/maps?q=Saravana+Complex,R.S.+Puram,Coimbatore&output=embed",
-  founded: 1994,
+  founded: 1997,
 };
 
 // Founder profile used on the About page.
 export const founder = {
-  name: "Aadesh",
-  role: "Interior Designer & Founder",
+  name: "Aadesh Prasad",
+  role: "Founder of Aadesh & Associates",
   qualification: "Master's Degree in Interior Design",
   experience: "30+ years of professional experience in interior design",
   achievement:
     "Recognised by his clients for creativity, trust, attention to detail and a deep understanding of their needs — designing spaces from the client's perspective and turning their ideas into interiors they truly love.",
   bio: [
-    "With over 30 years of experience in interior design, Aadesh is the founder of Aadesh & Associates, with a passion for creating beautiful, functional and timeless interiors.",
+    "With over 30 years of experience in interior design, Aadesh Prasad is the founder of Aadesh & Associates, with a passion for creating beautiful, functional and timeless interiors.",
     "Over the years, his work has been built on creativity, trust, attention to detail and a deep understanding of his clients' needs. His greatest strength is designing spaces from the client's perspective — understanding their wishes and turning their ideas into interiors they truly love.",
     "With three decades of experience, he continues to bring a combination of experience, creativity and personal involvement to every project.",
   ],

@@ -1,5 +1,5 @@
 // Service Worker for high-performance image caching
-const CACHE_NAME = "aadesh-images-v1";
+const CACHE_NAME = "aadesh-images-v2";
 
 self.addEventListener("install", (event) => {
   // Activate immediately without waiting for existing clients to close

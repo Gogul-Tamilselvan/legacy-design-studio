@@ -129,7 +129,7 @@ export function AboutEditorial() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <RevealImage
                   src={images.portraitAadesh}
-                  alt={`Portrait of ${founder.name}, ${founder.role} at Aadesh & Associates`}
+                  alt={`Portrait of ${founder.name}, ${founder.role}`}
                   width={1024}
                   height={1280}
                   className="img-edge h-full w-full"

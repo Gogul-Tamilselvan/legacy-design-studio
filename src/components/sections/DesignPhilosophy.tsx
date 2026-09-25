@@ -19,7 +19,7 @@ export function DesignPhilosophy() {
   return (
     <section
       id="design-philosophy"
-      className="relative overflow-hidden bg-ink px-6 py-32 text-background md:px-12 md:py-48"
+      className="relative overflow-hidden bg-ink px-6 py-20 text-background md:px-12 md:py-28"
     >
       {/* Soft glow to lift the centre of the panel off the dark ground */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_0%,rgba(242,237,231,0.08),transparent_55%)]" />
