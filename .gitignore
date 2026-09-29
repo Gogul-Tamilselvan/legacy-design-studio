@@ -12,6 +12,10 @@ dist
 dist-ssr
 .output
 *.local
+.env
+.env*.local
+.env.production
+.env.staging
 
 # Next.js
 .next/

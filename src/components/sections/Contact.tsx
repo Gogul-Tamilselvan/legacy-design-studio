@@ -43,6 +43,7 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
     const size = String(data.get("size") ?? "").trim();
     const budget = String(data.get("budget") ?? "").trim();
     const messageBody = String(data.get("message") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
 
     const details = [
       location && `Location: ${location}`,
@@ -54,7 +55,7 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
       .join("\n");
 
     try {
-      await createLead({ name, email, phone, type, message: details || null });
+      await createLead({ name, email, phone, type, message: details || null, website });
       toast.success("Thank you — we've received your enquiry and reply within one working day.");
       form.reset();
     } catch {
@@ -163,6 +164,15 @@ export function Contact({ tone = "dark", fullHeight = false }: { tone?: Tone; fu
               Enquiry — replies within one working day
             </p>
             <form onSubmit={onSubmit} className={`mt-8 grid sm:grid-cols-2 ${fullHeight ? "gap-5" : "gap-7"}`}>
+              {/* Anti-spam honeypot (hidden from human users) */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: "none", position: "absolute", left: "-9999px" }}
+              />
               <label className="block">
                 <span className="eyebrow">Name</span>
                 <input name="name" required placeholder="Your full name" className={field} />

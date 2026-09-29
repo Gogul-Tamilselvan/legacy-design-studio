@@ -23,6 +23,7 @@ export type NewLead = {
   phone: string;
   type: string;
   message?: string | null;
+  website?: string; // Honeypot field (must remain empty)
 };
 
 /** Per-page metadata + raw <head> HTML, stored in the `page_meta` table. */

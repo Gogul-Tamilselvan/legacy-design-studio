@@ -4,9 +4,17 @@
 -- authenticated admins to upload/update/delete, and anyone to read.
 -- ============================================================================
 
-insert into storage.buckets (id, name, public)
-values ('project-images', 'project-images', true)
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'project-images',
+  'project-images',
+  true,
+  10485760, -- 10MB limit per image
+  array['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+)
+on conflict (id) do update set
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 -- Public read of files in this bucket.
 drop policy if exists "Public read project images" on storage.objects;

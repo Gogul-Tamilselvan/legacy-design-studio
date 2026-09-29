@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import DOMPurify from "isomorphic-dompurify";
 import { fetchPageMetaById } from "@/lib/supabase/page-meta";
 
 /**
- * Injects admin-authored raw HTML (from page_meta.head_html) into the document
- * <head> for a given page. Parses the HTML string and appends each resulting
- * node to <head>, re-creating <script> tags so they actually execute. All
- * injected nodes are tagged with a data attribute and removed on cleanup.
+ * Injects admin-authored sanitized HTML (from page_meta.head_html) into the document
+ * <head> for a given page.
+ * Uses strict DOMPurify sanitization to allow only safe tags (meta, link, style)
+ * and prevent XSS / arbitrary script execution.
  *
  * `pageId` is the page_meta key: home | about | services | projects | contact.
  */
@@ -18,31 +19,44 @@ export function HeadInjector({ pageId }: { pageId: string }) {
     const marker = `head-injector-${pageId}`;
 
     (async () => {
-      let html = "";
+      let rawHtml = "";
       try {
         const meta = await fetchPageMetaById(pageId);
-        html = meta?.head_html?.trim() ?? "";
+        rawHtml = meta?.head_html?.trim() ?? "";
       } catch {
         return; // Fail silently — head injection is non-critical.
       }
-      if (cancelled || !html) return;
+      if (cancelled || !rawHtml) return;
+
+      // Strict sanitization: allow only safe head tags (meta, link, style) and safe attributes
+      const cleanMarkup = DOMPurify.sanitize(rawHtml, {
+        ALLOWED_TAGS: ["meta", "link", "style"],
+        ALLOWED_ATTR: [
+          "name",
+          "content",
+          "property",
+          "rel",
+          "href",
+          "type",
+          "media",
+          "sizes",
+          "hreflang",
+          "crossorigin",
+        ],
+        ALLOW_DATA_ATTR: false,
+      });
+
+      if (!cleanMarkup.trim()) return;
 
       const template = document.createElement("template");
-      template.innerHTML = html;
+      template.innerHTML = cleanMarkup;
 
       const injected: Node[] = [];
       Array.from(template.content.childNodes).forEach((node) => {
-        let el: Node = node;
-        // <script> nodes cloned from a template don't run — recreate them.
-        if (node.nodeName === "SCRIPT") {
-          const src = node as HTMLScriptElement;
-          const script = document.createElement("script");
-          for (const attr of Array.from(src.attributes)) {
-            script.setAttribute(attr.name, attr.value);
-          }
-          script.textContent = src.textContent;
-          el = script;
-        }
+        // Disallow any script elements
+        if (node.nodeName === "SCRIPT") return;
+
+        const el = node.cloneNode(true);
         if (el instanceof HTMLElement) el.setAttribute("data-injected", marker);
         document.head.appendChild(el);
         injected.push(el);
@@ -62,3 +76,4 @@ export function HeadInjector({ pageId }: { pageId: string }) {
 
   return null;
 }
+

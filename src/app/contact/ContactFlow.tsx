@@ -46,6 +46,7 @@ export function ContactFlow() {
     const size = String(data.get("size") ?? "").trim();
     const budget = String(data.get("budget") ?? "").trim();
     const messageBody = String(data.get("message") ?? "").trim();
+    const website = String(data.get("website") ?? "").trim();
 
     // Compose the full enquiry note stored with the lead + sent via WhatsApp.
     const details = [
@@ -59,7 +60,7 @@ export function ContactFlow() {
 
     // 1) Persist the lead to Supabase so it appears in the admin panel.
     try {
-      await createLead({ name, email, phone, type, message: details || null });
+      await createLead({ name, email, phone, type, message: details || null, website });
       toast.success("Thank you — we've received your enquiry and reply within one working day.");
       form.reset();
     } catch {
@@ -164,6 +165,15 @@ export function ContactFlow() {
 
             <Reveal className="mt-12">
               <form onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2">
+                {/* Anti-spam honeypot (hidden from human users) */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ display: "none", position: "absolute", left: "-9999px" }}
+                />
                 <label className="block">
                   <span className="eyebrow">Name</span>
                   <input name="name" required placeholder="Your full name" className={field} />

@@ -1,17 +1,22 @@
 import { supabase } from "./client";
 import type { Lead, LeadStatus, NewLead } from "./types";
 
-/** Insert a new lead from the public contact form. */
+/** Insert a new lead via the secure server-side API. */
 export async function createLead(lead: NewLead): Promise<void> {
-  const { error } = await supabase.from("leads").insert({
-    name: lead.name,
-    email: lead.email,
-    phone: lead.phone,
-    type: lead.type,
-    message: lead.message ?? null,
+  const response = await fetch("/api/leads", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(lead),
   });
-  if (error) throw error;
+
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to submit inquiry");
+  }
 }
+
 
 /** Fetch all leads, newest first. */
 export async function fetchLeads(): Promise<Lead[]> {

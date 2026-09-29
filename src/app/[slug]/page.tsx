@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { fetchPublishedSeoPage, type SeoPage } from "@/lib/supabase/seo-pages";
 import { fetchPublishedProjects } from "@/lib/supabase/projects";
 import { RawHead } from "@/components/RawHead";
+import DOMPurify from "isomorphic-dompurify";
 
 export const dynamic = "force-dynamic";
 
@@ -196,7 +197,7 @@ function SplitSection({
           {content && (
             <div
               className="prose-editorial mt-5 space-y-4 text-base leading-[1.85] text-muted-foreground"
-              dangerouslySetInnerHTML={{ __html: content }}
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }}
             />
           )}
         </div>
@@ -212,7 +213,7 @@ function ContentSection({ heading, content }: { heading?: string | undefined; co
         {heading && <h2 className="font-display text-3xl font-semibold text-ink md:text-4xl">{heading}</h2>}
         <div
           className="prose-editorial mt-5 space-y-4 text-base leading-[1.85] text-muted-foreground"
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }}
         />
       </div>
     </section>
